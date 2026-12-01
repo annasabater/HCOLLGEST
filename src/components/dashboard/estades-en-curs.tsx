@@ -574,6 +574,8 @@ export function EstadesEnCurs({
   const [obert, setObert] = useState<string | null>(null);
   const [filtre, setFiltre] = useState<Filtre>('totes');
   const [composer, setComposer] = useState<{ id: string; missatge: MissatgeProrroga } | null>(null);
+  // Estada on s'han desplegat «Altres missatges…» (els que ara no toquen).
+  const [mesMissatges, setMesMissatges] = useState<string | null>(null);
   const [nota, setNota] = useState('');
   // «Aplaça fins al…»: selector de dia obert.
   const [aplacaDia, setAplacaDia] = useState(false);
@@ -837,6 +839,7 @@ export function EstadesEnCurs({
                   onClick={() => {
                     setObert(esObert ? null : e.id);
                     setComposer(null);
+                    setMesMissatges(null);
                     setNota('');
                     setAplacaDia(false);
                     setNouPendent(false);
@@ -914,35 +917,64 @@ export function EstadesEnCurs({
                         />
                       ) : (
                         <>
-                          <div className="flex flex-wrap gap-2">
-                            {!decidida(e) && (
-                              <Button
-                                size="sm"
-                                className="bg-emerald-700 hover:bg-emerald-800"
-                                onClick={() => setComposer({ id: e.id, missatge: 'pregunta' })}
-                              >
-                                <MessageCircle className="h-4 w-4" /> Preguntar si vol allargar
-                              </Button>
-                            )}
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() =>
-                                setComposer({ id: e.id, missatge: sortidaRecomanada(e) })
-                              }
-                            >
-                              Recordatori de sortida
-                            </Button>
-                            {(e.situacio === 'ESPERANT' || e.situacio === 'APLACAT') && (
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                onClick={() => setComposer({ id: e.id, missatge: 'noContesta' })}
-                              >
-                                No contesta…
-                              </Button>
-                            )}
-                          </div>
+                          {(() => {
+                            // Missatges de WhatsApp a l'hoste: només els que TOQUEN ara (decisió de
+                            // l'Anna, nov. 2026: «que no em surti tot»). Si ja t'ha dit «ho dirà el…»,
+                            // el recordatori s'encarrega de tornar-t'ho a preguntar. La resta, a
+                            // «Altres missatges…» (per si de cas).
+                            const totsElsMissatges = mesMissatges === e.id;
+                            const pregunta = !decidida(e) && (e.situacio === 'PER_PREGUNTAR' || e.situacio === 'TOCA');
+                            const noContesta = e.situacio === 'ESPERANT';
+                            const sortida = falta;
+                            const veuPregunta = pregunta || (totsElsMissatges && !decidida(e));
+                            const veuNoContesta = noContesta || (totsElsMissatges && (e.situacio === 'ESPERANT' || e.situacio === 'APLACAT'));
+                            const veuSortida = sortida || totsElsMissatges;
+                            const hiHaAmagats =
+                              !totsElsMissatges &&
+                              ((!pregunta && !decidida(e)) || (!noContesta && e.situacio === 'APLACAT') || !sortida);
+                            if (!veuPregunta && !veuNoContesta && !veuSortida && !hiHaAmagats) return null;
+                            return (
+                              <div className="flex flex-wrap items-center gap-2">
+                                {veuPregunta && (
+                                  <Button
+                                    size="sm"
+                                    variant={e.situacio === 'TOCA' ? undefined : 'outline'}
+                                    className={cn(e.situacio === 'TOCA' && 'bg-emerald-700 hover:bg-emerald-800')}
+                                    onClick={() => setComposer({ id: e.id, missatge: 'pregunta' })}
+                                  >
+                                    <MessageCircle className="h-4 w-4" /> Preguntar si vol allargar
+                                  </Button>
+                                )}
+                                {veuSortida && (
+                                  <Button
+                                    size="sm"
+                                    variant={sortida ? undefined : 'outline'}
+                                    onClick={() => setComposer({ id: e.id, missatge: sortidaRecomanada(e) })}
+                                  >
+                                    <MessageCircle className="h-4 w-4" /> Recordatori de sortida
+                                  </Button>
+                                )}
+                                {veuNoContesta && (
+                                  <Button
+                                    size="sm"
+                                    variant={noContesta ? 'outline' : 'ghost'}
+                                    onClick={() => setComposer({ id: e.id, missatge: 'noContesta' })}
+                                  >
+                                    No contesta…
+                                  </Button>
+                                )}
+                                {hiHaAmagats && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setMesMissatges(e.id)}
+                                    className="text-xs font-semibold text-slate-500 hover:text-slate-800 hover:underline"
+                                  >
+                                    Altres missatges…
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })()}
                           {!e.sortidaProbable && e.trams.length > 0 && (
                             <div className="flex flex-wrap gap-2">
                               <MarxaraAbans
