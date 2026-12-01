@@ -68,7 +68,10 @@ export async function proximNumeroFacturaContracte(
   // Arrel del grup: si és una ampliació, el número de contracte de l'origen; si
   // l'origen no en té (buit), el de la mateixa estada. (Amb `??` un origen amb
   // número buit "" deixava la base buida i la factura sortia «2026-NNNNN».)
-  const base = (est?.origen?.numContracte?.trim() || est?.numContracte?.trim() || '');
+  // Sense el sufix de continuació («26012_1» → «26012»): si l'origen no té número,
+  // cada ampliació (26012, 26012_1…) ha de seguir la MATEIXA sèrie (26012, 26012.1,
+  // 26012.2…) i no començar-ne una de nova amb «26012_1».
+  const base = (est?.origen?.numContracte?.trim() || est?.numContracte?.trim() || '').replace(/_\d+$/, '');
   if (!base) return '';
   const existents = await client.factura.findMany({
     where: { OR: [{ numero: base }, { numero: { startsWith: `${base}.` } }] },
