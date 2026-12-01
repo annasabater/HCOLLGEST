@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Coins, Check, X } from 'lucide-react';
+import { Coins, Check, X, Clock } from 'lucide-react';
+import { posposa, posposatFins, treuPosposat, UNA_HORA } from '@/lib/popup-posposa';
 import { Button } from '@/components/ui/button';
 import { patchJSON, ApiError } from '@/lib/api';
 import { formatDate, formatEur } from '@/lib/utils';
@@ -18,6 +19,7 @@ export interface CobramentItem {
 }
 
 const KEY = 'cobrament_popup_dismissed';
+const KEY_POSPOSAT = 'cobrament_popup_posposat';
 // Clau del dia (local): perquè el pop-up surti un cop al dia i, en tancar-lo,
 // no torni fins demà.
 function todayKey(): string {
@@ -38,6 +40,8 @@ export function CobramentPopup({ items }: { items: CobramentItem[] }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
+  // Quan s'ha posposat «d'aquí 1 h», l'hora a què ha de tornar a sortir.
+  const [tornaA, setTornaA] = useState(0);
   useEffect(() => {
     if (items.length === 0) return;
     let dismissed: string | null = null;
@@ -46,9 +50,21 @@ export function CobramentPopup({ items }: { items: CobramentItem[] }) {
     } catch {
       dismissed = null;
     }
-    if (dismissed !== todayKey()) setOpen(true);
+    if (dismissed === todayKey()) return;
+    const fins = posposatFins(KEY_POSPOSAT);
+    if (fins) setTornaA(fins);
+    else setOpen(true);
     // Nomes al muntar / si canvia la llista d'items del servidor.
   }, [items]);
+  // Si la pàgina continua oberta, torna a sortir sol a l'hora.
+  useEffect(() => {
+    if (!tornaA) return;
+    const t = window.setTimeout(() => {
+      setTornaA(0);
+      setOpen(true);
+    }, Math.max(0, tornaA - Date.now()));
+    return () => window.clearTimeout(t);
+  }, [tornaA]);
 
   function tancarPerAvui() {
     try {
@@ -56,6 +72,12 @@ export function CobramentPopup({ items }: { items: CobramentItem[] }) {
     } catch {
       /* si no es pot desar, simplement es tanca */
     }
+    treuPosposat(KEY_POSPOSAT);
+    setOpen(false);
+  }
+  function enUnaHora() {
+    posposa(KEY_POSPOSAT);
+    setTornaA(Date.now() + UNA_HORA);
     setOpen(false);
   }
 
@@ -129,7 +151,10 @@ export function CobramentPopup({ items }: { items: CobramentItem[] }) {
           </p>
         </div>
 
-        <div className="flex justify-end border-t border-slate-100 px-5 py-3">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 px-5 py-3">
+          <Button variant="ghost" onClick={enUnaHora}>
+            <Clock className="h-4 w-4" /> Recorda-m’ho d’aquí 1 h
+          </Button>
           <Button variant="outline" onClick={tancarPerAvui}>
             <X className="h-4 w-4" /> Tancar per avui
           </Button>

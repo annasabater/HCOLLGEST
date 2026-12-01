@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CalendarClock, MessageCircle, X } from 'lucide-react';
+import { CalendarClock, Clock, MessageCircle, X } from 'lucide-react';
+import { posposa, posposatFins, treuPosposat, UNA_HORA } from '@/lib/popup-posposa';
 import { Button } from '@/components/ui/button';
 
 export interface ProrrogaPopupItem {
@@ -16,6 +17,7 @@ export interface ProrrogaPopupItem {
 export const EVENT_PREGUNTAR_PRORROGA = 'hcoll:preguntar-prorroga';
 
 const KEY = 'prorroga_popup_tancat';
+const KEY_POSPOSAT = 'prorroga_popup_posposat';
 const dc = (s: string) => `${s.slice(8, 10)}/${s.slice(5, 7)}`;
 function avuiKey(): string {
   const d = new Date();
@@ -47,15 +49,38 @@ function marcaVistes(ids: string[]) {
  */
 export function ProrrogaPopup({ items }: { items: ProrrogaPopupItem[] }) {
   const [llista, setLlista] = useState<ProrrogaPopupItem[]>([]);
+  // Quan s'ha posposat «d'aquí 1 h», l'hora a què ha de tornar a sortir.
+  const [tornaA, setTornaA] = useState(0);
   useEffect(() => {
+    const fins = posposatFins(KEY_POSPOSAT);
+    if (fins) {
+      setTornaA(fins);
+      return;
+    }
     const vistes = vistesAvui();
     setLlista(items.filter((i) => !vistes.includes(i.id)));
   }, [items]);
+  // Si la pàgina continua oberta, torna a sortir sol a l'hora.
+  useEffect(() => {
+    if (!tornaA) return;
+    const t = window.setTimeout(() => {
+      setTornaA(0);
+      const vistes = vistesAvui();
+      setLlista(items.filter((i) => !vistes.includes(i.id)));
+    }, Math.max(0, tornaA - Date.now()));
+    return () => window.clearTimeout(t);
+  }, [tornaA, items]);
 
   if (llista.length === 0) return null;
 
   function tanca() {
     marcaVistes(llista.map((i) => i.id));
+    treuPosposat(KEY_POSPOSAT);
+    setLlista([]);
+  }
+  function enUnaHora() {
+    posposa(KEY_POSPOSAT);
+    setTornaA(Date.now() + UNA_HORA);
     setLlista([]);
   }
   function pregunta(id: string) {
@@ -104,7 +129,10 @@ export function ProrrogaPopup({ items }: { items: ProrrogaPopupItem[] }) {
           ))}
         </div>
 
-        <div className="flex justify-end border-t border-slate-100 px-5 py-3">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 px-5 py-3">
+          <Button variant="ghost" onClick={enUnaHora}>
+            <Clock className="h-4 w-4" /> Recorda-m’ho d’aquí 1 h
+          </Button>
           <Button variant="outline" onClick={tanca}>
             <X className="h-4 w-4" /> Tancar per avui
           </Button>
