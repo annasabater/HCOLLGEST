@@ -6,6 +6,7 @@ import { audit } from '@/lib/audit';
 import { notFound, handleApiError } from '@/lib/http';
 import { buildDocPdf } from '@/lib/pdf/document';
 import { docPdfPressupost } from '@/lib/pdf/pressupost';
+import { ambVersio, versioDe } from '@/lib/pressupost-versio';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -22,16 +23,20 @@ export async function GET(req: Request, ctx: Ctx) {
       where: { id, deletedAt: null },
       include: {
         linies: { orderBy: { createdAt: 'asc' } },
+        liniesDetall: { orderBy: { createdAt: 'asc' } },
         estancia: { select: { viatgers: { where: { esTitular: true }, take: 1, include: { huesped: true } } } },
       },
     });
     if (!p) return notFound('Pressupost no trobat');
     const establiment = await prisma.establiment.findFirst();
 
-    const pdf = await buildDocPdf(docPdfPressupost(p, p.estancia?.viatgers[0]?.huesped ?? null, establiment));
-    await audit({ usuariId: auth.id, accio: 'DESCARREGA', entitat: 'pressupost', entitatId: p.id, detall: { document: 'pdf' }, ip: clientIp(req) });
+    // ?versio=detall → el PDF del detall (per defecte, el del client).
+    const sp = new URL(req.url).searchParams;
+    const versio = versioDe(sp.get('versio'));
+    const pdf = await buildDocPdf(docPdfPressupost(ambVersio(p, versio), p.estancia?.viatgers[0]?.huesped ?? null, establiment));
+    await audit({ usuariId: auth.id, accio: 'DESCARREGA', entitat: 'pressupost', entitatId: p.id, detall: { document: 'pdf', versio }, ip: clientIp(req) });
 
-    const descarrega = new URL(req.url).searchParams.get('descarrega') === '1';
+    const descarrega = sp.get('descarrega') === '1';
     const nom = `Pressupost ${p.numero} - Hostal Coll.pdf`.replace(/[^\w .-]/g, '-');
     return new NextResponse(new Uint8Array(pdf), {
       headers: {

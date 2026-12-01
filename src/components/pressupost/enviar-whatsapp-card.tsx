@@ -8,6 +8,7 @@ import { Card, CardBody, CardHeader, CardTitle } from '@/components/ui/card';
 import { postJSON } from '@/lib/api';
 import { waLink, type Lang } from '@/lib/plantilles';
 import { missatgePressupost, nomSalutacio, telefonWhatsApp } from '@/lib/pressupost-whatsapp';
+import { NOM_VERSIO, type VersioPressupost } from '@/lib/pressupost-versio';
 
 interface Props {
   pressupostId: string;
@@ -17,11 +18,11 @@ interface Props {
   clientNom: string;
   entrada: string | null;
   sortida: string | null;
-  linies: { descripcio: string }[];
-  total: number;
-  iva: number;
+  /** Les dues versions: s'envia la que es triï (per defecte, la del client). */
+  versions: Record<VersioPressupost, { linies: { descripcio: string }[]; total: number; iva: number }>;
   signatura: string;
   enviatEl: string | null; // ISO
+  enviatVersio: VersioPressupost | null; // quina s'hi va enviar
   /** Desa el formulari abans d'enviar (perquè el PDF i el pressupost quedin com es veu). */
   desa: () => Promise<boolean>;
 }
@@ -49,6 +50,8 @@ function Bombolla({ text }: { text: string }) {
  * No s'envia res sol: només s'anota quan s'ha obert el WhatsApp.
  */
 export function EnviarWhatsappCard(p: Props) {
+  const [versio, setVersio] = useState<VersioPressupost>('client');
+  const v = p.versions[versio];
   const perDefecte = useMemo(
     () =>
       missatgePressupost({
@@ -56,12 +59,12 @@ export function EnviarWhatsappCard(p: Props) {
         clientNom: p.clientNom,
         entrada: p.entrada,
         sortida: p.sortida,
-        linies: p.linies,
-        total: p.total,
-        iva: p.iva,
+        linies: v.linies,
+        total: v.total,
+        iva: v.iva,
         signatura: p.signatura,
       }),
-    [p.idioma, p.clientNom, p.entrada, p.sortida, p.linies, p.total, p.iva, p.signatura],
+    [p.idioma, p.clientNom, p.entrada, p.sortida, v.linies, v.total, v.iva, p.signatura],
   );
   const [retocat, setRetocat] = useState<string | null>(null); // null = el text per defecte
   const [veureText, setVeureText] = useState(false);
@@ -69,6 +72,7 @@ export function EnviarWhatsappCard(p: Props) {
   const numero = telefonWhatsApp(p.telefon);
 
   const [enviatEl, setEnviatEl] = useState(p.enviatEl);
+  const [enviatVersio, setEnviatVersio] = useState(p.enviatVersio);
   const [estat, setEstat] = useState<string | null>(null);
   const [ocupat, setOcupat] = useState(false);
 
@@ -84,12 +88,15 @@ export function EnviarWhatsappCard(p: Props) {
   }, []);
   // PDF preparat per compartir (si el navegador demana tornar a tocar el botó).
   const [pdfPreparat, setPdfPreparat] = useState<File | null>(null);
-  useEffect(() => setPdfPreparat(null), [perDefecte, retocat]);
+  useEffect(() => setPdfPreparat(null), [perDefecte, retocat, versio]);
+  const pdfUrl = (descarrega: boolean) =>
+    `/api/pressupostos/${p.pressupostId}/pdf?${new URLSearchParams({ versio, ...(descarrega ? { descarrega: '1' } : {}) }).toString()}`;
 
   async function anota() {
     try {
-      const r = await postJSON<{ whatsappEnviatEl: string }>(`/api/pressupostos/${p.pressupostId}/whatsapp`, {});
+      const r = await postJSON<{ whatsappEnviatEl: string; whatsappVersio: VersioPressupost }>(`/api/pressupostos/${p.pressupostId}/whatsapp`, { versio });
       setEnviatEl(r.whatsappEnviatEl);
+      setEnviatVersio(r.whatsappVersio);
     } catch {
       /* no és greu: només és l'anotació */
     }
@@ -120,7 +127,7 @@ export function EnviarWhatsappCard(p: Props) {
       setOcupat(true);
       try {
         if (!(await p.desa())) throw new Error('No s’ha pogut desar el pressupost.');
-        const res = await fetch(`/api/pressupostos/${p.pressupostId}/pdf`);
+        const res = await fetch(pdfUrl(false));
         if (!res.ok) throw new Error('No s’ha pogut generar el PDF.');
         fitxer = new File([await res.blob()], `Pressupost ${p.numero} - Hostal Coll.pdf`, { type: 'application/pdf' });
         setPdfPreparat(fitxer);
@@ -143,7 +150,7 @@ export function EnviarWhatsappCard(p: Props) {
 
   async function descarrega() {
     if (!(await p.desa())) return;
-    window.location.href = `/api/pressupostos/${p.pressupostId}/pdf?descarrega=1`;
+    window.location.href = pdfUrl(true);
   }
 
   async function copia() {
@@ -172,6 +179,27 @@ export function EnviarWhatsappCard(p: Props) {
           {(!p.entrada || !p.sortida) && (
             <p className="text-sm text-slate-500">Sense dates d’entrada i sortida, el missatge no diu de quin dia a quin dia és.</p>
           )}
+          {/* Quina versió li envies: el text, el total i el PDF van amb aquesta. */}
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-slate-600">Quin li envies?</span>
+            <div className="ui-segmentat inline-flex overflow-hidden rounded-lg border border-slate-300">
+              {(['client', 'detall'] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setVersio(k)}
+                  aria-pressed={versio === k}
+                  className={
+                    versio === k
+                      ? k === 'client' ? 'bg-[#574B90] px-3 py-1.5 font-medium text-white' : 'bg-slate-600 px-3 py-1.5 font-medium text-white'
+                      : 'bg-white px-3 py-1.5 text-slate-700 hover:bg-slate-50'
+                  }
+                >
+                  {k === 'client' ? 'El del client' : 'El detall'}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button type="button" onClick={obreWhatsapp} disabled={ocupat}>
               <MessageCircle className="h-4 w-4" /> {ocupat ? 'Desant…' : 'Obrir al WhatsApp'}
@@ -196,7 +224,11 @@ export function EnviarWhatsappCard(p: Props) {
               : 'El WhatsApp no deixa adjuntar fitxers amb un enllaç: descarrega el PDF i arrossega’l al xat.'}
           </p>
           {estat && <p className="text-sm text-slate-700">{estat}</p>}
-          {enviatEl && <p className="text-sm text-emerald-700">Enviat per WhatsApp el {quan(enviatEl)}.</p>}
+          {enviatEl && (
+            <p className="text-sm text-emerald-700">
+              Enviat per WhatsApp el {quan(enviatEl)}{enviatVersio ? ` (${NOM_VERSIO[enviatVersio]})` : ''}.
+            </p>
+          )}
 
           <label className="flex items-center gap-2 pt-1 text-sm text-slate-700">
             <input type="checkbox" checked={veureText} onChange={(e) => setVeureText(e.target.checked)} />

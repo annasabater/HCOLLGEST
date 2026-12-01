@@ -931,8 +931,17 @@ model Pressupost {
   entrada         DateTime?
   sortida         DateTime?
   whatsappEnviatEl DateTime? @map("whatsapp_enviat_el") // última vegada que es va obrir el WhatsApp
+  whatsappVersio   String?   @map("whatsapp_versio") // quina versió s'hi va enviar: "client" / "detall"
 
-  linies LiniaPressupost[]
+  // Dues versions del mateix pressupost (decisió de l'Anna, des. 2026):
+  // - `linies` + base/iva/total = el que s'envia AL CLIENT (imprès, PDF, WhatsApp).
+  // - `liniesDetall` + *Detall = el DETALL per a nosaltres (p. ex. el suplement en
+  //   una línia a part). Totes dues s'editen per separat; el % d'IVA és el mateix.
+  linies       LiniaPressupost[]
+  liniesDetall LiniaPressupostDetall[]
+  baseDetall   Decimal @default(0) @map("base_detall") @db.Decimal(10, 2)
+  ivaDetall    Decimal @default(0) @map("iva_detall") @db.Decimal(10, 2)
+  totalDetall  Decimal @default(0) @map("total_detall") @db.Decimal(10, 2)
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
@@ -976,6 +985,21 @@ model LiniaPressupost {
 
   @@index([pressupostId])
   @@map("linia_pressupost")
+}
+
+// Línies del DETALL intern del pressupost (no surten mai al client).
+model LiniaPressupostDetall {
+  id           String     @id @default(cuid())
+  pressupostId String     @map("pressupost_id")
+  pressupost   Pressupost @relation(fields: [pressupostId], references: [id], onDelete: Cascade)
+  descripcio   String
+  import       Decimal    @db.Decimal(10, 2)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([pressupostId])
+  @@map("linia_pressupost_detall")
 }
 
 model TasaTuristica {

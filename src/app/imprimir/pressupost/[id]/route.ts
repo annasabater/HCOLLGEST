@@ -4,6 +4,7 @@ import { getSessionUser } from '@/lib/auth/session';
 import { PDF_CLIENT_SCRIPT } from '@/lib/pdf/client-script';
 import { botoTornar } from '@/lib/imprimir-tornar';
 import { DICT_PRESSUPOST, clientPressupost, emissorPressupost, idiomaPressupost } from '@/lib/pdf/pressupost';
+import { ambVersio, versioDe } from '@/lib/pressupost-versio';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,15 +22,19 @@ function fmtDate(d: Date): string {
   return d.toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
-export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
+export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const user = await getSessionUser();
   if (!user) redirect('/login');
 
   const { id } = await ctx.params;
-  const p = await prisma.pressupost.findFirst({
+  // ?versio=detall → s'imprimeix (i s'edita) el detall; per defecte, el del client.
+  // El document imprès és igual: només la barra de dalt (que no s'imprimeix) diu quina és.
+  const versio = versioDe(new URL(req.url).searchParams.get('versio'));
+  const desat = await prisma.pressupost.findFirst({
     where: { id, deletedAt: null },
     include: {
       linies: { orderBy: { createdAt: 'asc' } },
+      liniesDetall: { orderBy: { createdAt: 'asc' } },
       estancia: {
         select: {
           id: true,
@@ -44,7 +49,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       },
     },
   });
-  if (!p) return new Response('Not found', { status: 404 });
+  if (!desat) return new Response('Not found', { status: 404 });
+  const p = ambVersio(desat, versio);
 
   // Si el pressupost està enllaçat a una estada i els camps de client són buits,
   // els omplim amb les dades del titular (com fa la factura fiscal). En imprimir
@@ -227,7 +233,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
 <body${p.ocultaIva ? ' class="oculta-iva"' : ''}>
 
 <div class="toolbar">
-  <div class="tb-brand">${botoTornar(`/pressupostos/${id}`)}Hostal Coll<span class="tb-badge">Pressupost</span></div>
+  <div class="tb-brand">${botoTornar(`/pressupostos/${id}#${versio}`)}Hostal Coll<span class="tb-badge">${versio === 'detall' ? 'Pressupost · detall' : 'Pressupost · el del client'}</span></div>
   <div class="tb-actions">
     <label class="tb-toggle" title="Al PDF només surt el Total (IVA inclòs)"><input type="checkbox" id="ocultaIva"${p.ocultaIva ? ' checked' : ''}> Amagar base i IVA</label>
     <button id="addLine" class="btn ghost">+ Afegir línia</button>
@@ -427,7 +433,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       clientLocalitat: document.getElementById('clientLocalitat').value,
       ivaPercent: num(document.getElementById('ivaPercent').value),
       ocultaIva: document.getElementById('ocultaIva').checked,
-      linies,
+      // Només la versió que s'està imprimint; l'altra no es toca.
+      ${versio === 'detall' ? 'liniesDetall: linies' : 'linies'},
     };
 
     const res = await fetch('/api/pressupostos/${p.id}', {

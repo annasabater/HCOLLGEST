@@ -7,7 +7,7 @@ import { TarifesDesplegable } from './tarifes-desplegable';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/input';
 import { getJSON, postJSON, ApiError } from '@/lib/api';
-import { liniesPressupost, liniesPressupostTrams, isoMesDies, type PressupostDeCalcul, type TramPla } from '@/lib/pressupost-calcul';
+import { liniesPressupost, liniesPressupostTrams, isoMesDies, detallAmbSuplement, type PressupostDeCalcul, type TramPla } from '@/lib/pressupost-calcul';
 import { nitsPerBloc, NITS_MES, type BlocAplicat, type BlocReglaDe3 } from '@/lib/preu-estada';
 import { formatEur } from '@/lib/utils';
 import { GRUP_TARIFA, GRUP_TARIFA_LABELS, type GrupTarifa } from '@/lib/validation/tarifa-tipus';
@@ -235,12 +235,15 @@ export function CalculadoraPreu({ potFerPressupost = false }: { potFerPressupost
   // Línies del pressupost tal com sortiran (també per ensenyar-les abans de crear-lo).
   // Amb un sol tram, com sempre (amb el canvi d'habitació proposat, si n'hi ha); amb
   // trams, una línia per tram.
-  function dadesPressupost(): PressupostDeCalcul | null {
+  // `ambSuplement` = versió del CLIENT (el suplement inclòs al preu); sense = la
+  // base del DETALL, on el suplement va en una línia a part.
+  function liniesDe(ambSuplement: boolean): PressupostDeCalcul | null {
     if (efectius.length === 0) return null;
+    const totalDe = (c: (typeof efectius)[number]) => (ambSuplement ? c.totalTram : r2(c.totalTram - c.totalSup));
     if (efectius.length === 1) {
       const c = efectius[0]!;
       const dades = liniesPressupost({
-        tipus: GRUP_TARIFA_LABELS[c.grup], entrada: c.dates.desde, sortida: c.dates.fins, nits: c.nits, total: c.totalTram,
+        tipus: GRUP_TARIFA_LABELS[c.grup], entrada: c.dates.desde, sortida: c.dates.fins, nits: c.nits, total: totalDe(c),
         segments: c.segments, pla: plaUnTram, mostrarCanvi: true,
       });
       dades.notes = [dades.notes, c.observacio.trim()].filter(Boolean).join('\n');
@@ -248,8 +251,19 @@ export function CalculadoraPreu({ potFerPressupost = false }: { potFerPressupost
     }
     return liniesPressupostTrams(efectius.map((c) => ({
       tipus: GRUP_TARIFA_LABELS[c.grup], entrada: c.dates.desde, sortida: c.dates.fins, nits: c.nits,
-      total: c.totalTram, detall: detallDe(c), observacio: c.observacio,
+      total: totalDe(c), detall: detallDe(c), observacio: c.observacio,
     })));
+  }
+  const dadesPressupost = () => liniesDe(true);
+  // Detall (per a tu): amb suplement, la mateixa estada + «Suplement …» a part, amb el
+  // mateix total que el client. Sense suplement, el detall és igual que el client.
+  function liniesDetall(): PressupostDeCalcul['linies'] | null {
+    const client = liniesDe(true);
+    if (!client || totalSuplement <= 0) return null;
+    const sense = liniesDe(false);
+    if (!sense) return null;
+    const baseClient = r2(client.linies.reduce((a, l) => a + l.import, 0));
+    return detallAmbSuplement(sense, baseClient, { perNit: supNit, nits: nitsSup }).linies;
   }
 
   // Crea un pressupost amb aquest preu i hi entra.
@@ -260,8 +274,10 @@ export function CalculadoraPreu({ potFerPressupost = false }: { potFerPressupost
     setError(null);
     try {
       // Dates de l'estada (entrada del primer tram, sortida de l'últim) per al WhatsApp.
+      const detall = liniesDetall();
       const r = await postJSON<{ id: string }>('/api/pressupostos', {
         ...dades,
+        ...(detall ? { liniesDetall: detall } : {}),
         entrada: efectius[0]!.dates.desde,
         sortida: efectius[efectius.length - 1]!.dates.fins,
       });
@@ -631,10 +647,18 @@ export function CalculadoraPreu({ potFerPressupost = false }: { potFerPressupost
                 </div>
               )}
               <div className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
-                <span className="font-medium text-slate-500">Al pressupost:</span>
+                <span className="font-medium text-slate-500">{totalSuplement > 0 ? 'Al client (el suplement, inclòs al preu):' : 'Al pressupost:'}</span>
                 <ul className="mt-0.5 space-y-0.5">
                   {(dadesPressupost()?.linies ?? []).map((l, i) => <li key={i}>«{l.descripcio}»</li>)}
                 </ul>
+                {totalSuplement > 0 && (
+                  <>
+                    <span className="mt-1.5 block font-medium text-slate-500">Al detall, per a tu:</span>
+                    <ul className="mt-0.5 space-y-0.5">
+                      {(liniesDetall() ?? []).map((l, i) => <li key={i}>«{l.descripcio}» · {formatEur(l.import)} + IVA</li>)}
+                    </ul>
+                  </>
+                )}
               </div>
               <Button variant="outline" className="w-full" onClick={ferPressupost} disabled={creant}>
                 <FilePlus2 className="h-4 w-4" /> {creant ? 'Creant…' : 'Fer pressupost amb aquest preu'}

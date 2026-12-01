@@ -12,8 +12,9 @@ interface EstadaHit {
 }
 
 /**
- * Cercador per assignar el pressupost a una estada (per número de contracte).
- * Reutilitza el buscador global (/api/cerca) i n'agafa el grup "Estades".
+ * Cercador per assignar el pressupost a una estada o reserva: pel nom de l'hoste,
+ * pel número o per una data («15/12»). Sense escriure res, proposa les estades de
+ * les dates del pressupost (`entrada`/`sortida`). Inclou les estades sense número.
  * En triar/treure, DESA l'enllaç a l'instant (PATCH …/estada), així no cal
  * recordar de clicar "Desar" perquè quedi enllaçat.
  */
@@ -23,7 +24,11 @@ export function EstadaPicker({
   estanciaLabel,
   onSelect,
   onClear,
+  entrada = '',
+  sortida = '',
 }: {
+  entrada?: string; // ISO, les del pressupost (per proposar estades)
+  sortida?: string;
   pressupostId: string;
   estanciaId: string | null;
   estanciaLabel: string | null;
@@ -37,8 +42,11 @@ export function EstadaPicker({
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
+  // Sense text (o massa curt): propostes per les dates del pressupost, si en té.
+  const proposant = q.trim().length < 2;
+  const potProposar = !!entrada && !!sortida && sortida > entrada;
   useEffect(() => {
-    if (q.trim().length < 2) {
+    if (proposant && (!potProposar || !open)) {
       setHits([]);
       return;
     }
@@ -46,10 +54,10 @@ export function EstadaPicker({
     setLoading(true);
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/cerca?q=${encodeURIComponent(q.trim())}`);
-        const d = await res.json();
-        const grup = (d.grups ?? []).find((g: { titol: string }) => g.titol === 'Estades');
-        if (!cancel) setHits((grup?.hits as EstadaHit[]) ?? []);
+        const params = proposant ? new URLSearchParams({ entrada, sortida }) : new URLSearchParams({ q: q.trim() });
+        const res = await fetch(`/api/pressupostos/estades?${params.toString()}`);
+        const d = (await res.json()) as { hits?: EstadaHit[] };
+        if (!cancel) setHits(d.hits ?? []);
       } catch {
         if (!cancel) setHits([]);
       } finally {
@@ -60,7 +68,7 @@ export function EstadaPicker({
       cancel = true;
       clearTimeout(t);
     };
-  }, [q]);
+  }, [q, proposant, potProposar, open, entrada, sortida]);
 
   // Persisteix l'enllaç a l'instant. Retorna true si ha anat bé.
   async function desaEnllac(id: string | null): Promise<{ ok: boolean; label: string | null }> {
@@ -121,16 +129,24 @@ export function EstadaPicker({
           setQ(e.target.value);
           setOpen(true);
         }}
-        placeholder="Cerca l’estada pel número de contracte…"
+        onFocus={() => setOpen(true)}
+        onBlur={() => setTimeout(() => setOpen(false), 200)}
+        placeholder="Nom de l’hoste, número o data (15/12)…"
         disabled={saving}
       />
       {err && <p className="mt-1 text-sm text-red-600">{err}</p>}
-      {open && q.trim().length >= 2 && (
-        <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-lg">
+      {open && (!proposant || potProposar) && (
+        <div
+          className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-lg"
+          onMouseDown={(e) => e.preventDefault() /* no perdre el focus en clicar una opció */}
+        >
+          {proposant && (
+            <p className="border-b border-slate-100 px-3 py-1.5 text-xs font-medium text-slate-500">Estades i reserves d’aquestes dates</p>
+          )}
           {loading ? (
             <p className="px-3 py-2 text-sm text-slate-400">Cercant…</p>
           ) : hits.length === 0 ? (
-            <p className="px-3 py-2 text-sm text-slate-400">Cap estada trobada.</p>
+            <p className="px-3 py-2 text-sm text-slate-400">{proposant ? 'Cap estada en aquestes dates. Busca pel nom o el número.' : 'Cap estada trobada.'}</p>
           ) : (
             hits.map((h) => (
               <button

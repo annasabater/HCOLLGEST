@@ -17,8 +17,6 @@ export async function PATCH(req: Request, ctx: Ctx) {
     const body = await req.json().catch(() => null);
     const input = PressupostSaveSchema.parse(body);
 
-    const totals = calculaTotalsPressupost(input.linies, input.ivaPercent);
-
     // Enllaç a estada: absent → no es toca; ""/null → desassignar; id → validar i assignar.
     let estanciaId: string | null | undefined;
     if (input.estanciaId === undefined) {
@@ -34,11 +32,29 @@ export async function PATCH(req: Request, ctx: Ctx) {
       estanciaId = est.id;
     }
 
+    // Les dues versions (client / detall): la que ve se substitueix; la que no
+    // (l'editor d'impressió només envia la que s'imprimeix) es conserva i se'n
+    // recalculen els totals amb el % d'IVA nou.
+    const importsDesats = async (detall: boolean) =>
+      (detall
+        ? await prisma.liniaPressupostDetall.findMany({ where: { pressupostId: id }, select: { import: true } })
+        : await prisma.liniaPressupost.findMany({ where: { pressupostId: id }, select: { import: true } })
+      ).map((l) => ({ import: Number(l.import) }));
+    const totals = calculaTotalsPressupost(input.linies ?? (await importsDesats(false)), input.ivaPercent);
+    const totalsDetall = calculaTotalsPressupost(input.liniesDetall ?? (await importsDesats(true)), input.ivaPercent);
+    const crea = (ls: { descripcio: string; import: number }[]) => ({ create: ls.map((l) => ({ descripcio: l.descripcio, import: l.import })) });
+
     await prisma.$transaction([
-      prisma.liniaPressupost.deleteMany({ where: { pressupostId: id } }),
+      ...(input.linies ? [prisma.liniaPressupost.deleteMany({ where: { pressupostId: id } })] : []),
+      ...(input.liniesDetall ? [prisma.liniaPressupostDetall.deleteMany({ where: { pressupostId: id } })] : []),
       prisma.pressupost.update({
         where: { id },
         data: {
+          baseDetall: totalsDetall.base,
+          ivaDetall: totalsDetall.iva,
+          totalDetall: totalsDetall.total,
+          ...(input.linies ? { linies: crea(input.linies) } : {}),
+          ...(input.liniesDetall ? { liniesDetall: crea(input.liniesDetall) } : {}),
           numero: input.numero,
           estanciaId,
           idioma: input.idioma ?? undefined,
@@ -61,7 +77,6 @@ export async function PATCH(req: Request, ctx: Ctx) {
           base: totals.base,
           iva: totals.iva,
           total: totals.total,
-          linies: { create: input.linies.map((l) => ({ descripcio: l.descripcio, import: l.import })) },
         },
       }),
     ]);

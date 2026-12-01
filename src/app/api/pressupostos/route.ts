@@ -57,6 +57,9 @@ export async function POST(req: Request) {
     const linies = calcul.success && calcul.data.linies.length ? calcul.data.linies : [{ descripcio: '', import: 0 }];
     const ivaPercent = calcul.success ? calcul.data.ivaPercent : 21;
     const totals = calculaTotalsPressupost(linies, ivaPercent);
+    // Detall (per a nosaltres): el de la calculadora si en porta; si no, igual que el del client.
+    const liniesDetall = calcul.success && calcul.data.liniesDetall?.length ? calcul.data.liniesDetall : linies;
+    const totalsDetall = calculaTotalsPressupost(liniesDetall, ivaPercent);
     // Dates de la calculadora del tauler (entrada del primer tram, sortida de l'últim).
     if (calcul.success && calcul.data.entrada && calcul.data.sortida && calcul.data.sortida > calcul.data.entrada) {
       entrada = new Date(calcul.data.entrada);
@@ -80,7 +83,11 @@ export async function POST(req: Request) {
         notes: calcul.success ? calcul.data.notes || null : null,
         ivaPercent,
         ...totals,
+        baseDetall: totalsDetall.base,
+        ivaDetall: totalsDetall.iva,
+        totalDetall: totalsDetall.total,
         linies: { create: linies },
+        liniesDetall: { create: liniesDetall },
       },
     });
     await audit({ usuariId: auth.id, accio: 'CREACIO', entitat: 'pressupost', entitatId: p.id, ip: clientIp(req) });

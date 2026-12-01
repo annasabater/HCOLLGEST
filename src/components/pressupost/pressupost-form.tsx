@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Plus, Trash2, Printer, Save, MessageCircle } from 'lucide-react';
+import { Trash2, Save, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input, Textarea, Select } from '@/components/ui/input';
 import { Field } from '@/components/ui/field';
@@ -15,6 +15,8 @@ import { EnviarWhatsappCard } from '@/components/pressupost/enviar-whatsapp-card
 import type { GrupTarifa } from '@/lib/validation/tarifa-tipus';
 import { LANGS, type Lang } from '@/lib/plantilles';
 import { formatEur } from '@/lib/utils';
+import { ConceptesEditor, totalsDe, importNum, r2 } from '@/components/pressupost/conceptes-editor';
+import type { VersioPressupost } from '@/lib/pressupost-versio';
 
 export interface PressupostData {
   id: string;
@@ -32,12 +34,14 @@ export interface PressupostData {
   notes: string;
   ivaPercent: number;
   ocultaIva: boolean; // al document imprès, només el Total (sense Base ni IVA)
-  linies: { descripcio: string; import: string }[];
+  linies: { descripcio: string; import: string }[]; // el que s'envia al client
+  liniesDetall: { descripcio: string; import: string }[]; // el detall, per a nosaltres
   // Per enviar-lo per WhatsApp.
   telefon: string;
   entrada: string; // ISO yyyy-mm-dd o ''
   sortida: string;
   whatsappEnviatEl: string | null; // ISO
+  whatsappVersio: VersioPressupost | null; // quina versió s'hi va enviar
 }
 
 /** Pressupost creat des de la calculadora amb canvi d'habitació (dades a la URL). */
@@ -47,8 +51,6 @@ export interface CalculOrigen {
   sortida: string;
   mostrarCanvi: boolean;
 }
-
-const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
 export function PressupostForm({
   inicial,
@@ -66,16 +68,11 @@ export function PressupostForm({
   const [confirmDel, setConfirmDel] = useState(false);
   const set = <K extends keyof PressupostData>(k: K, val: PressupostData[K]) => setV((p) => ({ ...p, [k]: val }));
 
-  const totals = useMemo(() => {
-    const base = r2(v.linies.reduce((a, l) => a + (parseFloat(l.import.replace(',', '.')) || 0), 0));
-    const iva = r2((base * (Number(v.ivaPercent) || 0)) / 100);
-    return { base, iva, total: r2(base + iva) };
-  }, [v.linies, v.ivaPercent]);
-
-  const setLinia = (i: number, patch: Partial<{ descripcio: string; import: string }>) =>
-    setV((p) => ({ ...p, linies: p.linies.map((l, k) => (k === i ? { ...l, ...patch } : l)) }));
-  const addLinia = () => setV((p) => ({ ...p, linies: [...p.linies, { descripcio: '', import: '' }] }));
-  const removeLinia = (i: number) => setV((p) => ({ ...p, linies: p.linies.filter((_, k) => k !== i) }));
+  const totals = useMemo(() => totalsDe(v.linies, v.ivaPercent), [v.linies, v.ivaPercent]);
+  const totalsDetall = useMemo(() => totalsDe(v.liniesDetall, v.ivaPercent), [v.liniesDetall, v.ivaPercent]);
+  const diferencia = r2(totals.total - totalsDetall.total);
+  const netes = (ls: PressupostData['linies']) =>
+    ls.filter((l) => l.descripcio.trim() || l.import.trim()).map((l) => ({ descripcio: l.descripcio, import: importNum(l.import) }));
 
   async function desa(): Promise<boolean> {
     setSaving(true);
@@ -98,9 +95,8 @@ export function PressupostForm({
         telefon: v.telefon,
         entrada: v.entrada,
         sortida: v.sortida,
-        linies: v.linies
-          .filter((l) => l.descripcio.trim() || l.import.trim())
-          .map((l) => ({ descripcio: l.descripcio, import: parseFloat(l.import.replace(',', '.')) || 0 })),
+        linies: netes(v.linies),
+        liniesDetall: netes(v.liniesDetall),
       });
       router.refresh();
       return true;
@@ -114,9 +110,10 @@ export function PressupostForm({
 
   // Desa primer (perquè el full reflecteixi l'idioma i la resta de canvis) i,
   // si va bé, obre la pàgina d'impressió.
-  async function imprimeix() {
+  // Es pot imprimir qualsevol de les dues versions (el document imprès és igual).
+  async function imprimeix(versio: VersioPressupost) {
     const ok = await desa();
-    if (ok) window.open(`/imprimir/pressupost/${v.id}`, '_blank', 'noopener');
+    if (ok) window.open(`/imprimir/pressupost/${v.id}${versio === 'detall' ? '?versio=detall' : ''}`, '_blank', 'noopener');
   }
 
   async function elimina() {
@@ -134,9 +131,6 @@ export function PressupostForm({
       <div className="flex flex-wrap items-center gap-2">
         <Button onClick={desa} disabled={saving}>
           <Save className="h-4 w-4" /> {saving ? 'Desant…' : 'Desar'}
-        </Button>
-        <Button variant="outline" onClick={imprimeix} disabled={saving}>
-          <Printer className="h-4 w-4" /> {saving ? 'Desant…' : 'Imprimir / PDF'}
         </Button>
         <a href="#whatsapp" className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 hover:bg-slate-50">
           <MessageCircle className="h-4 w-4" /> WhatsApp
@@ -193,9 +187,11 @@ export function PressupostForm({
       <Card>
         <CardHeader><CardTitle>Estada (opcional)</CardTitle></CardHeader>
         <CardBody>
-          <Field label="Enllaça aquest pressupost a una estada" hint="Apareixerà al panell «Pressupostos» de l’estada. Deixa-ho buit si és un pressupost solt.">
+          <Field label="Enllaça aquest pressupost a una estada" hint="Busca pel nom de l’hoste o pel número (també reserves i estades sense número). Sortirà al bloc «Pressupostos» de l’estada, amb les dues versions.">
             <EstadaPicker
               pressupostId={v.id}
+              entrada={v.entrada}
+              sortida={v.sortida}
               estanciaId={v.estanciaId}
               estanciaLabel={v.estanciaLabel}
               onSelect={(id, label) => setV((p) => ({ ...p, estanciaId: id, estanciaLabel: label }))}
@@ -226,51 +222,45 @@ export function PressupostForm({
         </CardBody>
       </Card>
 
-      <Card>
-        <CardHeader><CardTitle>Conceptes</CardTitle></CardHeader>
-        <CardBody className="space-y-3">
-          {v.linies.map((l, i) => (
-            <div key={i} className="grid items-end gap-2 sm:grid-cols-[1fr_140px_auto]">
-              <Field label={i === 0 ? 'Descripció' : undefined}>
-                <Input value={l.descripcio} onChange={(e) => setLinia(i, { descripcio: e.target.value })} placeholder="Concepte…" />
-              </Field>
-              <Field label={i === 0 ? 'Import (€)' : undefined}>
-                <Input inputMode="decimal" value={l.import} onChange={(e) => setLinia(i, { import: e.target.value })} placeholder="0,00" className="text-right" />
-              </Field>
-              <Button type="button" variant="ghost" size="sm" onClick={() => removeLinia(i)} disabled={v.linies.length <= 1}>
-                <Trash2 className="h-4 w-4" />
-              </Button>
-            </div>
-          ))}
-          <Button type="button" variant="outline" size="sm" onClick={addLinia}>
-            <Plus className="h-4 w-4" /> Afegir concepte
-          </Button>
-
-          <div className="ml-auto w-full max-w-xs space-y-1 border-t border-slate-100 pt-3 text-sm">
-            <div className="flex justify-between"><span className="text-slate-500">Base</span><span>{formatEur(totals.base)}</span></div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1 text-slate-500">
-                IVA
-                <input
-                  inputMode="decimal"
-                  value={String(v.ivaPercent)}
-                  onChange={(e) => set('ivaPercent', Number(e.target.value.replace(',', '.')) || 0)}
-                  className="w-12 rounded border border-slate-300 px-1 text-right"
-                />
-                %
-              </span>
-              <span>{formatEur(totals.iva)}</span>
-            </div>
-            <div className="flex justify-between border-t border-slate-100 pt-1 text-base font-semibold text-slate-900">
-              <span>Total</span><span>{formatEur(totals.total)}</span>
-            </div>
-            <label className="flex items-center gap-2 pt-2 text-xs text-slate-600">
-              <input type="checkbox" checked={v.ocultaIva} onChange={(e) => set('ocultaIva', e.target.checked)} />
-              Amagar base i IVA al document imprès (només el total)
-            </label>
-          </div>
-        </CardBody>
-      </Card>
+      {/* Dues versions del mateix pressupost: el detall (per a tu) i el que li envies. */}
+      <div className="grid gap-6 xl:grid-cols-2">
+        <ConceptesEditor
+          versio="detall"
+          titol="Detall · per a tu"
+          subtitol="Els números com són (p. ex. el suplement a part). També el pots imprimir o enviar."
+          onImprimir={() => imprimeix('detall')}
+          imprimintDesant={saving}
+          linies={v.liniesDetall}
+          onChange={(ls) => set('liniesDetall', ls)}
+          ivaPercent={v.ivaPercent}
+          copia={{ label: 'Posa-hi el del client', onClick: () => set('liniesDetall', v.linies.map((l) => ({ ...l }))) }}
+        />
+        <ConceptesEditor
+          versio="client"
+          titol="Al client · el que li envies"
+          subtitol="La versió per enviar-li (per defecte, la que s’imprimeix i s’envia)."
+          onImprimir={() => imprimeix('client')}
+          imprimintDesant={saving}
+          linies={v.linies}
+          onChange={(ls) => set('linies', ls)}
+          ivaPercent={v.ivaPercent}
+          onIva={(pct) => set('ivaPercent', pct)}
+          copia={{ label: 'Posa-hi el detall', onClick: () => set('linies', v.liniesDetall.map((l) => ({ ...l }))) }}
+          peu={
+            <>
+              {diferencia !== 0 && (
+                <p className="pt-1 text-xs text-amber-700">
+                  Al client li surt {formatEur(Math.abs(diferencia))} {diferencia > 0 ? 'més' : 'menys'} que al detall ({formatEur(totalsDetall.total)}).
+                </p>
+              )}
+              <label className="flex items-center gap-2 pt-2 text-xs text-slate-600">
+                <input type="checkbox" checked={v.ocultaIva} onChange={(e) => set('ocultaIva', e.target.checked)} />
+                Amagar base i IVA al document imprès (només el total)
+              </label>
+            </>
+          }
+        />
+      </div>
 
       <EnviarWhatsappCard
         pressupostId={v.id}
@@ -280,11 +270,13 @@ export function PressupostForm({
         clientNom={v.clientNom}
         entrada={v.entrada || null}
         sortida={v.sortida || null}
-        linies={v.linies}
-        total={totals.total}
-        iva={totals.iva}
+        versions={{
+          client: { linies: v.linies, total: totals.total, iva: totals.iva },
+          detall: { linies: v.liniesDetall, total: totalsDetall.total, iva: totalsDetall.iva },
+        }}
         signatura={signatura}
         enviatEl={v.whatsappEnviatEl}
+        enviatVersio={v.whatsappVersio}
         desa={desa}
       />
 

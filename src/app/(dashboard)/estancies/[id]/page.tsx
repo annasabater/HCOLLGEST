@@ -80,7 +80,7 @@ export default async function EstanciaDetailPage({ params }: { params: Promise<{
       pressupostos: {
         where: { deletedAt: null },
         orderBy: { createdAt: 'desc' },
-        select: { id: true, numero: true, data: true, total: true },
+        select: { id: true, numero: true, data: true, total: true, totalDetall: true, whatsappEnviatEl: true, whatsappVersio: true },
       },
       origen: { select: { id: true, numContracte: true, anyContracte: true } },
       ampliacions: {
@@ -804,6 +804,9 @@ export default async function EstanciaDetailPage({ params }: { params: Promise<{
                   numero: p.numero,
                   data: p.data.toISOString(),
                   total: Number(p.total),
+                  totalDetall: Number(p.totalDetall),
+                  // Quina s'ha enviat per WhatsApp (els d'abans, el del client).
+                  enviatVersio: p.whatsappEnviatEl ? (p.whatsappVersio === 'detall' ? 'detall' : 'client') : null,
                 }))}
               />
             </CollapsibleCard>

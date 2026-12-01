@@ -114,7 +114,13 @@ export default async function PressupostosPage({ searchParams }: { searchParams:
                 <Td>{formatDate(p.data)}</Td>
                 <Td>{p.clientNom || '—'}</Td>
                 {/* Sempre visible: un pressupost no és un import de caixa (no s'amaga amb l'ull). */}
-                <Td className="text-right font-medium">{formatEur(Number(p.total))}</Td>
+                <Td className="text-right font-medium">
+                  {formatEur(Number(p.total))}
+                  {/* El detall (per a tu), només si és diferent del que s'ha enviat al client. */}
+                  {Number(p.totalDetall) !== Number(p.total) && (
+                    <span className="block text-xs font-normal text-slate-500">detall {formatEur(Number(p.totalDetall))}</span>
+                  )}
+                </Td>
                 <Td className="text-center">
                   <WhatsappLlistaButton id={p.id} telefon={wa.telefon} text={wa.text} client={wa.client} enviat={!!p.whatsappEnviatEl} />
                 </Td>

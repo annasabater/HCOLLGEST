@@ -134,6 +134,29 @@ export function liniesPressupost(opts: {
   };
 }
 
+/**
+ * Versió DETALL (per a nosaltres) d'un pressupost amb suplement per nit: les
+ * línies de l'estada SENSE el suplement (`senseSuplement`, calculades amb el total
+ * menys el suplement) i una línia a part «Suplement …». El client, en canvi, té el
+ * suplement inclòs al preu. La línia del suplement absorbeix l'arrodoniment perquè
+ * la base (i per tant l'IVA i el total) sigui EXACTAMENT la del client.
+ */
+export function detallAmbSuplement(
+  senseSuplement: PressupostDeCalcul,
+  baseClient: number,
+  suplement: { perNit: number; nits: number },
+): PressupostDeCalcul {
+  const baseSense = r2(senseSuplement.linies.reduce((a, l) => a + l.import, 0));
+  const preu = suplement.perNit.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  return {
+    ...senseSuplement,
+    linies: [
+      ...senseSuplement.linies,
+      { descripcio: `Suplement · ${preu} €/nit × ${nitsTxt(suplement.nits)}`, import: r2(baseClient - baseSense) },
+    ],
+  };
+}
+
 export interface TramCalcul {
   tipus: string; // "Habitació Doble"
   entrada: string;

@@ -32,7 +32,10 @@ export const PressupostSaveSchema = z.object({
   telefon: nullStr(40),
   entrada: nullDate,
   sortida: nullDate,
-  linies: z.array(LiniaPressupostSchema).default([]),
+  // Les dues versions. Absent = no es toca (l'editor d'impressió només envia la
+  // que s'està imprimint): se'n conserven les línies i se'n recalculen els totals.
+  linies: z.array(LiniaPressupostSchema).optional(),
+  liniesDetall: z.array(LiniaPressupostSchema).optional(),
 }).refine((p) => !p.entrada || !p.sortida || p.sortida > p.entrada, {
   message: 'La sortida ha de ser posterior a l’entrada',
   path: ['sortida'],
@@ -41,6 +44,8 @@ export const PressupostSaveSchema = z.object({
 // Pressupost nou creat des de la calculadora de preus (POST /api/pressupostos).
 export const PressupostCalculSchema = z.object({
   linies: z.array(LiniaPressupostSchema).min(1),
+  // Versió DETALL (p. ex. amb el suplement a part). Absent = igual que el client.
+  liniesDetall: z.array(LiniaPressupostSchema).min(1).optional(),
   ivaPercent: z.coerce.number().min(0),
   notes: z.string().trim().default(''),
   // Entrada del primer tram i sortida de l'últim.

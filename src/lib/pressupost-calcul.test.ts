@@ -1,5 +1,29 @@
 import { describe, it, expect } from 'vitest';
-import { planificaHabitacions, liniesPressupost, liniesPressupostTrams, baseDeTotal, isoMesDies } from './pressupost-calcul';
+import { planificaHabitacions, liniesPressupost, liniesPressupostTrams, baseDeTotal, isoMesDies, detallAmbSuplement } from './pressupost-calcul';
+
+describe('detallAmbSuplement', () => {
+  it('client amb el suplement inclòs; detall amb el suplement a part i la MATEIXA base', () => {
+    // 7 nits a 40 € + 3 €/nit de suplement = 301 € (IVA inclòs).
+    const opts = { tipus: 'Habitació Individual', entrada: '2026-12-01', sortida: '2026-12-08', nits: 7, segments: [], pla: null, mostrarCanvi: true };
+    const client = liniesPressupost({ ...opts, total: 301 });
+    const baseClient = client.linies.reduce((a, l) => a + l.import, 0);
+    const detall = detallAmbSuplement(liniesPressupost({ ...opts, total: 280 }), baseClient, { perNit: 3, nits: 7 });
+
+    expect(client.linies).toHaveLength(1);
+    expect(detall.linies.map((l) => l.descripcio)).toEqual([
+      'Habitació Individual · del 01/12/2026 al 08/12/2026 · 7 nits',
+      'Suplement · 3 €/nit × 7 nits',
+    ]);
+    expect(detall.linies[0]!.import).toBe(baseDeTotal(280));
+    const baseDetall = Math.round(detall.linies.reduce((a, l) => a + l.import, 0) * 100) / 100;
+    expect(baseDetall).toBe(baseClient);
+  });
+
+  it('suplement amb decimals', () => {
+    const d = detallAmbSuplement({ ivaPercent: 10, linies: [{ descripcio: 'x', import: 100 }], notes: '' }, 103.18, { perNit: 2.5, nits: 1 });
+    expect(d.linies[1]).toEqual({ descripcio: 'Suplement · 2,5 €/nit × 1 nit', import: 3.18 });
+  });
+});
 
 describe('liniesPressupostTrams', () => {
   it('una línia per tram amb detall i observació; les bases quadren amb el total', () => {

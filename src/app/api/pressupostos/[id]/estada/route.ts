@@ -3,6 +3,7 @@ import { authorize, clientIp } from '@/lib/auth/guard';
 import { ROLES_ADMIN } from '@/lib/auth/rbac';
 import { audit } from '@/lib/audit';
 import { ok, badRequest, handleApiError } from '@/lib/http';
+import { etiquetaEstada } from '@/lib/pressupost-estada';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -22,11 +23,14 @@ export async function PATCH(req: Request, ctx: Ctx) {
     if (typeof raw === 'string' && raw.trim()) {
       const est = await prisma.estancia.findFirst({
         where: { id: raw.trim(), deletedAt: null },
-        select: { id: true, numContracte: true, anyContracte: true },
+        select: {
+          id: true, numContracte: true, anyContracte: true, esBorrany: true, estat: true,
+          viatgers: { where: { esTitular: true }, take: 1, select: { huesped: { select: { nom: true, cognom1: true } } } },
+        },
       });
       if (!est) return badRequest('Estada no trobada');
       estanciaId = est.id;
-      label = `Contracte ${est.numContracte}/${est.anyContracte}`;
+      label = etiquetaEstada(est, est.viatgers[0]?.huesped ?? null);
     }
 
     const p = await prisma.pressupost.findFirst({ where: { id, deletedAt: null }, select: { id: true } });
