@@ -7,6 +7,7 @@ import { Pencil, Trash2, Printer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { CrearPressupostEstada } from '@/components/pressupost/crear-pressupost-estada';
+import { EnllacarPressupostEstada } from '@/components/pressupost/enllacar-pressupost-estada';
 import { delJSON, ApiError } from '@/lib/api';
 import { formatEur, formatDate } from '@/lib/utils';
 
@@ -106,6 +107,7 @@ export function PressupostosEstadaList({ estanciaId, items }: { estanciaId: stri
 
       <div className="pt-1">
         <CrearPressupostEstada estanciaId={estanciaId} />
+        <EnllacarPressupostEstada estanciaId={estanciaId} />
       </div>
 
       <ConfirmDialog
