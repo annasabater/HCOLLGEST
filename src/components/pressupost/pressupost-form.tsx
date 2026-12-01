@@ -270,10 +270,6 @@ export function PressupostForm({
         clientNom={v.clientNom}
         entrada={v.entrada || null}
         sortida={v.sortida || null}
-        versions={{
-          client: { linies: v.linies, total: totals.total, iva: totals.iva },
-          detall: { linies: v.liniesDetall, total: totalsDetall.total, iva: totalsDetall.iva },
-        }}
         signatura={signatura}
         enviatEl={v.whatsappEnviatEl}
         enviatVersio={v.whatsappVersio}

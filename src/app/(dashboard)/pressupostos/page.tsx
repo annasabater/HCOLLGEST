@@ -33,7 +33,6 @@ export default async function PressupostosPage({ searchParams }: { searchParams:
     orderBy: { numero: 'desc' },
     take: 200,
     include: {
-      linies: { orderBy: { createdAt: 'asc' }, select: { descripcio: true } },
       estancia: {
         select: {
           dataEntrada: true,
@@ -59,9 +58,6 @@ export default async function PressupostosPage({ searchParams }: { searchParams:
         clientNom: client,
         entrada: entrada ? toISODate(entrada) : null,
         sortida: sortida ? toISODate(sortida) : null,
-        linies: p.linies,
-        total: Number(p.total),
-        iva: Number(p.iva),
         signatura,
       }),
     };

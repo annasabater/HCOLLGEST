@@ -4,14 +4,12 @@
  *   Bones, Gema!
  *
  *   T'envio el pressupost per a l'estada a l'Hostal Coll del dilluns 7 de desembre
- *   al dilluns 14 de desembre (7 nits):
- *   Habitació Doble — 306,43 €
- *   *Total: 306,43 €* (IVA inclòs)
+ *   al dilluns 14 de desembre (7 nits).
  *
  *   Qualsevol cosa, em dius. Gràcies!
  *   Anna · Hostal Coll
  *
- * Els asteriscs són la negreta de WhatsApp.
+ * Sense conceptes ni imports: van al PDF adjunt (decisió de l'Anna, des. 2026).
  */
 import type { Lang } from '@/lib/plantilles';
 import { nomPropi } from '@/lib/nom-propi';
@@ -35,8 +33,6 @@ const TXT: Record<
     hola: (nom: string) => string;
     env: string;
     del: (a: string, b: string, nits: number) => string;
-    total: string;
-    iva: string;
     fi: string;
   }
 > = {
@@ -44,32 +40,24 @@ const TXT: Record<
     hola: (n) => (n ? `Bones, ${n}!` : 'Bones!'),
     env: 'T’envio el pressupost per a l’estada a l’Hostal Coll',
     del: (a, b, n) => ` del ${a} al ${b} (${n} ${n === 1 ? 'nit' : 'nits'})`,
-    total: 'Total',
-    iva: 'IVA inclòs',
     fi: 'Qualsevol cosa, em dius. Gràcies!',
   },
   es: {
     hola: (n) => (n ? `¡Hola, ${n}!` : '¡Hola!'),
     env: 'Te envío el presupuesto para la estancia en el Hostal Coll',
     del: (a, b, n) => ` del ${a} al ${b} (${n} ${n === 1 ? 'noche' : 'noches'})`,
-    total: 'Total',
-    iva: 'IVA incluido',
     fi: 'Cualquier cosa, me dices. ¡Gracias!',
   },
   fr: {
     hola: (n) => (n ? `Bonjour ${n} !` : 'Bonjour !'),
     env: 'Voici le devis pour votre séjour à l’Hostal Coll',
     del: (a, b, n) => ` du ${a} au ${b} (${n} ${n === 1 ? 'nuit' : 'nuits'})`,
-    total: 'Total',
-    iva: 'TVA incluse',
     fi: 'N’hésitez pas si vous avez des questions. Merci !',
   },
   en: {
     hola: (n) => (n ? `Hi ${n}!` : 'Hi!'),
     env: 'Here is the quote for your stay at Hostal Coll',
     del: (a, b, n) => ` from ${a} to ${b} (${n} ${n === 1 ? 'night' : 'nights'})`,
-    total: 'Total',
-    iva: 'VAT included',
     fi: 'Any questions, just ask. Thank you!',
   },
 };
@@ -88,9 +76,6 @@ export function dataAmbDia(iso: string, lang: Lang): string {
   return `${dia} ${n} ${mes}`;
 }
 
-const euro = (n: number) =>
-  n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }) + ' €';
-
 /** Primer nom per saludar: «GEMA CORTES GARCIA» → «Gema». */
 export function nomSalutacio(clientNom: string | null | undefined): string {
   const primer = (clientNom ?? '').trim().split(/\s+/)[0] ?? '';
@@ -102,9 +87,6 @@ export interface DadesMissatgePressupost {
   clientNom: string | null | undefined;
   entrada: string | null | undefined; // ISO yyyy-mm-dd
   sortida: string | null | undefined;
-  linies: { descripcio: string }[];
-  total: number; // amb IVA
-  iva: number; // import de l'IVA (0 = no es diu «IVA inclòs»)
   signatura: string; // «Anna · Hostal Coll»
 }
 
@@ -112,23 +94,7 @@ export function missatgePressupost(d: DadesMissatgePressupost): string {
   const t = TXT[d.idioma];
   const nits = isoOk(d.entrada) && isoOk(d.sortida) ? Math.round((utc(d.sortida).getTime() - utc(d.entrada).getTime()) / 86_400_000) : 0;
   const quan = nits > 0 ? t.del(dataAmbDia(d.entrada!, d.idioma), dataAmbDia(d.sortida!, d.idioma), nits) : '';
-
-  const conceptes = d.linies.map((l) => l.descripcio.trim()).filter(Boolean);
-  const ivaTxt = d.iva > 0 ? ` (${t.iva})` : '';
-  const totalTxt = `*${t.total}: ${euro(d.total)}*${ivaTxt}`;
-  const cos: string[] = [];
-  if (conceptes.length === 1) {
-    // Una sola línia: només el tipus d'habitació (les dates ja són a la frase).
-    const curt = nits > 0 ? conceptes[0]!.split(' · ')[0]! : conceptes[0]!;
-    cos.push(`${curt} — *${euro(d.total)}*${ivaTxt}`);
-  } else if (conceptes.length === 0) {
-    cos.push(totalTxt);
-  } else {
-    for (const c of conceptes) cos.push(`- ${c}`);
-    cos.push(totalTxt);
-  }
-
-  return [t.hola(nomSalutacio(d.clientNom)), '', `${t.env}${quan}:`, ...cos, '', t.fi, d.signatura].join('\n');
+  return [t.hola(nomSalutacio(d.clientNom)), '', `${t.env}${quan}.`, '', t.fi, d.signatura].join('\n');
 }
 
 /**

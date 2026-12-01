@@ -18,8 +18,6 @@ interface Props {
   clientNom: string;
   entrada: string | null;
   sortida: string | null;
-  /** Les dues versions: s'envia la que es triï (per defecte, la del client). */
-  versions: Record<VersioPressupost, { linies: { descripcio: string }[]; total: number; iva: number }>;
   signatura: string;
   enviatEl: string | null; // ISO
   enviatVersio: VersioPressupost | null; // quina s'hi va enviar
@@ -43,7 +41,7 @@ function Bombolla({ text }: { text: string }) {
 
 /**
  * «Enviar per WhatsApp»: text per defecte (en l'idioma del pressupost) amb les
- * dates i el total, vista prèvia, i:
+ * dates (els imports, al PDF de la versió triada), vista prèvia, i:
  *  - Obrir al WhatsApp (wa.me amb el número i el text; l'envies tu des d'allà).
  *  - Compartir amb el PDF (mòbil: full de compartir del sistema → WhatsApp, amb el PDF adjunt).
  *  - Descarregar el PDF (ordinador: per arrossegar-lo al xat).
@@ -51,7 +49,6 @@ function Bombolla({ text }: { text: string }) {
  */
 export function EnviarWhatsappCard(p: Props) {
   const [versio, setVersio] = useState<VersioPressupost>('client');
-  const v = p.versions[versio];
   const perDefecte = useMemo(
     () =>
       missatgePressupost({
@@ -59,12 +56,9 @@ export function EnviarWhatsappCard(p: Props) {
         clientNom: p.clientNom,
         entrada: p.entrada,
         sortida: p.sortida,
-        linies: v.linies,
-        total: v.total,
-        iva: v.iva,
         signatura: p.signatura,
       }),
-    [p.idioma, p.clientNom, p.entrada, p.sortida, v.linies, v.total, v.iva, p.signatura],
+    [p.idioma, p.clientNom, p.entrada, p.sortida, p.signatura],
   );
   const [retocat, setRetocat] = useState<string | null>(null); // null = el text per defecte
   const [veureText, setVeureText] = useState(false);
@@ -179,7 +173,7 @@ export function EnviarWhatsappCard(p: Props) {
           {(!p.entrada || !p.sortida) && (
             <p className="text-sm text-slate-500">Sense dates d’entrada i sortida, el missatge no diu de quin dia a quin dia és.</p>
           )}
-          {/* Quina versió li envies: el text, el total i el PDF van amb aquesta. */}
+          {/* Quina versió li envies: el PDF adjunt és el d'aquesta (el text no porta imports). */}
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="text-slate-600">Quin li envies?</span>
             <div className="ui-segmentat inline-flex overflow-hidden rounded-lg border border-slate-300">

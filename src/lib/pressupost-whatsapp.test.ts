@@ -25,19 +25,16 @@ describe('missatgePressupost', () => {
     clientNom: 'GEMA CORTES GARCIA',
     entrada: '2026-12-07',
     sortida: '2026-12-14',
-    total: 306.43,
-    iva: 27.86,
     signatura: 'Anna · Hostal Coll',
   };
 
-  it('una línia: tipus d’habitació i total, amb les dates a la frase', () => {
-    const m = missatgePressupost({ ...base, linies: [{ descripcio: 'Habitació Doble · del 07/12/2026 al 14/12/2026 · 7 nits' }] });
+  it('les dates a la frase, sense conceptes ni imports (van al PDF)', () => {
+    const m = missatgePressupost(base);
     expect(m).toBe(
       [
         'Bones, Gema!',
         '',
-        'T’envio el pressupost per a l’estada a l’Hostal Coll del dilluns 7 de desembre al dilluns 14 de desembre (7 nits):',
-        'Habitació Doble — *306,43 €* (IVA inclòs)',
+        'T’envio el pressupost per a l’estada a l’Hostal Coll del dilluns 7 de desembre al dilluns 14 de desembre (7 nits).',
         '',
         'Qualsevol cosa, em dius. Gràcies!',
         'Anna · Hostal Coll',
@@ -45,22 +42,16 @@ describe('missatgePressupost', () => {
     );
   });
 
-  it('diverses línies: les llista senceres i posa el total', () => {
-    const m = missatgePressupost({
-      ...base,
-      idioma: 'es',
-      linies: [{ descripcio: 'Habitació Doble · del 07/12/2026 al 10/12/2026 · 3 nits' }, { descripcio: 'Habitació Individual · del 10/12/2026 al 14/12/2026 · 4 nits' }, { descripcio: ' ' }],
-    });
+  it('en castellà', () => {
+    const m = missatgePressupost({ ...base, idioma: 'es' });
     expect(m).toContain('¡Hola, Gema!');
-    expect(m).toContain('del lunes 7 de diciembre al lunes 14 de diciembre (7 noches):');
-    expect(m).toContain('- Habitació Doble · del 07/12/2026 al 10/12/2026 · 3 nits\n- Habitació Individual');
-    expect(m).toContain('*Total: 306,43 €* (IVA incluido)');
-    expect(m.split('\n').filter((l) => l.startsWith('- '))).toHaveLength(2);
+    expect(m).toContain('del lunes 7 de diciembre al lunes 14 de diciembre (7 noches).');
+    expect(m).not.toContain('€');
   });
 
-  it('sense dates ni nom ni IVA', () => {
-    const m = missatgePressupost({ ...base, clientNom: '', entrada: null, sortida: null, iva: 0, idioma: 'en', linies: [{ descripcio: 'Room · 3 nights' }] });
-    expect(m.split('\n').slice(0, 4)).toEqual(['Hi!', '', 'Here is the quote for your stay at Hostal Coll:', 'Room · 3 nights — *306,43 €*']);
+  it('sense dates ni nom', () => {
+    const m = missatgePressupost({ ...base, clientNom: '', entrada: null, sortida: null, idioma: 'en' });
+    expect(m.split('\n').slice(0, 4)).toEqual(['Hi!', '', 'Here is the quote for your stay at Hostal Coll.', '']);
   });
 });
 
