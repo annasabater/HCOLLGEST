@@ -273,17 +273,15 @@ Si has premut «Ja està pagat» sense voler, ves a l'estada → «Cobraments pe
 Per apuntar que has **tornat diners** a un hoste (per exemple, perquè ha marxat abans). Una devolució es desa com un pagament amb import **negatiu**, i així resta de l'ingrés.
 
 **On és**
-Fitxa de l'estada, botó «Sortida anticipada» (a la part de l'estat de l'estada).
+Fitxa de l'estada, botó «Marxarà abans» i, el dia que marxa, «Ha marxat».
 
 **Pas a pas**
 
-1. Obre l'estada i prem «Sortida anticipada».
-2. Omple «Data real de sortida» i, si vols, «Hora (opcional)».
-3. A «Devolució de diners», tria «Torno diners».
+1. Si encara no ho havies fet, prem «Marxarà abans» i posa el dia que creu que marxarà. Desa.
+2. El dia que marxa, prem «Ha marxat» i tria el dia real («El dia que va dir», «Avui» o «Un altre dia»).
+3. A «Li tornes diners?», tria «Torno diners».
 4. Escriu l'«Import €» que tornes (en positiu; l'app ja el posarà en negatiu) i el «Mètode».
-5. Prem «Confirmar sortida».
-
-[FOTO id=sortida-anticipada-devolucio ruta=/estancies/[id] descripcio="Finestra Sortida anticipada amb la data real de sortida, l'opció Torno diners marcada, l'import a retornar, el mètode i el botó Confirmar sortida" marques=""]
+5. Prem «Confirmar».
 
 **Què passa després / d'on surten les dades**
 - A «Pagaments i fiances» apareix un pagament negatiu amb el text «Devolució per sortida anticipada».
@@ -295,10 +293,11 @@ Fitxa de l'estada, botó «Sortida anticipada» (a la part de l'estat de l'estad
 Si ja havies fet una factura per l'import complet i després tornes diners, la llei obliga a fer un document que rebaixi aquella factura: la factura rectificativa (mira la seva secció).
 
 **Si t'has equivocat**
-A l'estada surt el botó «Reactivar (tornar a allotjat)». Desfà la sortida anticipada: torna la data de sortida original, esborra la nota i **esborra la devolució**.
+A l'estada, prem «Canviar la sortida real» i tria «El dia oficial» (s'ha quedat fins al final): torna la data de sortida original, esborra la nota i **esborra la devolució**. Després pots tornar a marcar «Ha marxat» amb les dades bones.
 
 **Compte!**
-- Fora de la sortida anticipada, a la caixa «Pagaments i fiances» no hi ha cap botó per apuntar una devolució (el formulari només accepta imports positius). Mira els DUBTES.
+- Els diners només es poden tornar el primer cop que marques «Ha marxat». Si després canvies el dia amb «Canviar la sortida real», no se'n crea cap altra devolució.
+- Fora de la sortida, a la caixa «Pagaments i fiances» no hi ha cap botó per apuntar una devolució (el formulari només accepta imports positius). Mira els DUBTES.
 - Tornar una **fiança** no és una devolució. Per a les fiances fes servir el botó «Tornar» (mira «Com faig per tornar una fiança o un dipòsit»).
 
 ---

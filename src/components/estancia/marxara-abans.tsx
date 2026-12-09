@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { CalendarClock, LogOut, Undo2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Input, Select } from '@/components/ui/input';
 import { Field } from '@/components/ui/field';
 import { postJSON, delJSON, ApiError } from '@/lib/api';
+import { METODE_COBRAMENT_LABELS, metodeCobramentValues } from '@/lib/validation/enums';
 import { formatDate } from '@/lib/utils';
 import { toISODate } from '@/lib/dates';
 
@@ -22,7 +23,8 @@ const diaMes = (iso: string, n: number) => {
  * «Marxarà abans»: l'hoste ha dit que probablement marxarà abans de la sortida
  * oficial. No cancel·la res ni toca la sortida oficial; l'habitació surt
  * «probablement lliure» des d'aquell dia. Un cop marcada: «Ha marxat» (sortida
- * anticipada amb aquesta data, sense retorn) o «Al final es queda».
+ * anticipada amb aquesta data i, si cal, els diners que se li tornen: queden com a
+ * devolució i habiliten la factura rectificativa) o «Al final es queda».
  */
 export function MarxaraAbans({
   estanciaId,
@@ -45,6 +47,10 @@ export function MarxaraAbans({
   const [nota, setNota] = useState('');
   const [quin, setQuin] = useState<Quin>('dit');
   const [altre, setAltre] = useState('');
+  // «Ha marxat»: diners que se li tornen (devolució → factura rectificativa).
+  const [retorn, setRetorn] = useState(false);
+  const [retornImport, setRetornImport] = useState('');
+  const [retornMetode, setRetornMetode] = useState<string>('EFECTIU');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -74,7 +80,12 @@ export function MarxaraAbans({
     const dit = sortidaProbable;
     // Dia real: el que va dir, avui o un altre (entre l'entrada i la sortida oficial).
     const triat = quin === 'dit' ? dit : quin === 'avui' ? avui : quin === 'oficial' ? dataSortida : altre;
-    const valid = quin === 'oficial' || (!!triat && triat > dataEntrada && triat < dataSortida);
+    // Tornar diners només en marcar la sortida per primer cop (canviar-la després no en
+    // crea una altra) i si marxa abans de l'oficial.
+    const potTornar = !jaMarxat && quin !== 'oficial';
+    const ambRetorn = potTornar && retorn;
+    const importValid = !ambRetorn || Number(retornImport.replace(',', '.')) > 0;
+    const valid = (quin === 'oficial' || (!!triat && triat > dataEntrada && triat < dataSortida)) && importValid;
     return (
       <>
         <Button
@@ -88,6 +99,9 @@ export function MarxaraAbans({
               setQuin(avui > dit && avui < dataSortida ? 'avui' : 'dit');
               setAltre('');
             }
+            setRetorn(false);
+            setRetornImport('');
+            setRetornMetode('EFECTIU');
             setError(null);
             setOpen(true);
           }}
@@ -142,9 +156,50 @@ export function MarxaraAbans({
                 <Input type="date" className="w-full" value={altre} min={diaMes(dataEntrada, 1)} max={diaMes(dataSortida, -1)} onChange={(e) => setAltre(e.target.value)} />
               )}
             </div>
+            {potTornar && (
+              <div className="mt-4 space-y-2 bg-slate-50 p-3">
+                <p className="text-xs font-semibold text-slate-600">Li tornes diners?</p>
+                <label className="flex items-center gap-2 text-sm text-slate-700">
+                  <input type="radio" checked={!retorn} onChange={() => setRetorn(false)} />
+                  No torno diners
+                </label>
+                <label className="flex items-center gap-2 text-sm text-slate-700">
+                  <input type="radio" checked={retorn} onChange={() => setRetorn(true)} />
+                  Torno diners
+                </label>
+                {retorn && (
+                  <>
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      <Field label="Import €">
+                        <Input
+                          inputMode="decimal"
+                          className="w-full"
+                          value={retornImport}
+                          onChange={(e) => setRetornImport(e.target.value.replace(/[^\d.,]/g, ''))}
+                          placeholder="0,00"
+                          autoFocus
+                        />
+                      </Field>
+                      <Field label="Mètode">
+                        <Select className="w-full" value={retornMetode} onChange={(e) => setRetornMetode(e.target.value)}>
+                          {metodeCobramentValues.map((m) => (
+                            <option key={m} value={m}>
+                              {METODE_COBRAMENT_LABELS[m]}
+                            </option>
+                          ))}
+                        </Select>
+                      </Field>
+                    </div>
+                    <p className="text-xs text-slate-500">
+                      Queda com a devolució (resta de l’ingrés). Després, a «Facturació», et sortirà «Factura rectificativa».
+                    </p>
+                  </>
+                )}
+              </div>
+            )}
             <p className="mt-3 text-xs text-slate-500">
               A la fitxa quedaran els tres dies: el que ha marxat, el que va dir ({formatDate(dit)}) i l’oficial ({formatDate(dataSortida)}).
-              No es torna cap diner.
+              {!ambRetorn && ' No es torna cap diner.'}
             </p>
             {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
             <div className="mt-6 flex justify-end gap-2">
@@ -163,7 +218,13 @@ export function MarxaraAbans({
                         ? jaMarxat
                           ? postJSON(`/api/estancies/${estanciaId}/reactivar`, {})
                           : delJSON(`/api/estancies/${estanciaId}/sortida-probable`)
-                        : postJSON(`/api/estancies/${estanciaId}/finalitzar-anticipada`, { dataSortida: triat, retorn: false }),
+                        : postJSON(`/api/estancies/${estanciaId}/finalitzar-anticipada`, {
+                            dataSortida: triat,
+                            retorn: ambRetorn,
+                            ...(ambRetorn
+                              ? { retornImport: Number(retornImport.replace(',', '.')), retornMetode }
+                              : {}),
+                          }),
                     'No s’ha pogut marcar la sortida',
                   )
                 }
