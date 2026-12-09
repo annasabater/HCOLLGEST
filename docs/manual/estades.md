@@ -689,7 +689,7 @@ Si has tret l’esborrany abans d’hora, no passa res greu: el fitxer de Mossos
 
 **Compte!**
 - Si falta el nom o el cognom: «Per desar com a esborrany cal, com a mínim, nom i primer cognom del titular.»
-- Mentre és esborrany, al menú «Més» no surt «Sortida anticipada».
+- Un esborrany es fa servir com qualsevol altra estada: també hi pots fer «Marxarà abans» i «Ha marxat».
 - El termini de 24 hores de Mossos continua corrent encara que l’estada sigui un esborrany.
 
 ---
@@ -773,7 +773,7 @@ Torna a «Editar» i posa el valor correcte. Si encara no has desat, pots sortir
 
 **Compte!**
 - Si **allarga** l’estada (l’hoste es queda més dies), el millor és fer una **ampliació** («Ampliar estada»), no canviar la data de sortida (vegeu la secció següent).
-- Si l’hoste **marxa abans**, fes «Sortida anticipada», no canviïs la data a mà.
+- Si l’hoste **marxa abans**, fes «Marxarà abans» i, el dia que marxa, «Ha marxat»; no canviïs la data a mà (vegeu «Com registro una sortida anticipada»).
 - Si l’habitació **era una altra des del principi**, canvia-la aquí. Si l’hoste **s’ha canviat a mitja estada**, fes «Canviar d’habitació».
 - Les estades que fa més de 7 dies que han acabat tenen les dades dels viatgers «congelades» quan s’edita la fitxa de l’hoste des del menú «Hostes», perquè el llibre del passat no canviï.
 - Les mateixes validacions i missatges d’error que en crear l’estada.
@@ -803,10 +803,11 @@ Menú lateral → «Estades» → fes clic a una targeta. A dalt a l’esquerra 
    - «Declaració IEET (menor)» (només si hi ha algun viatger de menys de 17 anys).
    - «Check-in» (només en reserves).
    - «Canviar d’habitació» (només si l’estada no està finalitzada ni cancel·lada, té data d’entrada i de sortida i dura més d’una nit).
+   - «Marxarà abans» (o, si ja l’has marcat, «Ha marxat» i «Al final es queda»). No surt si l’estada ja està finalitzada o cancel·lada.
    - «Ampliar estada».
-   - «Més»: menú amb «Editar», «Sortida anticipada» (o «Reactivar (tornar a allotjat)»), «Treure esborrany» (només en esborranys) i «Eliminar».
+   - «Més»: menú amb «Editar», «Reactivar (tornar a allotjat)» (només si ha marxat abans), «Treure esborrany» (només en esborranys) i «Eliminar».
 4. **«Contractes d’aquesta estada (N)»**: només si l’estada té ampliacions. Mira «Com amplio una estada».
-5. **Bloc «Dades de l’estada»**: «Entrada», «Sortida» (o «Sortida (anticipada)» amb la prevista entre parèntesis), «Formalització», «Viatgers», «Pagament», «Habitació» (amb l’historial si s’ha canviat d’habitació, o «· al llibre: …» si consta en una altra), «Tipus de registre (Mossos)» («Reserva» o «Contracte en curs (estada formalitzada)») i «Observacions».
+5. **Bloc «Dades de l’estada»**: «Entrada», «Sortida» (o, si ha dit que marxarà abans, «Sortida oficial», «Sortida probable» i «Sortida real»; en les sortides anticipades antigues, «Sortida (anticipada)» amb l’oficial entre parèntesis), «Formalització», «Viatgers», «Pagament», «Habitació» (amb l’historial si s’ha canviat d’habitació, o «· al llibre: …» si consta en una altra), «Tipus de registre (Mossos)» («Reserva» o «Contracte en curs (estada formalitzada)») i «Observacions».
 6. **Bloc «Viatgers (N)»**: una targeta per persona amb el nom (fes-hi clic per obrir la fitxa de l’hoste), les etiquetes «Titular» i «Menor», els botons «Editar dades» i «Firmar» (o la signatura feta), i les dades: «Document», «Suport», «Naixement», «Nacionalitat», «Email», «Telèfon», «Adreça», «Parentesc».
 7. **«Pagaments i fiances»** (només per a l’administrador): cobraments i fiances de l’estada. Es plega i desplega fent clic al títol.
 8. **«Facturació»** (només per a l’administrador): factures i rebuts de tota l’estada, incloses les ampliacions.
@@ -1047,46 +1048,55 @@ Així no cal fer una ampliació ni un contracte nou només per un canvi d’habi
 ## Com registro una sortida anticipada
 
 **Per a què serveix**
-Quan l’hoste marxa abans del dia previst. L’app tanca l’estada, allibera l’habitació i, si cal, apunta els diners que li tornes.
+Quan l’hoste marxa abans del dia previst. Es fa en dos passos: primer apuntes que **marxarà abans** (quan t’ho diu) i, el dia que marxa, que **ha marxat**. L’app tanca l’estada, allibera l’habitació i, si cal, apunta els diners que li tornes.
 
 **On és**
-Fitxa de l’estada → «Més» → «Sortida anticipada». No surt si l’estada és un esborrany o està cancel·lada.
+Fitxa de l’estada → botó «Marxarà abans» i, després, «Ha marxat» (a la capçalera). No surten si l’estada ja està finalitzada o cancel·lada, ni si és d’una sola nit.
 
 **Pas a pas**
 
-1. Obre la fitxa de l’estada.
-2. Fes clic a «Més» → «Sortida anticipada».
-3. S’obre la finestra «Sortida anticipada» amb el text: «L’hoste marxa abans del previst. Es marcarà l’estada com a finalitzada abans d’hora, s’alliberarà l’habitació … i quedarà una nota interna. Ho podràs desfer si t’equivoques.»
-4. «Data real de sortida»: surt avui. Només pots triar entre la data d’entrada i la sortida prevista.
-5. «Hora (opcional)»: si vols apuntar l’hora.
-6. A «Devolució de diners», tria:
-   - «No torno cap import», o
-   - «Torno diners»: escriu l’«Import €» i el «Mètode» («Efectiu», «Targeta», «Transferència», «Bizum» o «Altres»). Surt: «Es registrarà com a devolució (resta de l’ingrés de l’estada).»
-7. Fes clic a «Confirmar sortida». (Per tancar sense fer res, «Cancel·lar» o la creu.)
+*Quan et diu que marxarà abans:*
 
-[FOTO id=sortida-anticipada ruta=/estancies/ID descripcio="Finestra Sortida anticipada amb la Data real de sortida, l'Hora (opcional), el bloc Devolució de diners (No torno cap import / Torno diners, amb Import € i Mètode) i el botó Confirmar sortida"]
+1. Obre la fitxa de l’estada i fes clic a «Marxarà abans».
+2. A «Sortida probable», posa el dia que creu que marxarà (entre l’endemà de l’entrada i el dia abans de la sortida oficial).
+3. Si vols, escriu una «Nota (opcional)», per exemple «m’ho ha dit per WhatsApp».
+4. Prem «Desar». No es cancel·la res ni es toca el que ha pagat: la sortida oficial (la de Mossos i la factura) es queda igual, i l’habitació surt **probablement lliure** des d’aquell dia.
+
+*El dia que marxa:*
+
+5. A la capçalera, fes clic a «Ha marxat».
+6. A «Quin dia ha marxat?», tria «El dia que va dir», «Avui», «El dia oficial (s’ha quedat fins al final)» o «Un altre dia» (i posa la data).
+7. A «Li tornes diners?», tria:
+   - «No torno diners», o
+   - «Torno diners»: escriu l’«Import €» (en positiu) i el «Mètode» («Efectiu», «Targeta», «Transferència», «Bizum» o «Altres»).
+8. Prem «Confirmar».
+
+Si al final es queda fins al dia oficial, prem «Al final es queda» (al costat de «Ha marxat»): treu la sortida probable i l’habitació torna a estar ocupada fins a la sortida oficial.
 
 **Què passa després / d’on surten les dades**
 
-- La data de sortida de l’estada passa a ser la real, i l’estada queda **finalitzada**. L’app guarda la sortida prevista original.
-- A la capçalera surt l’etiqueta «Sortida anticipada» i al bloc «Dades de l’estada» surt «Sortida (anticipada)» amb «(prevista …)».
+- La data de sortida de l’estada passa a ser la real, i l’estada queda **finalitzada**. L’app guarda la sortida oficial.
+- A la capçalera surt l’etiqueta «Sortida anticipada». Al bloc «Dades de l’estada» surten els tres dies: «Sortida oficial», «Sortida probable» (la que va dir, amb la nota) i «Sortida real», amb el botó «Canviar la sortida real».
 - L’habitació queda lliure a partir de la data real.
-- Es deixa una **nota interna** a les «Observacions» de l’estada i a la fitxa del titular, per exemple: «Sortida anticipada: ha deixat l'habitació 3 el 12/08/2026 (sortida prevista: 15/08/2026). S'han retornat 50.00 €.»
+- Es deixa una **nota interna** a les «Observacions» de l’estada i a la fitxa del titular, per exemple: «Sortida anticipada: ha deixat l'habitació 3 el 12/08/2026 (sortida prevista: 15/08/2026); havia dit que marxaria el 12/08/2026. S'han retornat 50.00 €.»
 - Si tornes diners, es crea un cobrament **negatiu** («Devolució per sortida anticipada»). Es data el mateix dia que l’últim pagament de l’estada, perquè al balanç es resti del mateix període i l’ingrés quedi net.
+- Si l’estada ja tenia factura, a «Facturació» surt el botó «Factura rectificativa» (vegeu «Com faig per fer una factura rectificativa», al capítol de factures).
 
 **Per què es fa així**
-Per tenir l’ocupació real (l’habitació es pot tornar a llogar), els ingressos reals i una nota objectiva del que ha passat.
+Per tenir l’ocupació real (l’habitació es pot tornar a llogar), els ingressos reals i una nota objectiva del que ha passat. Es fa en dos passos perquè sovint l’hoste t’ho diu uns dies abans: així l’habitació ja surt probablement lliure sense tocar res del contracte.
 
 **Si t’has equivocat**
 
-1. Fes clic a «Més» → «Reactivar (tornar a allotjat)».
-2. L’estada torna a estar en curs, amb la data de sortida original. L’app esborra la nota de les observacions, la nota de la fitxa del titular i la devolució que s’hagués apuntat.
+- **Dia equivocat:** al bloc «Dades de l’estada», fes clic a «Canviar la sortida real» i tria el dia bo. No es crea cap altra devolució.
+- **No havia de marxar** (s’ha quedat fins al final): «Canviar la sortida real» → «El dia oficial», o bé «Més» → «Reactivar (tornar a allotjat)». L’estada torna a estar en curs, amb la data de sortida oficial. L’app esborra la nota de les observacions, la nota de la fitxa del titular i la devolució que s’hagués apuntat.
+- **Import de la devolució equivocat:** reactiva l’estada (punt anterior) i torna a fer «Ha marxat» amb l’import bo.
 
 [FOTO id=reactivar ruta=/estancies/ID descripcio="Menú Més d'una estada amb sortida anticipada, mostrant Reactivar (tornar a allotjat)" marques="Més|Reactivar (tornar a allotjat)"]
 
 **Compte!**
-- Si tries «Torno diners», el botó «Confirmar sortida» queda desactivat fins que poses un import més gran que zero. (Missatge del servidor: «Indica l'import a retornar».)
-- Si la data és anterior a l’entrada, no es desa.
+- Si tries «Torno diners», el botó «Confirmar» queda desactivat fins que poses un import més gran que zero.
+- Els diners només es poden tornar el primer cop que marques «Ha marxat». Si després canvies el dia amb «Canviar la sortida real», no se’n crea cap altra devolució.
+- Fes-ho sempre així: no canviïs la data de sortida a mà amb «Editar».
 - Si ja havies comunicat l’estada a Mossos, la sortida anticipada **no** s’envia sola a Mossos.
 
 ---
@@ -1297,7 +1307,7 @@ Des de l’app no es pot desfer. Cal demanar-ho a l’administrador (vegeu DUBTE
 
 **Compte!**
 - Si l’estada ja s’havia comunicat a Mossos, **continua a Mossos**. Eliminar-la de l’app no l’esborra del portal.
-- Si l’hoste ha marxat abans, **no** eliminis l’estada: fes «Sortida anticipada».
+- Si l’hoste ha marxat abans, **no** eliminis l’estada: fes «Marxarà abans» → «Ha marxat».
 - Si hi ha un error, surt «No s'ha pogut eliminar l'estada».
 
 ---
@@ -1311,7 +1321,7 @@ Obre la reserva i fes clic a «Check-in». Abans, fes clic a «Editar totes les 
 No. Fes clic a «Ampliar estada». Així el contracte original (ja comunicat i signat) no es toca i es crea el 26015_1 per als dies de més.
 
 **3. L’hoste marxa abans. Esborro l’estada?**
-No. Fes «Més» → «Sortida anticipada». Si l’has de tornar diners, tria «Torno diners». Eliminar l’estada la trauria del llibre de registre, i el llibre s’ha de conservar.
+No. Fes «Marxarà abans» i, el dia que marxa, «Ha marxat». Si li has de tornar diners, tria «Torno diners». Eliminar l’estada la trauria del llibre de registre, i el llibre s’ha de conservar.
 
 **4. Dues persones comparteixen habitació però cadascuna paga la seva part. Com ho faig?**
 Si han de tenir contractes **diferents**, fes dues estades a la mateixa habitació. Sortirà l’avís taronja d’habitació ocupada, però «pots desar igualment». Si és un sol grup i només cal que als papers una consti en una altra habitació, fes servir «Habitació al llibre / factura».

@@ -332,16 +332,16 @@ L'hoste havia pagat fins dissabte, però marxa dimecres, i li tornes una part.
 
 **Què has de tenir preparat**
 
-- La **data real** de sortida (i l'hora, si la vols apuntar).
+- La **data real** de sortida.
 - Quant li tornes i **com** (efectiu, targeta, transferència, Bizum…).
 - Saber si ja li havies fet la factura.
 
 **Pas a pas**
 
-1. Obre l'estada → «Més» → «Sortida anticipada». Vegeu [Com registro una sortida anticipada](/manual/estades#com-registro-una-sortida-anticipada).
-2. Posa la «Data real de sortida».
-3. A «Devolució de diners», tria «Torno diners». Escriu l'«Import €» (en positiu) i el «Mètode».
-4. Prem «Confirmar sortida».
+1. Quan t'ho diu: obre l'estada → «Marxarà abans» → posa el dia que creu que marxarà → «Desar». Vegeu [Com registro una sortida anticipada](/manual/estades#com-registro-una-sortida-anticipada).
+2. El dia que marxa: «Ha marxat» → tria el dia real.
+3. A «Li tornes diners?», tria «Torno diners». Escriu l'«Import €» (en positiu) i el «Mètode».
+4. Prem «Confirmar».
 5. **Si ja li havies fet la factura**, ara cal la rectificativa. A «Facturació», prem «Factura rectificativa». Vegeu [Com faig per fer una factura rectificativa](/manual/factures#com-faig-per-fer-una-factura-rectificativa).
 6. A «Rectifica la factura:», tria la factura original. Deixa marcada la devolució. Revisa «Import de la reducció (€):» i el «Motiu:». Prem «Crear rectificativa».
 7. A la impressió, **comprova la «Data»**: per defecte surt la d'entrada de l'estada. Si no és la bona, canvia-la i prem «Desar canvis».
@@ -359,8 +359,8 @@ L'hoste havia pagat fins dissabte, però marxa dimecres, i li tornes una part.
 **Errors habituals**
 
 - **Eliminar l'estada.** No ho facis mai: desapareixeria del llibre de registre, que s'ha de conservar.
-- **Canviar a mà la data de sortida** amb «Editar». Fes servir sempre «Sortida anticipada».
-- **Buscar un altre botó per tornar diners.** Avui l'única manera d'apuntar una devolució és «Sortida anticipada» → «Torno diners».
+- **Canviar a mà la data de sortida** amb «Editar». Fes servir sempre «Marxarà abans» → «Ha marxat».
+- **Buscar un altre botó per tornar diners.** Avui l'única manera d'apuntar una devolució és «Ha marxat» → «Torno diners».
 - **Corregir la factura original** en lloc de fer la rectificativa. Si ja l'has entregada, la llei demana la rectificativa.
 - **«Reactivar (tornar a allotjat)» per error.** Torna l'estada a en curs i **esborra la devolució**. Si ho fas, revisa-ho tot.
 
@@ -391,7 +391,7 @@ L'hoste et deixa diners de garantia en arribar i li tornes en marxar.
 **Errors habituals**
 
 - **Deixar la fiança dins la factura.** Quan una fiança queda dins d'una factura normal, ja no veuràs els botons «Tornar» ni «Retenir». Desmarca-la sempre si l'has de tornar.
-- **Confondre tornar una fiança amb una devolució.** Per a la fiança fes servir «Tornar», no «Sortida anticipada».
+- **Confondre tornar una fiança amb una devolució.** Per a la fiança fes servir «Tornar», no «Torno diners» de «Ha marxat».
 
 ---
 

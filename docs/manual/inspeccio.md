@@ -122,7 +122,7 @@ Per tenir a punt els papers de l'establiment i del registre de viatgers.
 **Compte!**
 
 - **Les dades del llibre han de ser completes.** Mira a «Justificants» si hi ha estades amb «Pendents (n)». Silenciar l'avís no arregla les dades.
-- **El registre s'ha de guardar 3 anys.** No eliminis estades (desapareixerien del llibre). Si un hoste ha marxat abans, fes «Sortida anticipada».
+- **El registre s'ha de guardar 3 anys.** No eliminis estades (desapareixerien del llibre). Si un hoste ha marxat abans, fes «Marxarà abans» → «Ha marxat».
 - **Comunicacions fetes a mà:** a l'app es queden a «Pendent». Tingues a punt el comprovant del portal.
 
 ---
