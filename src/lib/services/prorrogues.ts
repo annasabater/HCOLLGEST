@@ -57,6 +57,11 @@ export interface EstadaEnCurs {
   hoDira: { dia: string; recordatoriId: string; recordatori: RecordatoriVista } | null;
   /** Els altres recordatoris lligats (de tota la cadena): pendents i fets, per a la línia del temps. */
   recordatoris: RecordatoriVista[];
+  /**
+   * El que té guardat el tram d'ARA (l'últim que ja ha començat), per al color com a
+   * Estades: FIANCA (taronja; mana si en té de les dues), DIPOSIT (turquesa) o null (verd).
+   */
+  guarda: 'FIANCA' | 'DIPOSIT' | null;
 }
 
 export interface TramEstada {
@@ -270,6 +275,7 @@ export async function getEstadesEnCurs(now = new Date()): Promise<{ avui: string
       pendents: [],
       hoDira: null,
       recordatoris: [],
+      guarda: null,
     });
   }
 
@@ -303,7 +309,7 @@ export async function getEstadesEnCurs(now = new Date()): Promise<{ avui: string
       prisma.diposit.findMany({
         where: { estanciaId: { in: ids }, estat: { not: 'TORNAT' } },
         orderBy: { data: 'asc' },
-        select: { id: true, estanciaId: true, import: true, data: true, metode: true, esDiposit: true, factura: { select: { numero: true } } },
+        select: { id: true, estanciaId: true, import: true, data: true, metode: true, esDiposit: true, estat: true, factura: { select: { numero: true } } },
       }),
     ]);
     for (const e of estades) {
@@ -316,6 +322,10 @@ export async function getEstadesEnCurs(now = new Date()): Promise<{ avui: string
           .filter((d) => meus.has(d.estanciaId))
           .map((d) => ({ id: d.id, tramId: d.estanciaId, import: Number(d.import), data: diaMadrid(d.data), metode: d.metode, factura: d.factura?.numero ?? null, diposit: true, fianca: !d.esDiposit })),
       ].sort((a, b) => a.data.localeCompare(b.data));
+      // Color: només el que encara està EN CUSTÒDIA al tram d'ara (no el d'un tram anterior).
+      const actual = [...e.trams].reverse().find((t) => t.entrada <= avui) ?? e.trams.at(-1);
+      const guardats = dips.filter((d) => d.estanciaId === actual?.id && d.estat === 'EN_CUSTODIA');
+      e.guarda = guardats.some((d) => !d.esDiposit) ? 'FIANCA' : guardats.length ? 'DIPOSIT' : null;
       e.pendents = prev
         .filter((p) => meus.has(p.estanciaId))
         .map((p) => ({ id: p.id, tramId: p.estanciaId, import: Number(p.import), data: diaMadrid(p.dataPrevista), concepte: p.concepte }));

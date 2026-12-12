@@ -220,7 +220,7 @@ function TramsIPagaments({ e, avui }: { e: EstadaEnCurs; avui: string }) {
             </p>
             <p className="text-xs text-amber-900">
               {proper.concepte ? `${proper.concepte} · ` : ''}
-              Encara no està registrat. T’avisarà també al pop-up del tauler des del dia abans.
+              Encara no està registrat. T’avisarà també al pop-up del tauler des de 2 dies abans.
             </p>
           </div>
           <Link
@@ -846,13 +846,30 @@ export function EstadesEnCurs({
                   }}
                   className="grid w-full grid-cols-[44px_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 px-4 py-3 text-left hover:bg-stone-50 sm:grid-cols-[52px_minmax(0,1fr)_auto] sm:gap-x-4 sm:px-5"
                 >
-                  <span className="row-span-2 flex h-11 w-11 flex-col items-center justify-center rounded-xl bg-brand-50 leading-none text-brand-700 sm:row-span-1 sm:h-[52px] sm:w-[52px]">
+                  <span
+                    // Colors com a Estades: verd hi és · turquesa amb dipòsit · taronja amb fiança.
+                    title={e.guarda === 'FIANCA' ? 'Hi és amb fiança' : e.guarda === 'DIPOSIT' ? 'Hi és amb dipòsit' : 'Hi és'}
+                    className={cn(
+                      'row-span-2 flex h-11 w-11 flex-col items-center justify-center rounded-xl leading-none sm:row-span-1 sm:h-[52px] sm:w-[52px]',
+                      e.guarda === 'FIANCA' ? 'bg-amber-100 text-amber-800' : e.guarda === 'DIPOSIT' ? 'bg-teal-100 text-teal-800' : 'bg-emerald-100 text-emerald-800',
+                    )}
+                  >
                     <span className="text-[10px] font-bold uppercase tracking-wider">Hab.</span>
                     <span className="text-lg font-extrabold sm:text-xl">{e.habitacio ?? '–'}</span>
                   </span>
                   <span className="grid min-w-0 gap-1.5">
                     <span className="flex flex-wrap items-baseline gap-x-2.5">
                       <strong className="ui-estada-nom text-slate-900">{titular}</strong>
+                      {e.guarda && (
+                        <span
+                          className={cn(
+                            'self-center rounded-full border bg-white px-2 py-0.5 text-[11px] font-medium',
+                            e.guarda === 'FIANCA' ? 'border-amber-300 text-amber-800' : 'border-teal-300 text-teal-800',
+                          )}
+                        >
+                          {e.guarda === 'FIANCA' ? 'Fiança' : 'Dipòsit'}
+                        </span>
+                      )}
                       <span className="text-xs tabular-nums text-slate-500">
                         {dc(e.entrada)} → {e.sortidaProbable ? <s>{dc(e.sortida)}</s> : dc(e.sortida)} · {e.nits} nits
                         {e.sortidaProbable && (
@@ -1196,6 +1213,15 @@ export function EstadesEnCurs({
                 </span>
               ),
             )}
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-sm bg-emerald-400" /> Hab.: hi és
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-sm bg-teal-500" /> amb dipòsit
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-sm bg-amber-400" /> amb fiança
+            </span>
             <span className="inline-flex items-center gap-1.5">
               <span className={cn('h-2.5 w-2.5 rounded-full', DOT_COBRAT)} /> Cobrat
             </span>
