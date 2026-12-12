@@ -148,9 +148,13 @@ export function ImprimirEstades({ potDocument }: { potDocument: boolean }) {
       </button>
 
       {obert && (
+        // Finestra centrada sobre la pantalla (no penjada del botó): així no la talla el menú lateral.
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/30 p-3 sm:p-6" onMouseDown={(e) => { if (e.target === e.currentTarget) setObert(false); }}>
         <section
+          role="dialog"
+          aria-modal="true"
           aria-label="Imprimir estades"
-          className="ui-card absolute right-0 z-30 mt-2 w-[min(66rem,calc(100vw-1.5rem))] border border-slate-300 bg-white text-left shadow-xl"
+          className="ui-card my-auto w-full max-w-5xl border border-slate-300 bg-white text-left shadow-xl"
         >
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
             <h2 className="ui-card-title text-[11.5px] font-bold uppercase tracking-[0.14em] text-brand-700">Imprimir estades</h2>
@@ -160,10 +164,10 @@ export function ImprimirEstades({ potDocument }: { potDocument: boolean }) {
           </div>
 
           <div className="flex flex-wrap gap-7 p-5">
-            <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-5">
+            <div className="flex min-w-0 flex-[1_1_28rem] flex-col gap-5">
               <div className="flex flex-col gap-2">
                 <Titol>Període</Titol>
-                <div className="self-start">
+                <div className="max-w-full self-start overflow-x-auto">
                   <Segmentat etiqueta="Període" opcions={TIPUS} valor={tipus} onChange={(t) => { setTipus(t); setOff(0); }} />
                 </div>
                 {(tipus === 'any' || tipus === 'tri' || tipus === 'mes') && (
@@ -242,7 +246,7 @@ export function ImprimirEstades({ potDocument }: { potDocument: boolean }) {
                 </button>
               </div>
               <span className="text-[12.5px] text-slate-500">{carregant ? 'Carregant…' : `${files.length} estades · ${triades} triades`}</span>
-              <ul className="max-h-[22rem] overflow-y-auto border border-slate-200">
+              <ul className="max-h-[min(22rem,45vh)] overflow-y-auto border border-slate-200">
                 {files.map((f) => {
                   const e = ESTAT_LLISTAT[f.estat];
                   return (
@@ -294,6 +298,7 @@ export function ImprimirEstades({ potDocument }: { potDocument: boolean }) {
             </button>
           </div>
         </section>
+        </div>
       )}
     </div>
   );
