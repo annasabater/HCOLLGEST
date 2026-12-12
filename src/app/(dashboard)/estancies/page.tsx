@@ -29,17 +29,19 @@ const ENV_TONE: Record<EstatEnviament, 'neutral' | 'info' | 'success' | 'warning
 };
 
 // El color de l'avatar indica si l'hoste hi és ara:
-//  verd = hi és · taronja = hi és amb fiança · vermell = no hi és.
+//  verd = hi és · turquesa = hi és amb dipòsit · taronja = hi és amb fiança · vermell = no hi és.
 const STATUS_AVATAR = {
   verd: 'bg-emerald-100 text-emerald-700',
+  turquesa: 'bg-teal-100 text-teal-800',
   taronja: 'bg-amber-100 text-amber-700',
   vermell: 'bg-rose-100 text-rose-700',
 } as const;
 type EstatEstada = keyof typeof STATUS_AVATAR;
 
-// Vora esquerra de la targeta amb el mateix codi: verd hi és / taronja amb fiança / vermell no hi és.
+// Vora esquerra de la targeta amb el mateix codi: verd hi és / turquesa amb dipòsit / taronja amb fiança / vermell no hi és.
 const STATUS_BORDER: Record<EstatEstada, string> = {
   verd: 'border-l-emerald-400',
+  turquesa: 'border-l-teal-500',
   taronja: 'border-l-amber-400',
   vermell: 'border-l-rose-400',
 };
@@ -140,7 +142,8 @@ export default async function EstanciesPage({
       viatgers: { include: { huesped: true }, orderBy: { esTitular: 'desc' } },
       enviaments: { orderBy: { createdAt: 'desc' }, take: 1 },
       habitacio: true,
-      diposits: { where: { estat: 'EN_CUSTODIA' }, select: { id: true }, take: 1 },
+      // Fiança (es torna en marxar) i dipòsit documentat (`esDiposit`) es pinten diferent.
+      diposits: { where: { estat: 'EN_CUSTODIA' }, select: { esDiposit: true } },
       // Cobraments previstos NO pagats (per marcar l'estada en lila).
       pagamentsPrevistos: { where: { pagat: false }, select: { id: true }, take: 1 },
     },
@@ -213,6 +216,7 @@ export default async function EstanciesPage({
       {/* Llegenda del color de l'avatar */}
       <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /> Hi és ara</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-teal-500" /> Hi és amb dipòsit</span>
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /> Hi és amb fiança</span>
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-rose-400" /> No hi és</span>
       </div>
@@ -247,7 +251,10 @@ export default async function EstanciesPage({
               e.estat !== 'CANCELLADA' &&
               !!e.dataEntrada && e.dataEntrada <= now &&
               (!e.dataSortida || e.dataSortida > now);
-            const estatColor: EstatEstada = estaAra ? (e.diposits.length > 0 ? 'taronja' : 'verd') : 'vermell';
+            // Si en té de les dues, mana la fiança.
+            const teFianca = e.diposits.some((d) => !d.esDiposit);
+            const teDiposit = e.diposits.some((d) => d.esDiposit);
+            const estatColor: EstatEstada = estaAra ? (teFianca ? 'taronja' : teDiposit ? 'turquesa' : 'verd') : 'vermell';
             // Estat EFECTIU (per dates): un tram EN_CURS amb la sortida ja passada
             // en realitat ha finalitzat; i un amb l'entrada encara futura (p. ex. una
             // ampliació que arrenca més endavant) és, ara mateix, una reserva.
@@ -260,11 +267,12 @@ export default async function EstanciesPage({
             const cfg = ESTAT_CONFIG[estatEfectiu];
             // Color del badge coordinat amb l'avatar: verd hi és · taronja amb fiança ·
             // vermell no hi és (reserva futura en blau, cancel·lada en neutre).
-            const badgeTone: 'neutral' | 'info' | 'success' | 'warning' | 'danger' =
+            const badgeTone: 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'custodia' =
               estatEfectiu === 'RESERVA' ? 'info'
               : estatEfectiu === 'CANCELLADA' ? 'neutral'
               : estatColor === 'verd' ? 'success'
               : estatColor === 'taronja' ? 'warning'
+              : estatColor === 'turquesa' ? 'custodia'
               : 'danger';
             // Cobrament pendent (lila): en Reserva/En curs amb algun cobrament previst
             // sense pagar. No es marca si ja ha finalitzat o s'ha cancel·lat.
@@ -286,6 +294,9 @@ export default async function EstanciesPage({
                       {e.numContracte}/{e.anyContracte}
                     </span>
                     <Badge tone={badgeTone}>{cfg.label}</Badge>
+                    {estatColor === 'turquesa' && (
+                      <span className="rounded-full border border-teal-300 bg-white px-2 py-0.5 text-[11px] font-medium text-teal-800">Dipòsit</span>
+                    )}
                     {teCobramentPendent && (
                       <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-medium text-violet-700">
                         € Cobrament pendent

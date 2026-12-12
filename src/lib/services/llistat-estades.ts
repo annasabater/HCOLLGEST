@@ -25,7 +25,7 @@ export async function getTramsLlistat(restringit: boolean): Promise<TramLlistat[
         select: { esTitular: true, huesped: { select: { id: true, nom: true, cognom1: true, cognom2: true, telefon: true, numDocument: true } } },
       },
       cobraments: { select: { import: true, metode: true } },
-      diposits: { where: { estat: 'EN_CUSTODIA' }, select: { id: true }, take: 1 },
+      diposits: { where: { estat: 'EN_CUSTODIA' }, select: { esDiposit: true } },
     },
   });
   return estades
@@ -48,7 +48,9 @@ export async function getTramsLlistat(restringit: boolean): Promise<TramLlistat[
       cobrat: e.cobraments
         .filter((c) => !(restringit && c.metode === 'ALTRES'))
         .reduce((a, c) => a + Number(c.import), 0),
-      fiancaEnCustodia: !restringit && e.diposits.length > 0,
+      // Fiança (es torna en marxar) i dipòsit documentat (`esDiposit`), per separat.
+      fiancaEnCustodia: !restringit && e.diposits.some((d) => !d.esDiposit),
+      dipositEnCustodia: !restringit && e.diposits.some((d) => d.esDiposit),
     }));
 }
 

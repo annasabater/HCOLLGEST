@@ -3,11 +3,12 @@
  * llegeix la BD. Per defecte una fila per estada (cada ampliació a part), com la llista
  * d'Estades; amb `agrupar`, una per CONTRACTE: l'estada i totes les seves ampliacions
  * (cadena `estanciaOrigenId`), amb la primera entrada, l'última sortida i les nits de tots. L'estat i el color són els mateixos que a la llista d'Estades:
- * blau reserva · verd hi és · taronja hi és amb fiança · vermell ja no hi és.
+ * blau reserva · verd hi és · turquesa hi és amb dipòsit · taronja hi és amb fiança ·
+ * vermell ja no hi és.
  */
 
-export type EstatLlistat = 'RESERVA' | 'EN_CURS' | 'FIANCA' | 'FINALITZADA' | 'CANCELLADA';
-/** Els filtres «Quines» (la fiança compta com a «En curs»). */
+export type EstatLlistat = 'RESERVA' | 'EN_CURS' | 'DIPOSIT' | 'FIANCA' | 'FINALITZADA' | 'CANCELLADA';
+/** Els filtres «Quines» (dipòsit i fiança compten com a «En curs»). */
 export type FiltreEstat = 'RESERVA' | 'EN_CURS' | 'FINALITZADA' | 'CANCELLADA';
 export type OrdreLlistat = 'entrada' | 'contracte' | 'habitacio' | 'nom';
 
@@ -26,8 +27,10 @@ export interface TramLlistat {
   viatgers: { id: string; nom: string; telefon: string | null; document: string | null; esTitular: boolean }[];
   /** Cobrat (cobraments, sense fiances ni dipòsits). */
   cobrat: number;
-  /** Té alguna fiança o dipòsit encara guardat. */
+  /** Té alguna FIANÇA encara guardada (la que es torna en marxar). */
   fiancaEnCustodia: boolean;
+  /** Té algun DIPÒSIT (documentat, `esDiposit`) encara guardat. */
+  dipositEnCustodia?: boolean;
 }
 
 export interface FilaLlistat {
@@ -69,7 +72,7 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
 
 /** L'estat d'un contracte, com el calcula la llista d'Estades (per dates, no només el guardat). */
 export function estatContracte(
-  t: { entrada: string | null; sortida: string | null; totesCancellades: boolean; finalitzada: boolean; fianca: boolean; reservaGuardada?: boolean },
+  t: { entrada: string | null; sortida: string | null; totesCancellades: boolean; finalitzada: boolean; fianca: boolean; diposit?: boolean; reservaGuardada?: boolean },
   avui: string,
 ): EstatLlistat {
   if (t.totesCancellades) return 'CANCELLADA';
@@ -78,10 +81,11 @@ export function estatContracte(
   if (t.entrada && t.entrada > avui) return 'RESERVA';
   if (t.finalitzada || (t.sortida && t.sortida <= avui)) return 'FINALITZADA';
   if (!t.entrada) return 'RESERVA';
-  return t.fianca ? 'FIANCA' : 'EN_CURS';
+  // Si en té de les dues, mana la fiança (taronja).
+  return t.fianca ? 'FIANCA' : t.diposit ? 'DIPOSIT' : 'EN_CURS';
 }
 
-const filtreDe = (e: EstatLlistat): FiltreEstat => (e === 'FIANCA' ? 'EN_CURS' : e);
+const filtreDe = (e: EstatLlistat): FiltreEstat => (e === 'FIANCA' || e === 'DIPOSIT' ? 'EN_CURS' : e);
 
 /** «26014_1» → 26014 (el número del contracte, sense l'ampliació). */
 const base = (n: string) => n.split(/[_.]/)[0]!;
@@ -139,6 +143,7 @@ export function construeixLlistat(trams: TramLlistat[], o: OpcionsLlistat): Fila
         totesCancellades,
         finalitzada: ultim.estat === 'FINALITZADA',
         fianca: actual.fiancaEnCustodia,
+        diposit: !!actual.dipositEnCustodia,
         reservaGuardada: actual.estat === 'RESERVA',
       },
       o.avui,
@@ -192,6 +197,7 @@ export function construeixLlistat(trams: TramLlistat[], o: OpcionsLlistat): Fila
 export const ESTAT_LLISTAT: Record<EstatLlistat, { label: string; fons: string; text: string; punt: string }> = {
   RESERVA: { label: 'Reserva', fons: '#e0f2fe', text: '#0369a1', punt: '#38bdf8' },
   EN_CURS: { label: 'En curs', fons: '#d1fae5', text: '#047857', punt: '#34d399' },
+  DIPOSIT: { label: 'En curs', fons: '#ccfbf1', text: '#0f766e', punt: '#14b8a6' },
   FIANCA: { label: 'En curs', fons: '#fef3c7', text: '#b45309', punt: '#fbbf24' },
   FINALITZADA: { label: 'Finalitzada', fons: '#ffe4e6', text: '#be123c', punt: '#fb7185' },
   CANCELLADA: { label: 'Cancel·lada', fons: '#f1f5f9', text: '#64748b', punt: '#cbd5e1' },
@@ -242,7 +248,7 @@ export function csvLlistat(files: FilaLlistat[], c: ColumnesLlistat, nomPropi: (
     dia(f.entrada),
     dia(f.sortida),
     f.nits,
-    ESTAT_LLISTAT[f.estat].label + (f.estat === 'FIANCA' ? ' (fiança)' : ''),
+    ESTAT_LLISTAT[f.estat].label + (f.estat === 'FIANCA' ? ' (fiança)' : f.estat === 'DIPOSIT' ? ' (dipòsit)' : ''),
     ...(c.imports ? [f.cobrat.toFixed(2).replace('.', ',')] : []),
   ];
   return [cap, ...files.map(fila)].map((r) => r.map(cel).join(';')).join('\r\n');

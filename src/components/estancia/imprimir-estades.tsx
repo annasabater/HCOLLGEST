@@ -264,7 +264,7 @@ export function ImprimirEstades({ potDocument }: { potDocument: boolean }) {
                             <span className="truncate">{f.persones.map(nomPropi).join(', ') || '—'}</span>
                           </span>
                           <span className="block text-xs text-slate-500">
-                            {e.label}{f.estat === 'FIANCA' ? ' (fiança)' : ''} · {f.numero ? `Contracte ${f.numero}` : 'Sense contracte'}
+                            {e.label}{f.estat === 'FIANCA' ? ' (fiança)' : f.estat === 'DIPOSIT' ? ' (dipòsit)' : ''} · {f.numero ? `Contracte ${f.numero}` : 'Sense contracte'}
                             {f.habitacions.length ? ` · Hab. ${f.habitacions.join('/')}` : ''} · {dc(f.entrada)} → {dc(f.sortida)}
                           </span>
                         </span>

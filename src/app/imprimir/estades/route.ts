@@ -80,7 +80,7 @@ export async function GET(req: Request) {
     return `<tr><td class="hab" style="box-shadow:inset 3px 0 0 ${e.punt}">${esc(f.habitacions.join('/')) || '—'}</td>` +
       `<td${f.numero ? '' : ' class="g"'}>${esc(f.numero) || '—'}</td><td>${persones(f)}</td>` +
       `<td class="nw">${dc(f.entrada)}</td><td class="nw">${dc(f.sortida)}</td><td class="n">${f.nits}</td>` +
-      `<td><span class="est" style="background:${e.fons};color:${e.text}"><i style="background:${e.punt}"></i>${e.label}</span></td>` +
+      `<td><span class="est" style="background:${e.fons};color:${e.text}"><i style="background:${e.punt}"></i>${e.label}</span>${f.estat === 'FIANCA' ? '<span class="sub">amb fiança</span>' : f.estat === 'DIPOSIT' ? '<span class="sub">amb dipòsit</span>' : ''}</td>` +
       `${col.imports ? `<td class="n nw">${f.cobrat ? eur(f.cobrat) : '—'}</td>` : ''}</tr>`;
   };
 
@@ -113,6 +113,7 @@ th.n, td.n { text-align: right; }
 .ext { color: #777; font-size: 10px; white-space: nowrap; }
 .est { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .est i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.sub { display: block; margin-top: 1px; font-size: 9px; color: #777; }
 tfoot td { border-top: 1.5px solid #7a1f2b; border-bottom: 0; font-weight: 700; color: #1f1f1f; padding-top: 6px; background: none !important; }
 .buit { color: #888; padding: 20px 6px; }
 footer { margin-top: 10px; font-size: 9.5px; color: #999; border-top: 1px solid #e4e4e4; padding-top: 6px; }
@@ -141,7 +142,7 @@ ${files.length ? `<table>
 <tbody>${files.map(fila).join('')}</tbody>
 <tfoot><tr><td></td><td></td><td>${files.length} ${files.length === 1 ? 'estada' : 'estades'} · ${clients} ${clients === 1 ? 'client' : 'clients'}</td><td></td><td></td><td class="n">${nits.toLocaleString('es-ES')}</td><td></td>${col.imports ? `<td class="n nw">${eur(cobrat)}</td>` : ''}</tr></tfoot>
 </table>` : '<p class="buit">Cap estada amb aquests filtres.</p>'}
-<footer>Com a Estades: <b style="color:#047857">verd</b> hi és · <b style="color:#b45309">taronja</b> hi és amb fiança · <b style="color:#be123c">vermell</b> ja no hi és · <b style="color:#0369a1">blau</b> reserva · ${o.agrupar ? 'Una fila per contracte (amb les ampliacions); nits de tot el contracte' : 'Una fila per estada, com a Estades (cada ampliació a part)'}</footer>
+<footer>Com a Estades: <b style="color:#047857">verd</b> hi és · <b style="color:#0f766e">turquesa</b> hi és amb dipòsit · <b style="color:#b45309">taronja</b> hi és amb fiança · <b style="color:#be123c">vermell</b> ja no hi és · <b style="color:#0369a1">blau</b> reserva · ${o.agrupar ? 'Una fila per contracte (amb les ampliacions); nits de tot el contracte' : 'Una fila per estada, com a Estades (cada ampliació a part)'}</footer>
 </div>
 <script>
 // La barra (Tornar / Excel / Imprimir) només quan el full s'obre sol, no dins la vista prèvia.

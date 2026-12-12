@@ -71,6 +71,16 @@ describe('construeixLlistat', () => {
     expect(construeixLlistat(trams, { avui, estats: ['CANCELLADA'] }).map((f) => f.clau)).toEqual(['k']);
   });
 
+  it('dipòsit (turquesa) ≠ fiança (taronja); si en té de les dues, mana la fiança', () => {
+    const r = construeixLlistat([
+      t({ id: 'd', entrada: '2026-12-03', sortida: '2026-12-20', dipositEnCustodia: true }),
+      t({ id: 'f', entrada: '2026-12-03', sortida: '2026-12-20', fiancaEnCustodia: true }),
+      t({ id: 'df', entrada: '2026-12-03', sortida: '2026-12-20', fiancaEnCustodia: true, dipositEnCustodia: true }),
+      t({ id: 'x', entrada: '2026-07-01', sortida: '2026-07-20', dipositEnCustodia: true }),
+    ], { avui, estats: ['EN_CURS', 'FINALITZADA'] });
+    expect(Object.fromEntries(r.map((f) => [f.clau, f.estat]))).toEqual({ d: 'DIPOSIT', f: 'FIANCA', df: 'FIANCA', x: 'FINALITZADA' });
+  });
+
   it('la fiança és la del tram d’ara, no la d’un tram anterior', () => {
     const r = construeixLlistat([
       t({ id: 'a', entrada: '2026-10-14', sortida: '2026-11-14', fiancaEnCustodia: true }),
