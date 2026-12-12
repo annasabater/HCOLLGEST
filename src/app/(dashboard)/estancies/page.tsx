@@ -7,6 +7,10 @@ import { Badge } from '@/components/ui/badge';
 import { Paginacio } from '@/components/ui/paginacio';
 import { EstanciesOrdre } from '@/components/estancia/estancies-ordre';
 import { EstanciesCerca } from '@/components/estancia/estancies-cerca';
+import { ImprimirEstades } from '@/components/estancia/imprimir-estades';
+import { getSessionUser } from '@/lib/auth/session';
+import { teVistaRestringida } from '@/lib/auth/restriccions';
+import { ROLES_WRITE } from '@/lib/auth/rbac';
 import { formatDate } from '@/lib/utils';
 import { ESTAT_ENVIAMENT_LABELS } from '@/lib/validation/enums';
 import type { EstatEnviament, EstatEstancia, Prisma } from '@prisma/client';
@@ -125,6 +129,7 @@ export default async function EstanciesPage({
     : {};
   const where: Prisma.EstanciaWhereInput = { AND: [{ deletedAt: null }, whereEstat(estatSel), cercaWhere] };
   const total = await prisma.estancia.count({ where });
+  const user = await getSessionUser();
 
   const estancies = await prisma.estancia.findMany({
     where,
@@ -163,9 +168,12 @@ export default async function EstanciesPage({
         title="Estades"
         subtitle={`${total} estades`}
         actions={
-          <Link href="/estancies/nou">
-            <Button><Plus className="h-4 w-4" /> Nova estada</Button>
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <ImprimirEstades potDocument={!!user && !teVistaRestringida(user) && ROLES_WRITE.includes(user.role)} />
+            <Link href="/estancies/nou">
+              <Button><Plus className="h-4 w-4" /> Nova estada</Button>
+            </Link>
+          </div>
         }
       />
 
