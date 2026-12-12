@@ -84,4 +84,17 @@ describe('construeixFull · reserves', () => {
     expect(r.find((c) => c.clau === 'r')!.reserva).toBe(true);
     expect(r.find((c) => c.clau === 'a')!.reserva).toBe(false);
   });
+
+  it('és acabat només si tota la cadena (amb ampliacions) ja ha sortit', () => {
+    const h2 = [{ id: 'h2', nom: 'Altre', telefon: null, esTitular: true }];
+    const r = construeixFull([
+      est({ id: 'x', entrada: '2026-08-01', sortida: '2026-09-02' }),
+      est({ id: 'y', entrada: '2026-10-14', sortida: '2026-11-14', viatgers: h2 }),
+      est({ id: 'y1', origenId: 'y', entrada: '2026-11-14', sortida: '2027-01-14', viatgers: h2 }),
+      est({ id: 'z', entrada: '2026-11-01', sortida: '2026-12-12', viatgers: [{ id: 'h3', nom: 'Surt avui', telefon: null, esTitular: true }] }),
+    ], { avui: '2026-12-12' });
+    expect(r.find((c) => c.clau === 'x')!.acabat).toBe(true);
+    expect(r.find((c) => c.clau === 'y')!.acabat).toBe(false);
+    expect(r.find((c) => c.clau === 'z')!.acabat).toBe(false);
+  });
 });

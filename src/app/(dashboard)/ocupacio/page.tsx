@@ -143,6 +143,8 @@ export default function OcupacioPage() {
   }
 
   const totes = estades.length > 0 && triades.size === estades.length;
+  // Les que no surten al full perquè s'han tret (potser un altre dia, en un altre període).
+  const tretes = estades.filter((x) => !triades.has(x.clau));
   const url = useMemo(() => {
     const q = new URLSearchParams({ desde, fins, reserves: ambReserves ? '1' : '0' });
     // Si no se'n tria cap, el full queda buit (no «totes»): es marca amb un id que no existeix.
@@ -231,6 +233,17 @@ export default function OcupacioPage() {
         </Card>}
 
         <div className="min-w-0 border border-slate-200 bg-slate-200/60 p-3">
+          {!carregant && tretes.length > 0 && (
+            <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              <span className="min-w-0 flex-1">
+                <b className="font-semibold">{tretes.length === 1 ? '1 estada no surt' : `${tretes.length} estades no surten`} al full</b> perquè les vas treure:{' '}
+                {tretes.map((x) => x.persones.map(nomPropi).join(', ')).join(' · ')}
+              </span>
+              <button type="button" className="font-semibold text-brand-700 hover:underline" onClick={() => canviaTria(new Set(estades.map((x) => x.clau)))}>
+                Torna-les a posar
+              </button>
+            </div>
+          )}
           <div className="mb-2 flex flex-wrap justify-end gap-2">
             <div className="inline-flex h-9 items-stretch border border-slate-300 bg-white text-sm font-semibold text-slate-800">
               <button type="button" onClick={() => mesZoom(-0.1)} disabled={zoomEfectiu <= ZOOM_MIN} className="flex w-9 items-center justify-center hover:bg-slate-50 disabled:opacity-40" aria-label="Allunya" title="Allunya">

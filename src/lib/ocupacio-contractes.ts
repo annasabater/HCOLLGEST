@@ -53,6 +53,8 @@ export interface ContracteFull {
   notes: string | null;
   /** Reserva: encara no ha entrat (la primera entrada és després d'avui). */
   reserva: boolean;
+  /** Ja ha marxat: l'última sortida de tota la cadena (amb les ampliacions) és abans d'avui. */
+  acabat: boolean;
 }
 
 export interface OpcionsFull {
@@ -116,7 +118,9 @@ export function construeixFull(estades: EstadaFull[], o: OpcionsFull): Contracte
     const notes = o.restringit ? null : ordenats.map((e) => e.observacions?.trim()).filter(Boolean).pop() ?? null;
     const primera = trams[0]?.del ?? null;
     const reserva = !!o.avui && !!primera && primera > o.avui;
-    out.push({ clau, numero: numeros[0] ? base(numeros[0]) : null, habitacions, persones, trams, notes, reserva });
+    const ultima = trams.reduce<string | null>((m, t) => (t.al && (!m || t.al > m) ? t.al : m), null);
+    const acabat = !!o.avui && !!ultima && ultima < o.avui;
+    out.push({ clau, numero: numeros[0] ? base(numeros[0]) : null, habitacions, persones, trams, notes, reserva, acabat });
   }
 
   // Els més recents primer, tots barrejats per data d'entrada (els sense número de
