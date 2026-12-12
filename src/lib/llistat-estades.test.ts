@@ -16,11 +16,24 @@ const t = (p: Partial<TramLlistat> & { id: string }): TramLlistat => ({
 const avui = '2026-12-12';
 
 describe('construeixLlistat', () => {
+  it('per defecte, una fila per estada com a Estades (cada ampliació a part, amb el seu número i estat)', () => {
+    const r = construeixLlistat([
+      t({ id: 'a', numContracte: '26011', entrada: '2026-11-17', sortida: '2026-12-17' }),
+      t({ id: 'b', origenId: 'a', numContracte: '26011_1', entrada: '2026-12-17', sortida: '2027-01-17' }),
+      t({ id: 'r', estat: 'RESERVA', entrada: '2026-12-01', sortida: '2026-12-31' }), // desada com a reserva
+    ], { avui });
+    expect(r.map((f) => [f.clau, f.numero, f.estat, f.nits])).toEqual([
+      ['b', '26011_1', 'RESERVA', 31],
+      ['r', null, 'RESERVA', 30],
+      ['a', '26011', 'EN_CURS', 30],
+    ]);
+  });
+
   it('ajunta les ampliacions en un sol contracte (primera entrada, última sortida, nits de tots)', () => {
     const r = construeixLlistat([
       t({ id: 'a', numContracte: '26011', entrada: '2026-11-17', sortida: '2026-12-17', cobrat: 500 }),
       t({ id: 'b', origenId: 'a', numContracte: '26011_1', entrada: '2026-12-17', sortida: '2027-01-17', cobrat: 300 }),
-    ], { avui });
+    ], { avui, agrupar: true });
     expect(r).toHaveLength(1);
     expect(r[0]).toMatchObject({ clau: 'a', numero: '26011', entrada: '2026-11-17', sortida: '2027-01-17', nits: 61, cobrat: 800, estat: 'EN_CURS' });
   });
@@ -66,7 +79,7 @@ describe('construeixLlistat', () => {
       // Al revés: el tram d'ara té fiança i l'ampliació que encara no ha començat no.
       t({ id: 'g', entrada: '2026-12-03', sortida: '2026-12-14', fiancaEnCustodia: true }),
       t({ id: 'g1', origenId: 'g', entrada: '2026-12-14', sortida: '2026-12-18' }),
-    ], { avui });
+    ], { avui, agrupar: true });
     expect(r.find((f) => f.clau === 'a')!.estat).toBe('EN_CURS');
     expect(r.find((f) => f.clau === 'g')!.estat).toBe('FIANCA');
   });
@@ -75,7 +88,7 @@ describe('construeixLlistat', () => {
     const r = construeixLlistat([
       t({ id: 'a', entrada: '2026-11-01', sortida: '2026-12-01' }),
       t({ id: 'b', origenId: 'a', entrada: '2026-12-01', sortida: '2027-01-01', estat: 'CANCELLADA' }),
-    ], { avui });
+    ], { avui, agrupar: true });
     expect(r[0]).toMatchObject({ sortida: '2026-12-01', nits: 30, estat: 'FINALITZADA' });
   });
 
@@ -83,7 +96,7 @@ describe('construeixLlistat', () => {
     const r = construeixLlistat([
       t({ id: 'a', viatgers: [{ id: 'h2', nom: 'B', telefon: null, document: null, esTitular: false }, { id: 'h1', nom: 'A', telefon: '600', document: null, esTitular: true }] }),
       t({ id: 'b', origenId: 'a', entrada: '2026-12-01', sortida: '2026-12-20', viatgers: [{ id: 'h1', nom: 'A', telefon: null, document: 'X1', esTitular: true }] }),
-    ], { avui });
+    ], { avui, agrupar: true });
     expect(r[0]!.persones).toEqual([
       { id: 'h1', nom: 'A', telefon: '600', document: 'X1' },
       { id: 'h2', nom: 'B', telefon: null, document: null },
@@ -108,7 +121,8 @@ describe('construeixLlistat', () => {
 describe('opcionsDeParams', () => {
   it('llegeix la URL i descarta el que no és vàlid', () => {
     const o = opcionsDeParams(new URLSearchParams('desde=2026-01-01&fins=2025-01-01&estats=EN_CURS,XX&ordre=nom&treure=a,b'), avui);
-    expect(o).toMatchObject({ desde: '2026-01-01', fins: '2026-01-01', estats: ['EN_CURS'], ordre: 'nom', excloses: ['a', 'b'], buit: false });
+    expect(o).toMatchObject({ desde: '2026-01-01', fins: '2026-01-01', estats: ['EN_CURS'], ordre: 'nom', excloses: ['a', 'b'], buit: false, agrupar: false });
+    expect(opcionsDeParams(new URLSearchParams('agrupa=1'), avui).agrupar).toBe(true);
     expect(opcionsDeParams(new URLSearchParams('contractes=-'), avui)).toMatchObject({ desde: null, fins: null, estats: undefined, buit: true, claus: undefined });
   });
 });

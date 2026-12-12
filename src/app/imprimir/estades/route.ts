@@ -1,9 +1,9 @@
 /**
  * Llistat d'estades per imprimir o desar com a PDF (Estades → «Imprimir / PDF»):
  *   /imprimir/estades?[desde=&fins=][&estats=EN_CURS,RESERVA,…][&ordre=][&contractes=clau,…]
- *                     [&tel=1][&doc=1][&imp=1][&format=csv][&auto=1]
- * Una fila per contracte (amb les ampliacions), tots els clients, i l'estat amb els colors
- * de la llista d'Estades. Sense desde/fins: totes. `doc` només per a ADMIN/RECEPCIO.
+ *                     [&agrupa=1][&tel=1][&doc=1][&imp=1][&format=csv][&auto=1]
+ * Una fila per estada, com la llista d'Estades (amb `agrupa`, una per contracte amb les
+ * ampliacions), tots els clients, i l'estat amb els colors de la llista d'Estades. Sense desde/fins: totes. `doc` només per a ADMIN/RECEPCIO.
  */
 import { redirect } from 'next/navigation';
 import { getSessionUser } from '@/lib/auth/session';
@@ -141,7 +141,7 @@ ${files.length ? `<table>
 <tbody>${files.map(fila).join('')}</tbody>
 <tfoot><tr><td></td><td></td><td>${files.length} ${files.length === 1 ? 'estada' : 'estades'} · ${clients} ${clients === 1 ? 'client' : 'clients'}</td><td></td><td></td><td class="n">${nits.toLocaleString('es-ES')}</td><td></td>${col.imports ? `<td class="n nw">${eur(cobrat)}</td>` : ''}</tr></tfoot>
 </table>` : '<p class="buit">Cap estada amb aquests filtres.</p>'}
-<footer>Com a Estades: <b style="color:#047857">verd</b> hi és · <b style="color:#b45309">taronja</b> hi és amb fiança · <b style="color:#be123c">vermell</b> ja no hi és · <b style="color:#0369a1">blau</b> reserva · Una fila per contracte (amb les ampliacions); nits de tot el contracte</footer>
+<footer>Com a Estades: <b style="color:#047857">verd</b> hi és · <b style="color:#b45309">taronja</b> hi és amb fiança · <b style="color:#be123c">vermell</b> ja no hi és · <b style="color:#0369a1">blau</b> reserva · ${o.agrupar ? 'Una fila per contracte (amb les ampliacions); nits de tot el contracte' : 'Una fila per estada, com a Estades (cada ampliació a part)'}</footer>
 </div>
 <script>
 // La barra (Tornar / Excel / Imprimir) només quan el full s'obre sol, no dins la vista prèvia.

@@ -1,8 +1,8 @@
 /**
  * Llistat d'estades per imprimir (Estades → «Imprimir / PDF»). Pur i testejat; el servei
- * llegeix la BD. Una fila per CONTRACTE: l'estada i totes les seves ampliacions (cadena
- * `estanciaOrigenId`), amb tots els clients, la primera entrada, l'última sortida i les
- * nits de tots els trams. L'estat i el color són els mateixos que a la llista d'Estades:
+ * llegeix la BD. Per defecte una fila per estada (cada ampliació a part), com la llista
+ * d'Estades; amb `agrupar`, una per CONTRACTE: l'estada i totes les seves ampliacions
+ * (cadena `estanciaOrigenId`), amb la primera entrada, l'última sortida i les nits de tots. L'estat i el color són els mateixos que a la llista d'Estades:
  * blau reserva · verd hi és · taronja hi és amb fiança · vermell ja no hi és.
  */
 
@@ -55,6 +55,11 @@ export interface OpcionsLlistat {
   claus?: string[];
   /** O bé: totes menys aquestes (les tretes de la llista; URL més curta). */
   excloses?: string[];
+  /**
+   * Ajunta cada estada amb les seves ampliacions en una sola fila. Per defecte NO: una
+   * fila per estada, com la llista d'Estades (decisió de l'Anna: que surti el mateix).
+   */
+  agrupar?: boolean;
 }
 
 const DIA = 86_400_000;
@@ -64,10 +69,12 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
 
 /** L'estat d'un contracte, com el calcula la llista d'Estades (per dates, no només el guardat). */
 export function estatContracte(
-  t: { entrada: string | null; sortida: string | null; totesCancellades: boolean; finalitzada: boolean; fianca: boolean },
+  t: { entrada: string | null; sortida: string | null; totesCancellades: boolean; finalitzada: boolean; fianca: boolean; reservaGuardada?: boolean },
   avui: string,
 ): EstatLlistat {
   if (t.totesCancellades) return 'CANCELLADA';
+  // Com a Estades: una estada desada com a RESERVA continua sent reserva.
+  if (t.reservaGuardada) return 'RESERVA';
   if (t.entrada && t.entrada > avui) return 'RESERVA';
   if (t.finalitzada || (t.sortida && t.sortida <= avui)) return 'FINALITZADA';
   if (!t.entrada) return 'RESERVA';
@@ -93,7 +100,7 @@ export function construeixLlistat(trams: TramLlistat[], o: OpcionsLlistat): Fila
 
   const grups = new Map<string, TramLlistat[]>();
   for (const t of trams) {
-    const k = arrel(t);
+    const k = o.agrupar ? arrel(t) : t.id;
     grups.set(k, [...(grups.get(k) ?? []), t]);
   }
 
@@ -132,6 +139,7 @@ export function construeixLlistat(trams: TramLlistat[], o: OpcionsLlistat): Fila
         totesCancellades,
         finalitzada: ultim.estat === 'FINALITZADA',
         fianca: actual.fiancaEnCustodia,
+        reservaGuardada: actual.estat === 'RESERVA',
       },
       o.avui,
     );
@@ -151,7 +159,7 @@ export function construeixLlistat(trams: TramLlistat[], o: OpcionsLlistat): Fila
     const numeros = vius.map((t) => t.numContracte?.trim()).filter((n): n is string => !!n);
     out.push({
       clau,
-      numero: numeros[0] ? base(numeros[0]) : null,
+      numero: numeros[0] ? (o.agrupar ? base(numeros[0]) : numeros[0]) : null,
       habitacions: [...new Set(vius.map((t) => t.habitacio).filter((h): h is string => !!h))],
       persones,
       entrada,
@@ -208,7 +216,10 @@ export function opcionsDeParams(sp: URLSearchParams, avui: string): OpcionsLlist
   const c = sp.get('contractes');
   const llista = (v: string | null) => (v ? v.split(',').map((x) => x.trim()).filter(Boolean) : undefined);
   const claus = c !== '-' ? llista(c) : undefined;
-  return { avui, desde, fins: desde && fins && fins < desde ? desde : fins, estats, ordre, claus, excloses: llista(sp.get('treure')), buit: c === '-' };
+  return {
+    avui, desde, fins: desde && fins && fins < desde ? desde : fins, estats, ordre, claus,
+    excloses: llista(sp.get('treure')), agrupar: sp.get('agrupa') === '1', buit: c === '-',
+  };
 }
 
 export interface ColumnesLlistat {

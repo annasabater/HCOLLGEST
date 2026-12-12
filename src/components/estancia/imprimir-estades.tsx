@@ -74,6 +74,7 @@ export function ImprimirEstades({ potDocument }: { potDocument: boolean }) {
   const [estats, setEstats] = useState<FiltreEstat[]>(['EN_CURS', 'RESERVA', 'FINALITZADA']);
   const [ordre, setOrdre] = useState<OrdreLlistat>('entrada');
   const [col, setCol] = useState({ tel: false, doc: false, imp: false });
+  const [agrupar, setAgrupar] = useState(false);
   const [files, setFiles] = useState<Fila[]>([]);
   const [tretes, setTretes] = useState<Set<string>>(new Set());
   const [carregant, setCarregant] = useState(false);
@@ -97,8 +98,9 @@ export function ImprimirEstades({ potDocument }: { potDocument: boolean }) {
     if (periode.fins) q.set('fins', periode.fins);
     q.set('estats', estats.join(','));
     q.set('ordre', ordre);
+    if (agrupar) q.set('agrupa', '1');
     return q;
-  }, [periode.desde, periode.fins, estats, ordre]);
+  }, [periode.desde, periode.fins, estats, ordre, agrupar]);
 
   useEffect(() => {
     if (!obert) return;
@@ -212,6 +214,9 @@ export function ImprimirEstades({ potDocument }: { potDocument: boolean }) {
                 <fieldset className="flex min-w-[12rem] flex-col gap-1">
                   <legend className="mb-1"><Titol>Què hi surt</Titol></legend>
                   <span className="flex min-h-8 items-center text-sm text-slate-500">Tots els clients de l&apos;estada</span>
+                  <label className="flex min-h-8 cursor-pointer items-center gap-2.5 text-sm text-slate-800">
+                    <input type="checkbox" checked={agrupar} onChange={(e) => setAgrupar(e.target.checked)} className="h-4 w-4 accent-brand-700" /> Ajunta les ampliacions en una fila
+                  </label>
                   <label className="flex min-h-8 cursor-pointer items-center gap-2.5 text-sm text-slate-800">
                     <input type="checkbox" checked={col.tel} onChange={(e) => setCol((c) => ({ ...c, tel: e.target.checked }))} className="h-4 w-4 accent-brand-700" /> Telèfon
                   </label>
