@@ -55,6 +55,7 @@ I una segona idea, igual d'important:
 | Tornes la fiança o el dipòsit en marxar. | Botó «Tornar». No cal cap document. |
 | Et quedes la fiança (o una part) per un desperfecte. | Botó «Retenir» i escriu el motiu. |
 | L'hoste marxa abans i li tornes diners. | «Marxarà abans» → «Ha marxat» → «Torno diners». Després, a «Facturació», «Factura rectificativa». |
+| Li tornes diners sense que marxi (p. ex. entra més tard). | «Pagaments i fiances» → «Tornar diners» (i canvia les dates amb «Editar»). Després, a «Facturació», «Factura rectificativa». |
 | Vols enviar un preu a algú que encara no ha vingut. | «Nou pressupost» (a `/pressupostos`) o «Fer pressupost» (a l'estada). |
 | T'has equivocat en una factura que encara no és a Veri*Factu. | Llapis de la factura a l'estada, o «Desar canvis» a la impressió. |
 | T'has equivocat en una factura que ja té registre Veri*Factu. | No es pot editar: cal una «Factura rectificativa». |
@@ -273,9 +274,10 @@ Si has premut «Ja està pagat» sense voler, ves a l'estada → «Cobraments pe
 Per apuntar que has **tornat diners** a un hoste (per exemple, perquè ha marxat abans). Una devolució es desa com un pagament amb import **negatiu**, i així resta de l'ingrés.
 
 **On és**
-Fitxa de l'estada, botó «Marxarà abans» i, el dia que marxa, «Ha marxat».
+- Si **marxa abans**: fitxa de l'estada, botó «Marxarà abans» i, el dia que marxa, «Ha marxat».
+- Si li tornes diners **sense que marxi** (per exemple, entra més tard i li tornes els dies que ja no farà): caixa «Pagaments i fiances», botó «Tornar diners» (vegeu més avall).
 
-**Pas a pas**
+**Pas a pas (marxa abans)**
 
 1. Si encara no ho havies fet, prem «Marxarà abans» i posa el dia que creu que marxarà. Desa.
 2. El dia que marxa, prem «Ha marxat» i tria el dia real («El dia que va dir», «Avui» o «Un altre dia»).
@@ -283,8 +285,15 @@ Fitxa de l'estada, botó «Marxarà abans» i, el dia que marxa, «Ha marxat».
 4. Escriu l'«Import €» que tornes (en positiu; l'app ja el posarà en negatiu) i el «Mètode».
 5. Prem «Confirmar».
 
+**Pas a pas (sense que marxi: «Tornar diners»)**
+
+1. A «Pagaments i fiances», prem «Tornar diners». (Només surt si l'hoste ha pagat alguna cosa.)
+2. Escriu l'«Import que tornes (€)» (en positiu), tria «Com li tornes» i revisa el «Motiu» (per defecte, «canvi de dates de l'estada»).
+3. Prem «Desar devolució». No pots tornar més del que ha pagat.
+4. Si canvien els dies, canvia també les dates de l'estada amb «Editar».
+
 **Què passa després / d'on surten les dades**
-- A «Pagaments i fiances» apareix un pagament negatiu amb el text «Devolució per sortida anticipada».
+- A «Pagaments i fiances» apareix un pagament negatiu amb el text «Devolució per sortida anticipada» (o «Devolució: …» amb el motiu, si l'has fet amb «Tornar diners»).
 - La devolució es data **el dia de l'últim pagament** de l'hoste (no el dia que la fas). Així, al balanç, es resta del mateix mes on va entrar el diner i l'ingrés d'aquell mes queda net.
 - L'estada passa a finalitzada, s'allibera l'habitació i queda una nota interna.
 - A «Facturació» apareix el botó «Factura rectificativa» (si l'estada ja tenia alguna factura).
@@ -297,7 +306,7 @@ A l'estada, prem «Canviar la sortida real» i tria «El dia oficial» (s'ha que
 
 **Compte!**
 - Els diners només es poden tornar el primer cop que marques «Ha marxat». Si després canvies el dia amb «Canviar la sortida real», no se'n crea cap altra devolució.
-- Fora de la sortida, a la caixa «Pagaments i fiances» no hi ha cap botó per apuntar una devolució (el formulari només accepta imports positius). Mira els DUBTES.
+- Si l'has apuntada amb «Tornar diners» i t'has equivocat, elimina-la com qualsevol pagament (mira «Com faig per corregir o eliminar un pagament») i torna-la a fer.
 - Tornar una **fiança** no és una devolució. Per a les fiances fes servir el botó «Tornar» (mira «Com faig per tornar una fiança o un dipòsit»).
 
 ---
@@ -1465,7 +1474,7 @@ No. Té base, IVA i total a zero als comptes. Al llibre d'IVA l'import va a la c
 No. Fes «Fiscal de simplificades». Les simplificades es conserven i el llibre d'IVA no duplica l'IVA.
 
 **10. Per què el botó «Factura rectificativa» no em surt?**
-Perquè només surt quan hi ha una **devolució** registrada (un pagament negatiu sense factura) i una factura positiva per rectificar. Registra primer la devolució («Marxarà abans» → «Ha marxat» → «Torno diners»).
+Perquè només surt quan hi ha una **devolució** registrada (un pagament negatiu sense factura) i una factura positiva per rectificar. Registra primer la devolució: «Ha marxat» → «Torno diners» si marxa abans, o «Pagaments i fiances» → «Tornar diners» si no marxa.
 
 **11. Per què la rectificativa no segueix el número del contracte (26001.1)?**
 Perquè la llei (RD 1619/2012, art. 6.1.a) obliga a fer les rectificatives en una sèrie pròpia. Per això són R26-001, R26-002…
@@ -1508,7 +1517,7 @@ No: per a l'allotjament, la simplificada només arriba a 400 € IVA inclòs. Fe
 6. **Missatge contradictori en eliminar una factura.** Al detall de la factura (`/factures/[id]`) el missatge diu que els cobraments «deixaran de comptar com a ingrés», però el codi els desvincula i continuen comptant. El missatge de l'estada i de la llista («Els pagaments tornen a «a compte»») és el correcte. Corregir el text?
 7. **Editar número al detall de la factura.** El component «Editar número» de `/factures/[id]` desa el número com «AAAA-seqüència» (per exemple, de 26001 a «2026-26001»). Sembla un error amb les numeracions de contracte i fiscals.
 8. **Data de la rectificativa.** *(Resolt al codi actual: ara es data el dia que es crea.)* Les rectificatives creades abans del canvi poden portar la data d'entrada de l'estada; revisar-les si cal.
-9. **Devolucions fora de la sortida anticipada.** L'única manera de registrar una devolució des de la pantalla és «Ha marxat» → «Torno diners». Existeix un formulari de cobrament/devolució per factura (`cobrament-form`, API `/api/factures/[id]/cobraments`) que no es fa servir enlloc. Com s'ha de registrar una devolució que no sigui per sortida anticipada?
+9. **Devolucions fora de la sortida anticipada.** *(Resolt: botó «Tornar diners» a «Pagaments i fiances», API `/api/estancies/[id]/devolucio`.)* Continua existint un formulari de cobrament/devolució per factura (`cobrament-form`, API `/api/factures/[id]/cobraments`) que no es fa servir enlloc.
 10. **Mode «simple + fiscal alhora».** Hi ha codi per crear les dues factures alhora («Nova factura simple + fiscal», «Crear les dues»), però cap botó l'obre. Està retirat o falta el botó?
 11. **Veri*Factu desactivat.** La creació de registres Veri*Factu està comentada al codi; la pantalla `/verifactu` diu «Factura fiscal creada i registre Veri*Factu generat» però no en genera. Confirmar l'estat real abans d'explicar-ho a l'usuària, i revisar aquest missatge.
 12. **Taxa turística (IEET) a la factura.** Només s'aplica des de `/verifactu` amb «Aplicar tassa turística…». El tractament a Veri*Factu (no subjecte, N1) està pendent de confirmar segons CLAUDE.md. S'ha d'explicar a l'usuària aquest camí o no s'utilitza?

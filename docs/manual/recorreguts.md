@@ -360,7 +360,7 @@ L'hoste havia pagat fins dissabte, però marxa dimecres, i li tornes una part.
 
 - **Eliminar l'estada.** No ho facis mai: desapareixeria del llibre de registre, que s'ha de conservar.
 - **Canviar a mà la data de sortida** amb «Editar». Fes servir sempre «Marxarà abans» → «Ha marxat».
-- **Buscar un altre botó per tornar diners.** Avui l'única manera d'apuntar una devolució és «Ha marxat» → «Torno diners».
+- **Buscar un altre botó per tornar diners.** Si marxa abans, la devolució es fa amb «Ha marxat» → «Torno diners»; «Tornar diners» (a «Pagaments i fiances») és per quan li tornes diners sense que marxi.
 - **Corregir la factura original** en lloc de fer la rectificativa. Si ja l'has entregada, la llei demana la rectificativa.
 - **«Reactivar (tornar a allotjat)» per error.** Torna l'estada a en curs i **esborra la devolució**. Si ho fas, revisa-ho tot.
 

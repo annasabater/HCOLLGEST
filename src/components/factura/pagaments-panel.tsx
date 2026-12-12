@@ -10,6 +10,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { getJSON, postJSON, patchJSON, delJSON, ApiError } from '@/lib/api';
 import { formatEur, formatDate } from '@/lib/utils';
 import { RepartirPagament } from './repartir-pagament';
+import { TornarDiners } from './tornar-diners';
 import {
   optionsFrom,
   metodeCobramentValues,
@@ -1018,6 +1019,7 @@ export function PagamentsPanel({
           >
             <FileText className="h-4 w-4" /> Afegir dipòsit
           </Button>
+          <TornarDiners estanciaId={estanciaId} pagaments={pagaments.map((p) => ({ import: p.import, data: p.data }))} />
         </div>
       )}
       {error && !open && <p className="text-sm text-red-600">{error}</p>}
