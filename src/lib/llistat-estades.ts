@@ -122,13 +122,16 @@ export function construeixLlistat(trams: TramLlistat[], o: OpcionsLlistat): Fila
     }
 
     const ultim = vius.at(-1)!;
+    // La fiança, només la del tram d'ARA (l'últim que ja ha començat), no la de trams
+    // anteriors: si el primer mes en tenia i ara ja no, surt verd (decisió de l'Anna).
+    const actual = [...vius].reverse().find((t) => !!t.entrada && t.entrada <= o.avui) ?? ultim;
     const estat = estatContracte(
       {
         entrada,
         sortida,
         totesCancellades,
         finalitzada: ultim.estat === 'FINALITZADA',
-        fianca: vius.some((t) => t.fiancaEnCustodia),
+        fianca: actual.fiancaEnCustodia,
       },
       o.avui,
     );

@@ -58,6 +58,19 @@ describe('construeixLlistat', () => {
     expect(construeixLlistat(trams, { avui, estats: ['CANCELLADA'] }).map((f) => f.clau)).toEqual(['k']);
   });
 
+  it('la fiança és la del tram d’ara, no la d’un tram anterior', () => {
+    const r = construeixLlistat([
+      t({ id: 'a', entrada: '2026-10-14', sortida: '2026-11-14', fiancaEnCustodia: true }),
+      t({ id: 'b', origenId: 'a', entrada: '2026-11-14', sortida: '2026-12-14' }),
+      t({ id: 'c', origenId: 'b', entrada: '2026-12-14', sortida: '2027-01-14' }),
+      // Al revés: el tram d'ara té fiança i l'ampliació que encara no ha començat no.
+      t({ id: 'g', entrada: '2026-12-03', sortida: '2026-12-14', fiancaEnCustodia: true }),
+      t({ id: 'g1', origenId: 'g', entrada: '2026-12-14', sortida: '2026-12-18' }),
+    ], { avui });
+    expect(r.find((f) => f.clau === 'a')!.estat).toBe('EN_CURS');
+    expect(r.find((f) => f.clau === 'g')!.estat).toBe('FIANCA');
+  });
+
   it('una ampliació cancel·lada no allarga el contracte', () => {
     const r = construeixLlistat([
       t({ id: 'a', entrada: '2026-11-01', sortida: '2026-12-01' }),
