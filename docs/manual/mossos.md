@@ -146,6 +146,7 @@ Al final del formulari de l'estada, botó «Desar com a esborrany».
 
 **Què passa després**
 - L'esborrany **no es pot pujar als Mossos** fins que estigui complet. Si passes el ratolí per sobre de l'etiqueta, hi posa: «Registre incomplet: completa les dades per poder pujar-lo a Mossos.»
+- A part de l'etiqueta, un esborrany es veu **igual que qualsevol altra estada**. Al bloc «Dades de l'estada», la línia «Mossos» posa «PENDENT DE PUJAR» (o «FORA DE TERMINI» si ja ha passat el termini), amb la nota «· esborrany: completa les dades per poder-la pujar». I el botó «Llibre registre» surt taronja «PER IMPRIMIR», com en qualsevol estada nova.
 - Quan l'app genera bé el fitxer de Mossos, treu l'etiqueta d'esborrany **sola**.
 - També la pots treure tu a mà: menú de més opcions de l'estada → «Treure esborrany». L'app et pregunta: «Marcar aquesta estada com a completa (treure esborrany)? Assegura't que les dades estan completes; la validació final es fa igualment en generar el fitxer de Mossos.»
 
@@ -168,14 +169,14 @@ Si has tret l'esborrany i encara faltaven dades, no passa res: quan intentis cre
 Crea el fitxer `.txt` amb les dades de l'estada, en el format exacte que demanen els Mossos. Després el puges tu al portal.
 
 **On és**
-Menú «Estades» → obre l'estada → a la dreta, targeta «Comunicació a Mossos» → botó «Descarregar .txt (manual)».
+Menú «Estades» → obre l'estada → a la dreta, bloc «Accions» → part «Mossos» → botó «.txt manual».
 
 **Pas a pas**
 
 1. Obre l'estada que vols comunicar.
-2. A la targeta «Comunicació a Mossos», clica «Descarregar .txt (manual)».
+2. Al bloc «Accions», a la part «Mossos», clica «.txt manual».
 
-[FOTO id=estada-targeta-mossos ruta=/estancies/:id descripcio="Targeta «Comunicació a Mossos» de la fitxa d'una estada, amb els dos botons i el text explicatiu de sota" marques="Comunicació a Mossos|Pujar a Mossos|Descarregar .txt (manual)"]
+[FOTO id=estada-targeta-mossos ruta=/estancies/:id descripcio="Bloc «Accions» de la fitxa d'una estada, part «Mossos», amb els dos botons i la llista de fitxers de sota" marques="Accions|Mossos|Pujar a Mossos|.txt manual"]
 
 3. S'obre una finestra que es diu «Revisa el que s'enviarà a Mossos». Aquí veus **tot el que es comunicarà a la policia**, en text normal.
 4. Si a dalt surt un requadre groc que diu «Hi ha dades incompletes (caldrà corregir-les o el portal ho rebutjarà):», llegeix la llista. Cal arreglar-ho abans de seguir.
@@ -191,7 +192,7 @@ Menú «Estades» → obre l'estada → a la dreta, targeta «Comunicació a Mos
 
 [FOTO id=modal-confirmacio-mossos ruta=/estancies/:id descripcio="Pas de «Confirmació final» amb l'avís vermell i els botons Enrere i Sí, generar i descarregar" marques="Confirmació final|Enrere|Sí, generar i descarregar"]
 
-11. El navegador descarrega el fitxer (per exemple `08043AAR02.014.txt`). A la targeta surt el missatge: «Fitxer … generat. Puja'l al portal de Mossos.»
+11. El navegador descarrega el fitxer (per exemple `08043AAR02.014.txt`). Al bloc «Accions» surt el missatge: «Fitxer … generat. Puja'l al portal de Mossos.»
 12. Ara puja el fitxer al portal. Ho expliquem a «Com pujo el fitxer al portal dels Mossos a mà».
 
 **Què passa després / d'on surten les dades**
@@ -285,12 +286,12 @@ Els Mossos no tenen cap connexió directa per a programes (no hi ha API). L'úni
 L'app entra sola al portal dels Mossos, hi puja el fitxer, llegeix la resposta i desa el comprovant. T'estalvia els passos manuals.
 
 **On és**
-Menú «Estades» → obre l'estada → targeta «Comunicació a Mossos» → botó «Pujar a Mossos».
+Menú «Estades» → obre l'estada → bloc «Accions» → part «Mossos» → botó «Pujar a Mossos».
 
 **Pas a pas**
 
 1. Obre l'estada.
-2. A la targeta «Comunicació a Mossos», clica «Pujar a Mossos».
+2. Al bloc «Accions», a la part «Mossos», clica «Pujar a Mossos».
 3. Surt una finestra «Pujar a Mossos automàticament» que pregunta: «Segur que vols enviar el contracte … a Mossos?»
 4. Si l'estada **ja s'havia comunicat**, surt un avís groc: «Aquesta estada ja s'ha comunicat a Mossos el …». Llegeix-lo bé: si tornes a enviar, els hostes surten per duplicat.
 
@@ -315,13 +316,13 @@ El portal dels Mossos no té connexió per a programes. L'app fa servir un naveg
 
 **Compte!**
 Missatges que pots veure:
-- «La pujada automàtica no està configurada (falta Browserbase). Afegeix BROWSERBASE_API_KEY i BROWSERBASE_PROJECT_ID a les variables d'entorn.» → La pujada automàtica no està activada. Fes servir «Descarregar .txt (manual)» o demana ajuda tècnica.
+- «La pujada automàtica no està configurada (falta Browserbase). Afegeix BROWSERBASE_API_KEY i BROWSERBASE_PROJECT_ID a les variables d'entorn.» → La pujada automàtica no està activada. Fes servir «.txt manual» o demana ajuda tècnica.
 - «Falten les credencials de Mossos (usuari/contrasenya). Configura-les a Configuració abans de pujar automàticament.» → Ves a `/config` i posa l'usuari i la contrasenya.
 - «Login a Mossos incorrecte (revisa usuari/contrasenya a Configuració).» → La contrasenya desada no és bona o ha caducat.
 - «No s'ha trobat el menú "Fitxers massius de viatgers".» / «No s'ha trobat el camp per adjuntar el fitxer.» / «No s'ha trobat el camp d'usuari al portal de Mossos.» → El portal ha canviat o no respon. Fes l'enviament manual.
 - «Mossos ha rebutjat el fitxer:» seguit d'una llista amb punts. L'app resumeix cada error, per exemple: «número de suport incorrecte (DNI/NIF: 3 lletres + 6 dígits; NIE: «E» + 8 dígits).», «falta el segon cognom (obligatori amb DNI/NIF).», «número de document incorrecte o buit.», «falta el parentesc (obligatori si és menor).», «data incorrecta (naixement/expedició) o posterior a avui.», «codi de municipi/província (INE) o localitat incorrecte.», «nacionalitat/país incorrecte (codi ISO).»
 - «Error de connexió pujant a Mossos.» → Problema d'internet. Torna-ho a provar.
-- Aquest botó **no obre** la finestra de revisió. Envia les dades tal com estan a l'estada, i com a tipus de pagament fa servir «Pagament a destinació». Si vols revisar o canviar res abans, fes servir «Descarregar .txt (manual)».
+- Aquest botó **no obre** la finestra de revisió. Envia les dades tal com estan a l'estada, i com a tipus de pagament fa servir «Pagament a destinació». Si vols revisar o canviar res abans, fes servir «.txt manual».
 - La sessió i les contrasenyes **no queden escrites enlloc** de l'app (no es guarden als registres interns).
 
 ---
@@ -332,7 +333,8 @@ Missatges que pots veure:
 Cada vegada que l'app crea un fitxer per a una estada, en guarda un «enviament» amb un estat. Així saps què s'ha comunicat i què no.
 
 **On és**
-- A la fitxa de l'estada, targeta «Comunicació a Mossos», una fila per cada fitxer.
+- A la fitxa de l'estada, bloc «Accions», part «Mossos»: una fila per cada fitxer, a sota dels botons.
+- A la fitxa de l'estada, bloc «Dades de l'estada», línia «Mossos»: «PUJAT» si hi ha algun enviament «Enviat» o «Acceptat»; si no, «PENDENT DE PUJAR» o «FORA DE TERMINI» amb la data límit (24 hores des de l'entrada). En una ampliació hi posa «Comunicat amb l'estada original».
 - Al «Llibre registre de viatgers» (`/llibre`), columna «Mossos».
 
 [FOTO id=enviament-fila-estat ruta=/estancies/:id descripcio="Fila d'un enviament amb el nom del fitxer, l'etiqueta d'estat, el contracte enviat i els botons Comprovant mossos i Eliminar" marques="Pendent|Contracte enviat:|Comprovant mossos|Eliminar"]
@@ -341,7 +343,7 @@ Cada vegada que l'app crea un fitxer per a una estada, en guarda un «enviament�
 
 | Estat a la pantalla | Què vol dir |
 |---|---|
-| «Pendent» (groc) | S'ha creat el fitxer, però l'app no sap si s'ha pujat. És l'estat que queda després de «Descarregar .txt (manual)». |
+| «Pendent» (groc) | S'ha creat el fitxer, però l'app no sap si s'ha pujat. És l'estat que queda després de «.txt manual». |
 | «Enviat» (blau) | Marcat com a enviat. |
 | «Acceptat» (verd) | El portal l'ha acceptat (és el que posa la pujada automàtica quan va bé). |
 | «Rebutjat» (vermell) | El portal l'ha rebutjat. |
@@ -402,7 +404,7 @@ Menú «Tauler» (pàgina d'inici). Hi ha diverses targetes, entre elles:
 La llei dona només 24 hores. El tauler és el primer que veus en obrir l'app, així no se t'escapa res.
 
 **Si t'has equivocat**
-Si has amagat un avís per error, avui no hi ha cap botó per tornar-lo a mostrar. Entra a l'estada i comprova la targeta «Comunicació a Mossos»: allà sempre veus l'estat real.
+Si has amagat un avís per error, avui no hi ha cap botó per tornar-lo a mostrar. Entra a l'estada i comprova el bloc «Accions» (part «Mossos») o la línia «Mossos» de «Dades de l'estada»: allà sempre veus l'estat real.
 
 **Compte!**
 - El tauler **no compta les hores**. No et diu «et queden 3 hores». Simplement et diu quines estades no estan comunicades. Fes l'enviament el mateix dia del check-in.
@@ -417,7 +419,7 @@ Si has amagat un avís per error, avui no hi ha cap botó per tornar-lo a mostra
 Si has creat un fitxer que no has pujat, o un enviament que ha fallat, el pots treure de la llista de l'estada.
 
 **On és**
-Fitxa de l'estada → targeta «Comunicació a Mossos» → a la fila del fitxer, botó «Eliminar».
+Fitxa de l'estada → bloc «Accions» → part «Mossos» → a la fila del fitxer, botó «Eliminar».
 
 **Pas a pas**
 
@@ -451,12 +453,12 @@ Si esborres una **estada sencera** que ja estava comunicada, l'app també t'avis
 Quan un hoste allarga l'estada, l'app crea un contracte nou enllaçat amb l'original. Els hostes ja estan comunicats, i no cal tornar-los a enviar.
 
 **On és**
-Fitxa de l'estada → targeta «Comunicació a Mossos».
+Fitxa de l'estada → bloc «Accions».
 
 **Pas a pas**
 
 1. Obre l'ampliació.
-2. A la targeta «Comunicació a Mossos» surt un requadre blau: «Ampliació: els hostes ja es van comunicar a Mossos a l'estada original; normalment no cal reenviar-los (§4).»
+2. A dalt del bloc «Accions» surt un requadre blau: «Ampliació: els hostes ja es van comunicar a Mossos a l'estada original; normalment no cal reenviar-los (§4).»
 3. Normalment **no has de fer res**.
 
 **Què passa després**
@@ -481,6 +483,7 @@ Menú «Recepció» → «Llibre registre de viatgers» (pàgina `/llibre`). Tí
 **Pas a pas**
 
 1. Obre «Llibre registre de viatgers». En entrar, l'app ja carrega **tot** el llibre.
+   - Si tens fulls del llibre per imprimir, a dalt de tot surt la caixa taronja «Per imprimir». Mira «Com sé quins fulls del llibre de registre em falta imprimir».
 2. Per mirar només un període, tria l'«Any» i, si vols, el «Mes». La llista es posa al dia sola.
 3. També pots posar dates a mà a «Des de» i «Fins a» i clicar «Veure».
 4. Per veure **totes les columnes** (sexe, naixement, nacionalitat, número de suport, adreça, telèfon, correu, parentesc…), marca la casella «Llibre registre».
@@ -526,7 +529,7 @@ La llei demana guardar el registre 3 anys. L'Excel et permet tenir-ne una còpia
 
 **Pas a pas**
 
-1. Obre l'estada i clica «Llibre registre». S'obre una pestanya nova (`/imprimir/registre/…`).
+1. Obre l'estada i clica «Llibre registre». S'obre una pestanya nova (`/imprimir/registre/…`). Si el botó surt taronja amb «PER IMPRIMIR», vol dir que aquest full encara no l'has imprès (mira la secció següent).
 
 [FOTO id=estada-botons-documents ruta=/estancies/:id descripcio="Capçalera de l'estada amb els botons Registre persones allotjades, Reglament intern (LOPD) i Llibre registre" marques="Registre persones allotjades|Reglament intern (LOPD)|Llibre registre"]
 
@@ -534,6 +537,7 @@ La llei demana guardar el registre 3 anys. L'Excel et permet tenir-ne una còpia
 3. Revisa que les dades siguin correctes.
 4. Clica «Imprimir PDF». L'app prepara un PDF (el botó posa «Generant…») i l'obre en una pestanya nova.
 5. Imprimeix el PDF o desa'l.
+6. Torna a la fitxa de l'estada. Al costat del botó «Llibre registre» hi ha la pregunta «L’has imprès?». Clica «Sí» perquè l'app sàpiga que ja el tens en paper.
 
 [FOTO id=llibre-imprimir-full ruta=/imprimir/registre/:id descripcio="Full del llibre de registre amb la barra superior granat, el botó Imprimir PDF, la taula de viatgers i el requadre de firmes" marques="Imprimir PDF|Nº viajeros|Firmas"]
 
@@ -571,6 +575,54 @@ Corregeix les dades a l'estada o a la fitxa de l'hoste i torna a obrir «Llibre 
 **Compte!**
 - Si un hoste no ha signat a la tauleta, el requadre de «Firmas» surt buit. Al tauler, la targeta «Firmes pendents» t'avisa dels hostes en curs que encara no han signat.
 - El «Medio de pago» del full surt dels cobraments, **no** del tipus de pagament que has comunicat als Mossos. Poden ser diferents.
+- Imprimir el full des de «Justificants» o amb el botó «Imprimir PDF» del full **no** el marca com a imprès. Per marcar-lo, respon «Sí» a la fitxa de l'estada o clica «Fet» a la caixa «Per imprimir» del llibre (mira la secció següent).
+
+---
+
+## Com sé quins fulls del llibre de registre em falta imprimir
+
+**Per a què serveix**
+Cada contracte nou (una estada nova o una ampliació) ha de tenir el seu full del llibre de registre en paper. L'app et recorda quins encara no has imprès, perquè no se te n'escapi cap.
+
+**On és**
+- Al menú lateral, al costat de «Llibre registre de viatgers», surt un **número taronja**: quants fulls tens per imprimir. Passant-hi el ratolí hi diu «… per imprimir».
+- Pàgina «Llibre registre de viatgers» (`/llibre`) → caixa taronja «Per imprimir», a dalt de tot.
+- A la fitxa de cada estada → botó «Llibre registre» de la capçalera.
+
+**Pas a pas – des de la pàgina del llibre**
+
+1. Obre «Llibre registre de viatgers».
+2. A dalt hi ha la caixa «Per imprimir», amb el número de fulls al costat del títol.
+3. Cada fila és un contracte: el número de contracte (o «Sense número»), el titular, les dates i una etiqueta: «Estada nova» o «Ampliació». Les files van ordenades per data d'entrada.
+4. Clica «Imprimir» per obrir el full del llibre en una pestanya nova. Imprimeix-lo (mira «Com imprimeixo el Llibre de registre en paper»).
+5. Quan el tinguis imprès, clica «Fet». La fila desapareix i el número del menú baixa.
+6. Si vols anar a l'estada, clica el número de contracte.
+
+**Pas a pas – des de la fitxa de l'estada**
+
+1. Obre l'estada. Si el full està per imprimir, el botó «Llibre registre» surt amb una vora taronja i l'etiqueta «PER IMPRIMIR».
+2. Clica el botó. El full s'obre en una pestanya nova; imprimeix-lo.
+3. Al costat del botó surt «L’has imprès?». Clica «Sí». (Si encara no, clica «Encara no» i es queda taronja.)
+4. Si ja l'havies imprès per una altra banda, clica l'enllaç «Ja l’he imprès» i després «Sí».
+5. Ara el botó surt normal amb «✓ Imprès».
+
+**Què passa després / d'on surten les dades**
+- Quan el marques com a imprès, l'app es guarda el dia. Passant el ratolí pel botó hi diu «Marcat com a imprès el …».
+- La marca és de **cada contracte**: l'estada original i cada ampliació tenen la seva. Si una estada té ampliacions, a la fitxa, al requadre «Contractes d’aquesta estada», cada contracte diu «Llibre per imprimir» (taronja) o «Llibre imprès» (verd).
+- Hi surten totes les estades noves i ampliacions, **també els esborranys**. Les cancel·lades i les eliminades no.
+- Quan es va posar en marxa aquesta funció, totes les estades que ja hi havia es van marcar com a fetes. Només surten per imprimir les que s'han creat després.
+
+**Per què es fa així**
+El llibre de registre és el registre legal i l'has de conservar 3 anys. Així saps sempre si et falta algun full en paper.
+
+**Si t'has equivocat**
+- Si has clicat «Sí» o «Fet» i encara no l'havies imprès: obre l'estada i, al costat de «✓ Imprès», clica «Desfer». Torna a sortir taronja i torna a la caixa «Per imprimir».
+- A la caixa «Per imprimir» no hi ha «Desfer»: es fa des de l'estada.
+
+**Compte!**
+- Si l'estada té viatgers en una habitació separada (diversos fulls), la marca és **una per a tota l'estada**: en dir «Sí» a un full, tots els seus botons «Llibre registre» surten com a impresos. Assegura't d'haver imprès tots els fulls.
+- Les persones amb permís només de consulta no poden marcar res: veuen el botó «Llibre registre» normal, sense el taronja, i no els surt la caixa «Per imprimir».
+- Si una estada ja impresa canvia de dades (dates, viatgers…), l'app **no** la torna a posar per imprimir sola. Si vols tornar a imprimir el full, clica «Desfer» i torna-ho a fer.
 
 ---
 
@@ -788,6 +840,15 @@ Només s'esborra de l'app. **No es treu dels Mossos.** L'estada torna a sortir c
 **El comprovant dels Mossos serveix com a registre?**
 No. El manual dels Mossos diu que el comprovant **no es considera registre**. El registre legal és el **Llibre de registre**, que has de guardar 3 anys. Fes servir «Exportar Excel» per tenir-ne una còpia.
 
+**Què vol dir el número taronja que surt al menú, al costat de «Llibre registre de viatgers»?**
+Són els fulls del llibre de registre que encara no has marcat com a impresos (estades noves i ampliacions). Obre el llibre: a dalt hi ha la caixa «Per imprimir» amb la llista. Imprimeix cada full i clica «Fet».
+
+**He imprès el full del llibre però l'estada continua sortint taronja. Per què?**
+Perquè l'app no sap que l'has imprès fins que li dius. A la fitxa, respon «Sí» a «L’has imprès?» (o clica «Ja l’he imprès»), o clica «Fet» a la caixa «Per imprimir» del llibre.
+
+**Un esborrany també s'ha de comunicar en 24 hores?**
+Sí. El termini corre igual. Per això la fitxa d'un esborrany també diu «PENDENT DE PUJAR» o «FORA DE TERMINI». Completa les dades i envia-la com més aviat millor.
+
 **Per què el llibre en paper surt en castellà?**
 Perquè reprodueix el model de full de registre que es fa servir habitualment, que és en castellà.
 
@@ -824,3 +885,5 @@ Sí, si pots obrir l'app amb el navegador. El fitxer es descarregarà al disposi
 16. **Rols**: crear el fitxer i pujar-lo demana el rol ADMIN o RECEPCIO. La configuració (`/config`) només és per a ADMIN. Un usuari CONSULTA pot veure el llibre i els justificants, però no pot crear fitxers. No ho he comprovat a la pantalla (si els botons s'amaguen o donen error).
 17. Les rutes de les marques FOTO de les estades fan servir `:id` (i `/estancies/nou` per a la nova estada). Cal substituir-les per una estada real de proves quan es facin les captures.
 18. A la fila de l'enviament de la fitxa de l'estada, el botó «Comprovant mossos» surt també quan l'estat és «Pendent». Llavors genera un resum amb «Estat: Pendent». Pot confondre, perquè sembla un comprovant d'enviament fet.
+19. **Llibre «per imprimir» amb habitacions separades.** La marca `llibreImpresEl` és una per estada, però si hi ha viatgers en una habitació separada hi ha un botó «Llibre registre» per full. En dir «Sí» a un full, tots surten com a impresos. Cal confirmar si hauria de ser una marca per full.
+20. **Número taronja del menú per a l'usuari CONSULTA.** El comptador del menú es calcula per a tots els usuaris que no són de només lectura (vista restringida), però la caixa «Per imprimir» de `/llibre` crida una API que demana ADMIN o RECEPCIO. Un usuari CONSULTA podria veure el número al menú i no veure cap llista. No ho he comprovat a la pantalla.

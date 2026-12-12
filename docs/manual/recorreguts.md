@@ -35,7 +35,7 @@ Truca a la porta una persona que no ha estat mai a l'hostal i vol dormir-hi avui
 7. **Si ja t'ha pagat o t'ha deixat fiança**, apunta-ho al bloc «Cobrament i fiança (opcional)». Després revisa la data a la fitxa. Vegeu [pagament o fiança en crear l'estada](/manual/estades#com-apunto-un-pagament-o-una-fianca-en-crear-l-estada).
 8. **Desa** amb «Desar estada». Si et falta alguna dada i tens pressa, «Desar com a esborrany» (però el termini de Mossos continua corrent).
 9. **Fes signar cada viatger** al bloc «Viatgers» → «Firmar» → «Desar firma». Vegeu [Com faig signar els viatgers](/manual/estades#com-faig-signar-els-viatgers).
-10. **Comunica-ho a Mossos el mateix dia.** A la columna de la dreta, «Comunicació a Mossos» → «Pujar a Mossos» o «Descarregar .txt (manual)». Vegeu [Com comunico l'estada a Mossos des de la fitxa](/manual/estades#com-comunico-l-estada-a-mossos-des-de-la-fitxa).
+10. **Comunica-ho a Mossos el mateix dia.** A la columna de la dreta, bloc «Accions» → «Mossos» → «Pujar a Mossos» o «.txt manual». Vegeu [Com comunico l'estada a Mossos des de la fitxa](/manual/estades#com-comunico-l-estada-a-mossos-des-de-la-fitxa).
 11. **Quan pagui**, «Pagaments i fiances» → «Afegir pagament». Vegeu [Com faig per registrar un pagament](/manual/factures#com-faig-per-registrar-un-pagament).
 12. **Fes la factura**: «Facturació» → «Factura simple» → revisa els pagaments marcats → «Crear factura». Si el total passa de **400 €**, l'app t'avisa: prem «Fes-la fiscal» i fes la factura completa. Vegeu [Com faig per fer una factura simple](/manual/factures#com-faig-per-fer-una-factura-simple-simplificada).
 13. **L'endemà**, envia la benvinguda des del tauler («Benvingudes pendents»). Vegeu [Com envio la benvinguda als hostes des del tauler](/manual/dia-a-dia#com-envio-la-benvinguda-als-hostes-des-del-tauler).
@@ -84,7 +84,7 @@ Una persona va reservar per telèfon o per correu i avui arriba.
 6. Prem «Check-in» i, **abans de res**, «Editar totes les dades primer». Completa el document (amb «Fer foto»), l'adreça i la resta de dades de cada viatger, i prem «Desar canvis». Vegeu [Com converteixo una reserva en contracte en curs (check-in)](/manual/estades#com-converteixo-una-reserva-en-contracte-en-curs-check-in).
 7. Torna a prémer «Check-in», escriu el «Número de contracte *» i prem «Fer check-in».
 8. Fes signar els viatgers («Firmar»).
-9. Comunica el contracte a Mossos («Comunicació a Mossos»).
+9. Comunica el contracte a Mossos (bloc «Accions» → «Mossos» → «Pujar a Mossos»).
 10. Quan pagui la resta: «Afegir pagament» i, al cobrament pendent, «Marcar pagat».
 11. Fes la factura («Factura simple»). Si hi havia una paga i senyal «A compte», la factura hi afegeix sola una línia «A compte».
 
@@ -238,7 +238,7 @@ L'hoste et diu que vol allargar l'estada.
 
 - **Estada:** l'original no es toca. A les dues fitxes surt «Contractes d'aquesta estada (N)» per saltar d'una a l'altra.
 - **Mossos:** res de nou. L'ampliació no surt a «Pendents d'enviar a Mossos».
-- **Factura:** al bloc «Facturació» veus les factures de l'original i de les ampliacions juntes, en la mateixa sèrie.
+- **Factura:** al bloc «Facturació» veus les factures de l'original i de les ampliacions juntes, en la mateixa sèrie (per exemple 26015, 26015.1, 26015.2…, encara que l'ampliació sigui la 26015_1).
 - **Taxa turística:** l'ampliació **no paga** (és continuació de la primera estada).
 - **Balanç:** els pagaments nous compten al mes de la seva data.
 
@@ -453,6 +453,7 @@ Un hoste s'hi està uns quants mesos i paga cada mes.
 **Què queda fet al final**
 
 - **Tauler:** t'avisa de cada cobrament des del dia abans. Mentre en quedi algun sense pagar, la targeta de l'estada surt en lila amb «€ Cobrament pendent».
+- **Recordatoris:** cada cobrament pendent surt també a «Recordatoris» com a «M’ha de pagar» (i al Google Calendar, si està connectat). Si en canvies l'import o el dia a l'estada (llapis), el recordatori canvia sol. Vegeu [Com faig per apuntar un cobrament pendent](/manual/factures#com-faig-per-apuntar-un-cobrament-pendent).
 - **Balanç:** cada mes té el seu ingrés.
 - **Llibre d'IVA:** cada factura mensual entra al trimestre de la seva data.
 - **Taxa turística:** només paga les nits fins al màxim configurat (per defecte, 7).
@@ -619,37 +620,45 @@ Algú et demana preu per a unes dates. Li envies un pressupost i, si accepta, ve
 **Què has de tenir preparat**
 
 - Les dates, el tipus d'habitació i el preu (la calculadora del tauler t'ajuda).
-- Les dades del client (nom o empresa, NIF si és una empresa, adreça).
+- Les dades del client (nom o empresa, NIF si és una empresa, adreça) i el seu **telèfon**, per enviar-li per WhatsApp.
 
 **Pas a pas**
 
 *Camí A: la persona encara no és a l'app*
 
-1. Menú «Pressupostos» → «Nou pressupost». Vegeu [Com faig un pressupost](/manual/factures#com-faig-un-pressupost).
-2. Omple «Dades del pressupost» («Número», «Data», «Vàlid fins a», «Idioma del document»), «Client» i «Conceptes».
-3. **Revisa l'IVA.** Per defecte és el 21 % i **se suma a sobre** de la base. Per a l'allotjament, l'IVA és el 10 %.
-4. Prem «Desar» i després «Imprimir / PDF». Envia-li.
-5. **Si accepta**, fes la reserva («Nova estada» → «Reserva») i posa-li un **número de contracte**.
-6. Torna al pressupost (menú «Pressupostos» → clic al número). A «Estada (opcional)», escriu el número de contracte a «Cerca l’estada pel número de contracte…» i tria l'estada. Surt «Enllaçat a …».
+1. **El més ràpid:** al tauler, calcula el preu amb la calculadora i prem «Fer pressupost amb aquest preu». El pressupost ja porta les dates, les línies i l'IVA del 10 %. Vegeu [Com calculo el preu d'una estada amb la calculadora del taulell](/manual/dia-a-dia#com-calculo-el-preu-d-una-estada-amb-la-calculadora-del-taulell). Si no, menú «Pressupostos» → «Nou pressupost». Vegeu [Com faig un pressupost](/manual/factures#com-faig-un-pressupost).
+2. Omple o revisa «Dades del pressupost» («Número», «Data», «Vàlid fins a», «Entrada», «Sortida», «Idioma del document») i «Client» (amb el «Telèfon»).
+3. Revisa les dues versions: «Detall · per a tu» i «Al client · el que li envies». Vegeu [les dues versions del pressupost](/manual/factures#com-faig-servir-les-dues-versions-del-pressupost-detall-i-client).
+4. **Revisa l'IVA.** Amb «Nou pressupost» és el 21 % i **se suma a sobre** de la base. Per a l'allotjament, l'IVA és el 10 %. (Des de la calculadora ja surt al 10 %.)
+5. Prem «Desar».
+6. **Envia-li.** A «Enviar per WhatsApp», tria «El del client» a «Quin li envies?» i prem «Compartir amb el PDF» (mòbil) o «Descarregar el PDF» + «Obrir al WhatsApp» (ordinador). Vegeu [Com envio un pressupost per WhatsApp](/manual/factures#com-envio-un-pressupost-per-whatsapp). Si el prefereixes en paper, «Imprimir / PDF».
+7. **Si accepta**, fes la reserva («Nova estada» → «Reserva»).
+8. Enllaça el pressupost a la reserva. Pots fer-ho de dues maneres (vegeu [Com enllaço un pressupost a una estada](/manual/factures#com-enllaco-un-pressupost-a-una-estada)):
+   - A la reserva, bloc «Pressupostos» → «Enllaçar-ne un que ja tinc» → tria'l («Potser és algun d’aquests:» ja et proposa els de les mateixes dates o amb el nom del titular).
+   - O al pressupost, a «Estada (opcional)»: escriu el nom de l'hoste, el número o una data a «Nom de l’hoste, número o data (15/12)…» i tria l'estada. Surt «Enllaçat a …».
 
 *Camí B: ja tens la reserva feta*
 
-1. Obre l'estada → bloc «Pressupostos» → «Fer pressupost». S'obre amb les dades del titular. Vegeu [Com faig un pressupost des d'una estada](/manual/factures#com-faig-un-pressupost-des-d-una-estada).
+1. Obre l'estada → bloc «Pressupostos» → «Fer pressupost». S'obre la impressió amb les dades del titular. Vegeu [Com faig un pressupost des d'una estada](/manual/factures#com-faig-un-pressupost-des-d-una-estada).
 2. Omple les línies, revisa l'IVA, prem «Desar canvis» i «Imprimir PDF».
+3. Si li vols enviar per WhatsApp, torna a l'estada, prem el llapis del pressupost i fes-ho des d'«Enviar per WhatsApp».
 
 *Quan arriba i paga*
 
 1. Fes el check-in (vegeu [Arriba un client que tenia reserva](#arriba-un-client-que-tenia-reserva)), apunta el pagament i fes la factura. **El pressupost no es converteix sol en factura.**
+2. Si et pagarà una part més endavant, apunta-la a «Cobraments pendents»: et sortirà també a «Recordatoris». Vegeu [Com faig per apuntar un cobrament pendent](/manual/factures#com-faig-per-apuntar-un-cobrament-pendent).
 
 **Què queda fet al final**
 
-- **Pressupost:** a la llista de «Pressupostos» i al bloc «Pressupostos» de l'estada.
+- **Pressupost:** a la llista de «Pressupostos» i al bloc «Pressupostos» de l'estada, amb les dues versions i la marca «✓ enviat» a la que li has enviat per WhatsApp.
 - **Balanç, llibre d'IVA i Veri\*Factu:** el pressupost no hi compta mai. Només hi compten el pagament i la factura.
 
 **Errors habituals**
 
-- **Deixar l'IVA al 21 %** en un pressupost d'allotjament.
-- **No trobar la reserva per enllaçar-la.** El cercador del pressupost busca pel número de contracte. Si la reserva no en té, posa-n'hi un o enllaça-la després del check-in.
+- **Deixar l'IVA al 21 %** en un pressupost d'allotjament fet amb «Nou pressupost».
+- **Enviar la versió que no toca.** Mira què hi ha triat a «Quin li envies?» abans d'enviar.
+- **Pensar que «Enviat» vol dir que li ha arribat.** Només vol dir que has obert el WhatsApp: l'has d'enviar tu des d'allà.
+- **Fer un pressupost nou des de la reserva** quan ja en tenies un de fet. Enllaça el que ja tens amb «Enllaçar-ne un que ja tinc».
 - **Pensar que el pressupost és una factura.** No ho és: s'ha de fer la factura a part.
 
 ---
@@ -665,7 +674,7 @@ Què fer cada matí, en ordre, perquè no se t'escapi res.
 
 **Pas a pas**
 
-1. **Entra a l'app.** Si surt la finestra «Cobraments a punt», mira-la. Prem «Ja està pagat» només si ja t'han pagat (i després apunta el pagament a l'estada). Si no, «Tancar per avui». Vegeu [la finestra de cobraments a punt](/manual/dia-a-dia#com-gestiono-la-finestra-de-cobraments-a-punt).
+1. **Entra a l'app.** Si surt la finestra «Cobraments a punt», mira-la. Prem «Ja està pagat» només si ja t'han pagat (i després apunta el pagament a l'estada). Si no, «Tancar per avui», o «Recorda-m’ho d’aquí 1 h» si ho vols mirar més tard. Vegeu [la finestra de cobraments a punt](/manual/dia-a-dia#com-gestiono-la-finestra-de-cobraments-a-punt).
 2. **Mira el tauler.** Vegeu [Com faig servir el tauler cada matí](/manual/dia-a-dia#com-faig-servir-el-tauler-cada-mati).
 3. **Mossos primer.** Toca «Pendents d'enviar a Mossos» i «Enviaments amb error». Resol cada línia (termini: 24 hores). Vegeu [els avisos de Mossos al tauler](/manual/mossos#com-faig-servir-els-avisos-de-mossos-al-tauler).
 4. **Dades i firmes.** Toca «Fitxes amb dades pendents» i «Firmes pendents», i completa el que puguis.
@@ -772,5 +781,5 @@ Has escrit malament un nom, un document o una adreça.
 6. **«Editar número»** del detall: error ja apuntat al capítol de factures; aquí només s'avisa. (La data de la rectificativa ja és la del dia que es crea.)
 7. **Pagament inicial en crear l'estada:** segons el dubte 2 d'estades, la data i l'etapa no es guarden. Per això el recorregut diu «revisa la data a la fitxa». Si es confirma l'error, potser cal recomanar apuntar els pagaments sempre des de la fitxa.
 8. **Neteja de l'habitació que es deixa en un canvi d'habitació.** No he trobat que l'app creï cap tasca de neteja per a l'habitació antiga; per això el recorregut diu de preparar-la al full de «Neteja». Confirmar.
-9. **Enllaç de pressupost a reserva sense número.** L'EstadaPicker cerca via `/api/cerca`, que per a estades només busca pel número de contracte: una reserva sense número no es pot enllaçar. Confirmat al codi; potser caldria permetre cercar pel nom.
+9. **Enllaç de pressupost a reserva sense número.** *(Resolt: l'EstadaPicker ara cerca via `/api/pressupostos/estades` pel nom de l'hoste, el número o una data, i inclou reserves, esborranys i estades sense número. També es pot enllaçar des de l'estada amb «Enllaçar-ne un que ja tinc». El recorregut ja ho explica així.)*
 10. **Fitxers de Mossos manuals.** Com que no hi ha cap botó per marcar un enviament manual com a «Enviat», el recorregut recomana «Amaga». Si s'afegeix el botó, cal canviar-ho.

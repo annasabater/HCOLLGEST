@@ -1,16 +1,17 @@
 # El dia a dia i l'equip
 
-Aquest capítol explica les pantalles que faràs servir **cada dia**: el tauler que veus en entrar, el calendari, la neteja i la bugaderia, les avaries, les habitacions, els aparells de l'hostal (actius), les tarifes i la calculadora de preus, les persones que treballen amb tu, els missatges de WhatsApp i els correus als hostes, les valoracions, els avisos interns i el cercador.
+Aquest capítol explica les pantalles que faràs servir **cada dia**: el tauler que veus en entrar, el calendari, la neteja i la bugaderia, les avaries, les habitacions, els aparells de l'hostal (actius), les tarifes i la calculadora de preus, les persones que treballen amb tu, els missatges de WhatsApp i els correus als hostes, les valoracions, els avisos interns, els recordatoris, les estades en curs (si allarguen) i el cercador.
 
 No cal que el llegeixis tot d'una tirada. Cada apartat comença amb «Com faig…» i explica **una sola feina**. Busca la que necessites.
 
 ### Abans de començar: com et mous per l'app
 
 - A l'esquerra hi ha el **menú**. Al mòbil o a la tauleta el menú està amagat: toca el botó de les tres ratlles (a dalt a l'esquerra) per obrir-lo.
-- El menú té tres blocs:
+- El menú té aquests blocs:
   - «Tauler» (la pàgina principal).
-  - «Recepció»: «Clients», «Estades», «Llibre registre de viatgers», «Calendari» i «Neteja».
-  - «Gestió»: «Plantilles», «Treballadors», «Balanç», «Impostos», «Facturació», «Pressupostos», «Tarifes», «Despeses», «Taxa turística», «Proveïdors i serveis» i «Justificants».
+  - «Recepció»: «Clients», «Estades», «Ocupació», «Llibre registre de viatgers», «Calendari» i «Neteja».
+  - «Gestió»: «Plantilles», «Treballadors», «Balanç», «Impostos», «Facturació», «Pressupostos», «Tarifes», «Despeses», «Taxa turística», «Proveïdors», «Justificants», «Ressenyes Google» i «Recordatoris».
+  - «Ajuda»: «Manual d’usuari».
 - A baix de tot del menú hi ha «Configuració» (només per a qui administra) i el botó per sortir.
 - **Algunes pantalles d'aquest capítol no surten al menú**: «Habitacions» (`/habitacions`), «Manteniment» (`/manteniment`) i «Actius» (`/actius`). Per entrar-hi has d'escriure l'adreça a la barra del navegador, just després del nom de l'app (per exemple, `…/manteniment`). «Valoracions» i «Avisos interns» sí que hi són, però dins de la pàgina «Clients» (dos botons a dalt a la dreta).
 
@@ -37,11 +38,15 @@ Menú → «Tauler». També hi arribes sempre que entres a l'app.
 **Pas a pas**
 
 1. Entra a l'app. Veuràs el títol «Tauler» i, a sota, «Visió general de l'Hostal Coll».
-2. Si avui hi ha cobraments a punt, primer sortirà una finestra al mig de la pantalla: «Cobraments a punt». Mira l'apartat «Com gestiono la finestra de cobraments a punt».
-3. Mira la franja blava «… sortides avui». Si hi és, vol dir que avui marxa algú. Cada nom és un botó que t'obre l'estada.
-4. Mira les **targetes d'avís** (els quadres amb un número gros). Toca una targeta per desplegar-la i veure la llista de persones o estades pendents.
-5. Toca un nom de la llista per anar directament a l'estada i resoldre-ho.
-6. Baixa una mica i mira «Properes entrades» i «Properes sortides» dels pròxims 7 dies.
+2. Potser primer surt una finestra al mig de la pantalla:
+   - «Cobraments a punt», si algú ha de pagar aquests dies. Mira «Com gestiono la finestra de «Cobraments a punt»».
+   - «Toca preguntar si vol allargar», si avui toca preguntar a algun hoste si allarga. Mira «Com gestiono la finestra «Toca preguntar si vol allargar»».
+3. Si hi ha el quadre groc «Recordatoris que toquen ara», resol-los primer. Mira «Com marco un recordatori com a fet o l'ajorno».
+4. Mira el quadre «Estades en curs»: totes les estades que hi ha ara a l'hostal, amb què li has preguntat i què t'ha dit cada hoste. Mira «Com pregunto si volen allargar l'estada (pròrrogues) i envio el recordatori de sortida».
+5. Mira la franja blava «… sortides avui». Si hi és, vol dir que avui marxa algú. Cada nom és un botó que t'obre l'estada.
+6. Mira les **targetes d'avís** (els quadres amb un número gros). Toca una targeta per desplegar-la i veure la llista de persones o estades pendents.
+7. Toca un nom de la llista per anar directament a l'estada i resoldre-ho.
+8. Baixa una mica i mira «Properes entrades» i «Properes sortides» dels pròxims 7 dies.
 
 [FOTO id=tauler-general ruta=/ descripcio="El tauler complet a l'ordinador: títol, cercador, calculadora de preus, benvingudes pendents, franja de sortides d'avui, targetes d'avís i les dues llistes d'entrades i sortides" marques="Visió general de l'Hostal Coll|Calculadora de preus|Benvingudes pendents (1)|1 sortida avui|Cobraments pendents|Properes entrades"]
 
@@ -56,7 +61,7 @@ Menú → «Tauler». També hi arribes sempre que entres a l'app.
 Perquè no t'oblidis de res que tingui termini: els Mossos (24 hores), les signatures, els cobraments, les factures. És més fàcil mirar una sola pàgina que entrar a cada secció.
 
 **Si t'has equivocat**
-Al tauler no pots espatllar res: només hi ha enllaços. L'única acció que es desa és el botó «Amaga» de les targetes (mira «Com amago un avís del tauler») i el botó «Feta» de les benvingudes.
+Les targetes d'avís són només enllaços: no pots espatllar res. Sí que es desen: el botó «Amaga» de les targetes (mira «Com amago un avís del tauler»), el botó «Feta» de les benvingudes, els botons dels recordatoris («Fet», «Ajorna…») i el que apuntes a «Estades en curs». Cada apartat explica com es desfà.
 
 **Compte!**
 - Les llistes tenen un màxim: 10 entrades i 10 sortides, 20 estades pendents de Mossos, 30 firmes, 30 cobraments, 50 estades a facturar. Si en tens més, no surten totes.
@@ -197,7 +202,7 @@ L'app **no envia res sola**: només et prepara el missatge. Així sempre ets tu 
 
 **Si t'has equivocat**
 - Si a la finestra de confirmació cliques «Cancel·lar», no s'obre res.
-- Si has clicat «Feta» per error, des del tauler no es pot desfer (mira DUBTES). Pots enviar igualment la benvinguda des de l'estada: bloc «Missatges a l'hoste» → «Benvinguda WhatsApp».
+- Si has clicat «Feta» per error, des del tauler no es pot desfer (mira DUBTES). Pots enviar igualment la benvinguda des de l'estada: bloc «Accions» → part «Hoste» → «Benvinguda».
 
 **Compte!**
 - Al tauler, el botó «WhatsApp» **no** marca la benvinguda com a enviada. Has de clicar «Feta» tu.
@@ -211,30 +216,122 @@ L'app **no envia res sola**: només et prepara el missatge. Així sempre ets tu 
 ## Com pregunto si volen allargar l'estada (pròrrogues) i envio el recordatori de sortida
 
 **Per a què serveix**
-Veure totes les estades que hi ha ara a l'hostal i, per a cada una, què li has preguntat i què t'ha dit: si vol allargar, el recordatori de sortida i les teves notes, amb la data de cada cosa (una línia del temps).
+Veure totes les estades que hi ha ara a l'hostal i, per a cada una, què li has preguntat i què t'ha dit: si vol allargar, el recordatori de sortida, els pagaments, els recordatoris i les teves notes, amb la data de cada cosa (una línia del temps). I des d'aquí mateix, enviar-li el missatge que toca i apuntar què t'ha contestat.
 
 **On és**
-Menú → «Tauler» → quadre «Estades en curs». Hi surten sempre totes les estades que ja han entrat i encara no han sortit, ordenades per la data de sortida.
+Menú → «Tauler» → quadre «Estades en curs». Hi surten totes les estades que ja han entrat i encara no han sortit, ordenades per la data de sortida. Si l'hoste ja ha allargat, surt l'última ampliació (encara que no hagi començat), amb la història de tota l'estada.
 
 **Pas a pas**
 
-1. Cada estada té una línia petita de l'entrada a la sortida: la ratlla vermella és **avui**, cada punt de color és una cosa que has fet (blau = preguntat, verd = recordatori enviat, groc = aplaçat, verd fosc = allarga, vermell = marxa, gris = nota) i la franja taronja és **quan et proposo preguntar** (18 dies abans si l'estada és de 20 nits o més; 3 dies abans si és més curta). És només una proposta: pots preguntar quan vulguis.
-2. A la dreta hi ha l'estat: «Per preguntar», «Toca preguntar», «Esperant resposta», «Aplaçat fins al…», «Allarga» o «Marxa». Si surt avui o demà i encara no has enviat el recordatori, hi surt «Falta el recordatori».
-3. Clica l'estada. A l'esquerra veus **«Què ha passat»** (cada pas amb el dia i l'hora) i a la dreta **«Què vols fer?»**.
-4. «Preguntar si vol allargar» obre el missatge «Vol allargar l'estada?» ja escrit, en l'idioma de l'estada, amb l'import de la reserva i l'hora de cobrar. Pots triar un altre dels 4 missatges, canviar l'idioma, l'import o el text. En enviar-lo per WhatsApp queda apuntat («Per WhatsApp a … · en català · reserva 300 €»).
-5. Quan et contestin: «Ha dit que sí» o «Ha dit que no». Si canvia d'idea, hi ha «Ha canviat d'idea». Si et demana temps, «Recorda-m'ho en 3 dies». Si no contesta, «No contesta…» envia el missatge «No ha contestat» i queda com que marxa.
-6. «Recordatori de sortida» obre el missatge ja triat segons la gent de l'habitació (una persona: nevera, microones i claus al calaix; diverses: claus al lloc acordat).
-7. «Afegir una nota» apunta el que vulguis («m'ho diu dilluns»). Si has apuntat alguna cosa per error, la creu ✕ del costat la treu.
-8. A dalt pots filtrar: «Totes», «Per decidir» o «Surten aquesta setmana».
+*Mirar la llista*
+
+1. A dalt hi ha quantes estades hi ha i quantes són «per decidir si allarguen». Pots filtrar: «Totes», «Per decidir» o «Surten aquesta setmana». El botó «Amaga» plega el quadre i «Mostra» el torna a obrir (es recorda en aquell navegador).
+2. Cada fila té l'habitació, el titular, les dates («entrada → sortida · N nits») i, si ja ha allargat, l'etiqueta «ja ha allargat 1 cop» (o «N cops»).
+3. A sota del nom hi ha una línia petita de l'entrada a la sortida:
+   - la ratlla granat és **avui**;
+   - cada rodona de color és un pas que ja has fet (la llegenda és a baix de tot del quadre);
+   - el quadradet granat és un recordatori pendent i el rombe groc, un cobrament pendent;
+   - les marques liles són les ampliacions;
+   - la franja taronja ratllada és **quan et proposo preguntar** si allarga: 18 dies abans de la sortida si l'estada és de 20 nits o més (comptant totes les ampliacions); 3 dies abans si és més curta. És només una proposta: pots preguntar quan vulguis.
+4. A la dreta hi ha l'estat: «Per preguntar», «Toca preguntar», «Esperant resposta», «Ho dirà el dd/mm», «Aplaçat fins al dd/mm», «Allarga» o «Marxa». Si l'hoste ha dit que marxarà abans, surt «Marxa probablement el dd/mm» (i, passat aquell dia, «Havia de marxar el dd/mm · ha marxat?»). A sota surt quan marxa («surt avui», «surt demà», «surt d’aquí N dies») i, si ja toca el recordatori de sortida i no l'has enviat, «Falta el recordatori».
+5. Sota cada fila, sense obrir-la, hi ha una línia per a l'estada i una per a cada ampliació («Estada», «Ampliació»): dates, nits, contracte, import i els pagaments fets (import, dia, factura). Els pagaments que falten surten com «Pendent … €». Si n'hi ha un de pendent, surt el quadre groc «Ha de pagar … el …» amb el botó «Registrar el pagament».
+
+*Obrir una estada*
+
+6. Clica l'estada. A l'esquerra veus **«Què ha passat»** i a la dreta **«Què vols fer?»**.
+7. A «Què ha passat» hi ha cada pas amb el dia (i l'hora, si és una cosa que has apuntat), de l'«Entrada» a la «Sortida». Els passos que poden sortir són:
+   - «Preguntat si vol allargar», «No contesta: enviat l’avís», «Recordatori de sortida enviat», «M’ha dit que encara no ho sap», «M’ha dit que allarga», «M’ha dit que marxa», «Aplaçat», «Nota» i «Ha allargat» (amb les dates i el contracte de l'ampliació);
+   - els pagaments («Cobrat … €», «Dipòsit …», «Fiança …») i els cobraments pendents («Cobrament pendent · … €», amb l'enllaç «Registrar el pagament a la fitxa»);
+   - els recordatoris de l'estada: els pendents surten com «Recordatori: [títol]» amb el botó «Editar»; els fets, com «Recordatori fet: [títol]»;
+   - si l'hoste t'ha dit que ho dirà un altre dia: «El tauler et preguntarà: Allarga / Marxa», també amb «Editar»;
+   - el que ve: «Et proposaré preguntar-li el dd/mm» (o «Et proposo preguntar-li ja») i el «Recordatori de sortida» («El dia abans de marxar»). Tots dos tenen «Canvia el dia» per triar-ne un altre («Desa»; «Com abans» torna al dia proposat; «Cancel·la»). La proposta de preguntar desapareix quan ja li has preguntat o ja t'ha contestat.
+   - Si ja has enviat el recordatori de sortida i en vols un altre, clica «Programar un altre recordatori de sortida», tria el dia i «Programa’l».
+
+*Enviar un missatge a l'hoste*
+
+8. A «Què vols fer?» **només surt el missatge que toca ara**:
+   - «Preguntar si vol allargar», si encara no li has preguntat (en verd quan ja toca);
+   - «No contesta…», si li has preguntat i esperes la resposta;
+   - «Recordatori de sortida», si ja és el dia del recordatori i no l'has enviat;
+   - si ja t'ha contestat, o t'ha dit quin dia t'ho dirà, no en surt cap. Els altres missatges són a l'enllaç «Altres missatges…».
+9. Quan cliques un missatge, s'obre ja escrit, en l'idioma de l'estada. Pots triar un altre dels 4 missatges («Vol allargar l’estada?», «No ha contestat», «Recordatori de sortida (diverses persones)», «Recordatori de sortida (una persona)»; el que va bé per a la gent de l'habitació porta «· recomanat»), canviar l'«Idioma», l'«Import reserva» (només a la pregunta), «A qui» l'envies (si hi ha més d'un adult amb telèfon) i el text.
+10. Clica «Enviar per WhatsApp». S'obre WhatsApp amb el text: envia'l tu. A la línia del temps queda apuntat, per exemple «Per WhatsApp a … · en català · reserva 300 €». «Tancar» tanca el missatge sense apuntar res.
+
+*Apuntar què t'ha dit*
+
+11. Al quadre «Què t’ha dit?» clica la resposta:
+    - «Allarga»: queda apuntat que allarga. El pas següent és fer l'ampliació a la fitxa de l'estada (botó «Ampliar estada»).
+    - «Marxa el dd/mm»: queda apuntat que marxa el dia previst.
+    - «Encara no ho sap…»: surt «Quin dia t’ho dirà?». Tria el dia (de demà fins a la sortida) i clica «Recorda-m’ho».
+12. Si vols, abans de clicar escriu a «M’ha dit que… (opcional, amb les seves paraules)» el que t'ha dit. Queda al pas de la línia del temps.
+13. Si després et diu una altra cosa, clica l'altra resposta. **L'última resposta és la que val**; les d'abans es queden a la història.
+14. Si has triat «Encara no ho sap…», surt «Ho dirà el dd/mm: aquell dia el tauler t’ho torna a preguntar.», amb «Canvia el dia» i «Treu-lo».
+
+*Altres coses*
+
+15. Si l'hoste diu que marxarà abans, fes-ho amb «Marxarà abans» i, el dia que marxi, «Ha marxat». Mira [Com registro una sortida anticipada](/manual/estades#com-registro-una-sortida-anticipada).
+16. «+ Cobrament pendent»: escriu l'«Import €», tria el dia i clica «Afegir». És el mateix que apuntar-lo a la fitxa de l'estada.
+17. «+ Recordatori»: obre el formulari de recordatori ja lligat a aquesta estada. Mira «Com lligo un recordatori a una estada».
+18. «Afegir una nota (p. ex. «m’ho diu dilluns»)»: escriu i clica «Afegir».
+19. «Obrir la fitxa de l’estada» et porta a l'estada.
 
 **Què passa després / d'on surten les dades**
-- Els textos, l'import de reserva (300 €) i l'hora de cobrar (15:00) es canvien a «Plantilles» → «Pròrroga d'estada i recordatori de sortida» (es desen al navegador, com les altres plantilles).
-- Si la data de sortida de l'estada canvia, l'estat (sí / no / esperant) es reinicia per a la nova data; la història es queda.
-- Si ja has fet l'ampliació de l'estada, surt com «Allarga».
+- «Encara no ho sap…» crea el recordatori «M’ha de dir si allarga» lligat a l'estada. El veus a «Recordatoris» i a la fitxa de l'estada. Aquell dia surt a «Recordatoris que toquen ara» del tauler amb les respostes «Allarga» / «Marxa el dd/mm» / «Encara no ho sap…».
+- Quan apuntes «Allarga» o «Marxa», el recordatori «M’ha de dir si allarga» (si n'hi havia) queda fet sol.
+- Quan fas l'ampliació, a la llista surt la nova estada amb un pas «Ha allargat», i la pregunta torna a començar per a la nova data de sortida.
+- Si la data de sortida de l'estada canvia, l'estat (allarga / marxa / esperant) es reinicia per a la nova data; la història es queda.
+- Enviar «No ha contestat» deixa l'estada com «Marxa».
+- Els textos dels missatges, l'import de reserva (300 €) i l'hora de cobrar (15:00) es canvien a «Plantilles» → «Pròrroga d’estada i recordatori de sortida» (es desen al navegador, com les altres plantilles).
+- La llegenda de colors (a baix del quadre): «Preguntat» (blau), «Recordatori enviat» (verd), «Aplaçat» (groc), «Allarga» (verd fosc), «Marxa» (vermell), «Nota» (gris), «Ampliació feta» (lila), «Cobrat», «Cobrament pendent» (rombe groc), «Recordatori» (quadradet granat) i «Quan et proposo preguntar» (franja taronja ratllada).
+
+**Per què es fa així**
+Perquè tota la història de l'hoste estigui en un sol lloc, i perquè només vegis el que toca fer avui, sense botons que no et calen.
+
+**Si t'has equivocat**
+- Un pas apuntat per error: clica la creu ✕ del costat («Treure aquest pas»). El pas «Ha allargat» no es pot treure.
+- Una resposta equivocada: clica la resposta bona. L'última és la que val.
+- Un «Ho dirà el…» equivocat: «Canvia el dia» o «Treu-lo».
+- Un dia triat a mà per preguntar o per al recordatori de sortida: «Canvia el dia» → «Com abans».
 
 **Compte!**
-- L'app **no envia res sola**: només et prepara el missatge.
-- Si no hi ha cap adult amb telèfon, el botó d'enviar està apagat.
+- L'app **no envia res sola**: només et prepara el missatge. Si no l'envies a WhatsApp, l'hoste no rep res (però el pas queda apuntat igualment).
+- Si no hi ha cap adult amb telèfon, el botó «Enviar per WhatsApp» està apagat i surt «Cap hoste adult amb telèfon.».
+- «Marxa el dd/mm» vol dir que marxa el dia previst. Si marxa **abans**, fes servir «Marxarà abans».
+
+---
+
+## Com gestiono la finestra «Toca preguntar si vol allargar»
+
+**Per a què serveix**
+El dia que et proposo preguntar a un hoste si allarga (o el dia que hagis triat tu), el tauler t'ho recorda amb una finestra perquè no se te'n passi.
+
+**On és**
+Surt sola, al mig de la pantalla, quan obres el «Tauler». Només la veuen els comptes que poden fer canvis.
+
+**Pas a pas**
+
+1. La finestra es diu «Toca preguntar si vol allargar» i, a sota, quantes estades hi ha («1 estada a punt de preguntar»).
+2. Cada línia té l'habitació i el titular, i «Surt el dd/mm» amb els dies que falten.
+3. Clica «Preguntar» al costat de l'hoste. La finestra es tanca i, a «Estades en curs», s'obre aquella estada amb el missatge «Vol allargar l’estada?» ja escrit. Revisa'l i clica «Enviar per WhatsApp».
+4. Si ara no pots, tens dues opcions:
+   - «Recorda-m’ho d’aquí 1 h»: la finestra torna a sortir d'aquí a una hora.
+   - «Tancar per avui»: aquestes estades no tornen a sortir a la finestra fins demà.
+
+**Què passa després / d'on surten les dades**
+- Hi surten les estades amb l'estat «Toca preguntar»: ja ha arribat el dia proposat (o el que has triat amb «Canvia el dia») i encara no li has preguntat ni t'ha contestat.
+- Quan envies la pregunta, l'estada passa a «Esperant resposta» i ja no surt a la finestra.
+- Si no fas res, l'endemà hi torna a sortir.
+- Amb «Recorda-m’ho d’aquí 1 h», si deixes el tauler obert la finestra torna a sortir sola a l'hora; si no, surt la propera vegada que obris el tauler passada l'hora.
+
+**Per què es fa així**
+Perquè a les estades llargues cal saber amb temps si l'habitació quedarà lliure.
+
+**Si t'has equivocat**
+Si l'has tancat per avui i vols preguntar igualment, obre l'estada a «Estades en curs» i clica «Preguntar si vol allargar».
+
+**Compte!**
+- «Tancar per avui» i «Recorda-m’ho d’aquí 1 h» només valen **en aquell navegador**. A l'ordinador i al mòbil la finestra va per separat.
+- Tancar la finestra no apunta res a l'estada: continua com «Toca preguntar».
 
 ---
 
@@ -244,31 +341,34 @@ Menú → «Tauler» → quadre «Estades en curs». Hi surten sempre totes les 
 Si un hoste ha de pagar en els pròxims dies (per exemple, la segona part d'una estada llarga), l'app et mostra una finestra en entrar perquè no te n'oblidis.
 
 **On és**
-Surt sola, al mig de la pantalla, quan entres a qualsevol pàgina de l'app (no només al tauler). Els pagaments previstos es creen dins de cada estada.
+Surt sola, al mig de la pantalla, quan entres a qualsevol pàgina de l'app (no només al tauler). Els cobraments pendents es creen dins de cada estada (bloc «Cobraments pendents»), a «Estades en curs» («+ Cobrament pendent») o amb un recordatori «M’ha de pagar» amb import (mira «Com lligo un recordatori a una estada»).
 
 **Pas a pas**
 
 1. Quan surt la finestra «Cobraments a punt», llegeix cada línia: nom del titular, import i «Ha de pagar el [data]», i el concepte si n'hi ha.
 2. Si **ja t'ha pagat**, clica «Ja està pagat». La línia desapareix.
 3. Si vols mirar l'estada, clica «Veure estada».
-4. Si encara no t'ha pagat i no vols veure la finestra més per avui, clica «Tancar per avui».
+4. Si encara no t'ha pagat:
+   - «Recorda-m’ho d’aquí 1 h»: la finestra torna a sortir d'aquí a una hora.
+   - «Tancar per avui»: no torna a sortir fins demà.
 
 [FOTO id=dd-popup-cobraments ruta=/ descripcio="Finestra Cobraments a punt amb dues línies, cadascuna amb el botó Ja està pagat i Veure estada, i a baix el botó Tancar per avui" marques="Cobraments a punt|Ja està pagat|Veure estada|Tancar per avui"]
 
 **Què passa després / d'on surten les dades**
-- «Ja està pagat» marca aquell pagament previst com a pagat. Ja no surt a la finestra ni a la targeta «Cobraments pendents» del tauler.
+- «Ja està pagat» marca aquell cobrament pendent com a pagat. Ja no surt a la finestra ni a la targeta «Cobraments pendents» del tauler. Si hi havia un recordatori «M’ha de pagar» lligat, queda fet.
 - «Tancar per avui» només amaga la finestra **en aquell navegador** fins l'endemà.
-- La finestra mostra els pagaments no pagats que vencen **avui, demà o demà passat**. Els que ja han vençut no surten a la finestra: surten a la targeta «Cobraments pendents» del tauler.
+- «Recorda-m’ho d’aquí 1 h»: si deixes l'app oberta, la finestra torna a sortir sola a l'hora; si no, surt la propera vegada que entris passada l'hora.
+- La finestra mostra els cobraments no pagats que vencen **avui, demà o demà passat**. Els que ja han vençut no surten a la finestra: surten a la targeta «Cobraments pendents» del tauler.
 
 **Per què es fa així**
 Perquè l'avís arribi uns dies abans, quan encara hi ets a temps de recordar-ho a l'hoste.
 
 **Si t'has equivocat**
-Si has clicat «Ja està pagat» per error, ves a l'estada: al bloc dels pagaments previstos, aquell pagament surt amb l'etiqueta «Pagat» i el botó «Desfer». Clica «Desfer».
+Si has clicat «Ja està pagat» per error, ves a l'estada: al bloc «Cobraments pendents», aquell cobrament surt amb l'etiqueta «Pagat» i el botó «Desfer». Clica «Desfer».
 
 **Compte!**
-- «Ja està pagat» **no crea cap cobrament** a la comptabilitat: només treu l'avís. Recorda registrar el cobrament de veritat a l'estada (mira el capítol d'estades i facturació).
-- Si fas servir l'app en dos aparells (ordinador i mòbil), «Tancar per avui» s'ha de fer a cada aparell.
+- «Ja està pagat» **no crea cap cobrament** a la comptabilitat: només treu l'avís. La mateixa finestra ho diu: «Ja està pagat» només tanca l’avís, no registra el pagament. Recorda registrar el pagament de veritat a l'estada (mira el capítol d'estades i facturació).
+- Si fas servir l'app en dos aparells (ordinador i mòbil), «Tancar per avui» i «Recorda-m’ho d’aquí 1 h» s'han de fer a cada aparell.
 - El compte de propietat (només lectura) no veu mai aquesta finestra.
 
 ---
@@ -304,6 +404,238 @@ Perquè el tauler només et mostri el que de veritat has de fer.
 **Compte!**
 - L'avís s'amaga **per sempre**, encara que el problema continuï. Per exemple, si amagues una persona de «Pendents d'enviar a Mossos», l'app ja no t'avisarà més d'aquella estada, i la llei et demana enviar-la en 24 hores.
 - Fes-ho servir només quan estiguis segura que aquella línia no et cal.
+
+---
+
+## Com faig servir la pàgina «Recordatoris»
+
+**Per a què serveix**
+Per apuntar les coses que no et pots oblidar i que l'app te les recordi el dia que toca: renovar l'assegurança, una revisió, pagar un impost, el lloguer… o coses d'un hoste concret (si allarga, que t'ha de pagar, fer-li la factura…). Te les recorda al tauler i, si vols, també al mòbil, per WhatsApp i al Google Calendar.
+
+**On és**
+Menú → «Gestió» → «Recordatoris» (`/recordatoris`). Des del tauler també hi arribes amb l'enllaç «Tots els recordatoris» del quadre «Recordatoris que toquen ara».
+
+**Pas a pas**
+
+1. A dalt hi ha el títol «Recordatoris» i una línia amb quants «toquen ara», quants estan «programats» i si els avisos al mòbil estan activats («avisos al mòbil i Google Calendar actius ✓», o «avisos al mòbil per activar (a Configuració)»).
+2. Si n'hi ha que toquen ara, surten primer, al bloc «Ara toca», en targetes grans amb els botons per resoldre'ls. Mira «Com marco un recordatori com a fet o l'ajorno».
+3. A sota hi ha tres pestanyes:
+   - «Pendents»: els que encara no toquen, agrupats per mesos (GENER, FEBRER…). El número del costat és quants n'hi ha.
+   - «Fixes»: els que es repeteixen i tenen marcat «És un fix» (llum, aigua, lloguer, assegurances…). Porten una ratlla blava a l'esquerra i l'etiqueta «FIX».
+   - «Fets»: els últims que has marcat com a fets, ratllats, amb «Fet el dd/mm/aaaa».
+4. Per trobar-ne un, escriu a la caixa «Cerca…». Busca al títol, a les notes, al número d'habitació i als noms dels hostes.
+5. Cada fila té el dia (en vermell si ja ha passat), el títol i, a sota, quan t'avisa (per exemple, «Avisa 30 i 7 dies abans · un sol cop») i les notes. Si va lligat a una estada, també hi surt l'habitació, els hostes, quan surten i l'enllaç «Veure l’estada (…) →».
+6. Si una fila porta l'etiqueta «NOMÉS TAULER», aquell recordatori no t'arribarà ni al mòbil ni al Calendar: només el veuràs al tauler.
+7. A la dreta de cada fila hi ha el llapis (editar) i la paperera (esborrar). A la pestanya «Fets», en lloc del llapis hi ha «Desfer».
+8. Per crear-ne un de nou, clica «Nou recordatori» (a dalt a la dreta). Mira «Com creo un recordatori».
+
+**Què passa després / d'on surten les dades**
+- Un recordatori «toca ara» des del primer dia d'avís (per exemple, 30 dies abans) fins que el marques «Fet». Mentrestant surt al bloc «Ara toca» d'aquesta pàgina i al quadre «Recordatoris que toquen ara» del tauler.
+- Els que es repeteixen es programen sols: passat el dia, surt el següent (no cal marcar «Fet»).
+- Els recordatoris lligats a una estada també surten a la fitxa de l'estada (bloc «Recordatoris d’aquesta estada») i a la línia del temps d'«Estades en curs».
+
+**Per què es fa així**
+Perquè no hagis de dependre de la memòria ni de papers: el dia que toca, l'app t'ho diu.
+
+**Si t'has equivocat**
+Fes servir el llapis per canviar-lo, la paperera per esborrar-lo o «Desfer» si l'has marcat com a fet per error. Mira «Com canvio o esborro un recordatori».
+
+**Compte!**
+- El cercador només filtra les pestanyes. El bloc «Ara toca» surt sempre sencer.
+- La pestanya «Fets» només mostra els 50 últims.
+- Els comptes de consulta poden mirar els recordatoris, però no veuen els botons per crear-los ni canviar-los. El compte de propietat (només lectura) no té «Recordatoris» al menú ni en veu cap al tauler.
+- Les renovacions de serveis i assegurances **ja no surten al tauler** com a targeta. Si te les vols recordar, apunta-les aquí com a recordatori (amb «És un fix» si es repeteixen).
+
+---
+
+## Com creo un recordatori
+
+**Per a què serveix**
+Per apuntar una cosa que has de fer un dia concret i triar com i quan vols que te la recordi.
+
+**On és**
+Menú → «Recordatoris» → botó «Nou recordatori». També el pots crear ja lligat a una estada des de dos llocs: «Tauler» → «Estades en curs» → obre l'estada → «+ Recordatori», o fitxa de l'estada → bloc «Recordatoris d’aquesta estada» → «+ Recordatori».
+
+**Pas a pas**
+
+1. Clica «Nou recordatori». S'obre la finestra «Nou recordatori».
+2. A «Què t’he de recordar?» escriu el títol (per exemple, «Renovar l’assegurança de l’hostal»). A sota, si vols, escriu les «Notes (opcional)»: companyia, pòlissa, telèfon…
+3. A «Va lligat a una estada?» deixa «No, és general» si és una cosa de l'hostal. Si és d'un hoste, clica «Sí, d’una estada» i mira «Com lligo un recordatori a una estada».
+4. Si és general, tria el «Tipus»: «Assegurança», «Revisió», «Contracte», «Impostos» o «Altres».
+5. A «Quan és?» posa el dia. Per defecte hi ha avui. Hi ha dreceres: «d’aquí a 1 mes», «6 mesos» i «1 any».
+6. A «A quina hora t’aviso?» tria:
+   - «Amb el resum del matí» (el normal): els dies d'avís sortirà al resum de cada matí, cap a les 9.
+   - Una hora concreta: «8:00», «14:00», «20:00», «21:00», o escriu-ne una altra a la casella de «o a les». Els dies d'avís t'arribarà a aquella hora (pot arribar fins a un minut més tard).
+7. A «Es repeteix?» tria «Un sol cop» (el normal), «Cada mes», «Cada 6 mesos», «Cada any» o «Cada…». Amb «Cada…» escriu el número i tria «setmanes», «mesos» o «anys» (per exemple, cada 2 anys el certificat, cada 3 mesos l’IVA).
+8. Si es repeteix i és una despesa fixa, marca «És un fix». Sortirà a la pestanya «Fixes».
+9. A «Avisa’m abans» tria quins dies vols l'avís: «1 mes», «15 dies», «1 setmana», «1 dia» o «El mateix dia». En pots marcar diversos. Per a un altre nombre de dies, escriu-lo a la casella «dies» i clica «+ afegir». A sota surt una línia amb els dies que t'avisarà; el dia del recordatori surt en granat.
+10. A «On t’ho he de recordar?» marca on el vols, a més del tauler:
+    - «Notificació al mòbil»: a sota t'explica quan t'arribarà. Si posa «Encara no hi ha cap mòbil activat (Configuració → Notificacions al mòbil).», primer l'has d'activar.
+    - «Al Google Calendar»: a sota t'explica quin dia i a quina hora es posarà. Si posa «Google Calendar encara no està connectat (Configuració → Google Calendar).», primer l'has de connectar.
+11. Clica «Desa el recordatori». Mentre desa, posa «Desant…». «Cancel·la» tanca la finestra sense desar.
+
+**Què passa després / d'on surten les dades**
+- **Al tauler** surt sempre, al quadre «Recordatoris que toquen ara», des del primer dia d'avís fins que el marquis «Fet». Si es repeteix, hi surt fins al mateix dia; després es programa sol el següent.
+- **Al mòbil** (si has marcat «Notificació al mòbil»): els dies d'avís t'arriba una notificació i/o un WhatsApp, segons el que tinguis activat a «Configuració». Sense hora, va dins del resum del matí; amb hora, t'arriba sol a aquella hora. Si és d'un sol cop i passa el dia sense marcar-lo «Fet», t'ho torna a recordar un cop per setmana. Mira [Com faig per rebre els avisos al mòbil (notificacions)](/manual/configuracio#com-faig-per-rebre-els-avisos-al-mobil-notificacions) i [Com faig per rebre el resum del matí per WhatsApp](/manual/configuracio#com-faig-per-rebre-el-resum-del-mati-per-whatsapp).
+- **Al Google Calendar** (si l'has marcat i està connectat): es crea un esdeveniment el dia del recordatori, a l'hora triada (o a les 9:00), amb els avisos dels dies que has triat. Les notes van a la descripció. Mira [Com faig per posar els recordatoris al Google Calendar](/manual/configuracio#com-faig-per-posar-els-recordatoris-al-google-calendar).
+- Si es repeteix, en desar-lo ja queda tota la sèrie: passat el dia, es programa sol el següent.
+- Queda apuntat al registre d'auditoria.
+
+**Per què es fa així**
+Cada recordatori pot necessitar un avís diferent: una assegurança, un mes abans; una cosa d'avui, a una hora concreta. Així tries tu.
+
+**Si t'has equivocat**
+Clica el llapis del recordatori, canvia el que calgui i torna a clicar «Desa el recordatori». Mira «Com canvio o esborro un recordatori».
+
+**Compte!**
+- El botó «Desa el recordatori» està apagat mentre no hi hagi títol i dia.
+- Si no marques ni el mòbil ni el Calendar (o no els tens activats), el recordatori surt amb l'etiqueta «NOMÉS TAULER».
+- Les **notes** també surten al mòbil, al WhatsApp i al Calendar. No hi escriguis dades personals dels hostes.
+- Google Calendar només deixa posar avisos fins a 4 setmanes abans: un avís d'«1 mes» hi surt 28 dies abans.
+
+---
+
+## Com marco un recordatori com a fet o l'ajorno
+
+**Per a què serveix**
+Quan arriba un recordatori, has de dir a l'app que ja està fet (perquè no t'avisi més) o que te'l torni a recordar més endavant.
+
+**On és**
+- Menú → «Tauler» → quadre groc «Recordatoris que toquen ara» (només surt si n'hi ha).
+- Menú → «Recordatoris» → bloc «Ara toca».
+
+**Pas a pas**
+
+1. Cada recordatori que toca mostra el dia, el títol, quan és («Avui», «Demà», «Fa 3 dies»…) i, si en té, l'hora de l'avís. Si va lligat a una estada, també l'habitació, els hostes, quan surten i «Veure l’estada (…) →».
+2. Quan ja ho hagis fet, clica «Fet».
+3. Si encara no ho pots fer, clica «Ajorna…». Surt «Recorda-m’ho en:» amb «1 dia», «2 dies», «3 dies», «4 dies», «5 dies», «1 setmana», «2 setmanes» i «1 mes». També pots triar un dia concret a «o el dia». La creu ✕ tanca les opcions sense ajornar.
+4. Si va lligat a una estada, abans de «Fet» hi ha el botó que t'ajuda a fer-ho:
+   - «Registrar el pagament» (si és «M’ha de pagar»): t'obre la fitxa de l'estada.
+   - «Escriure el missatge de sortida» (si és «Enviar el recordatori de sortida»): t'obre el missatge de sortida a «Estades en curs», ja escrit en l'idioma de l'hoste.
+   - «Fer la factura» (si és «Fer-li la factura»): t'obre la fitxa de l'estada.
+5. Si és «M’ha de dir si allarga», no hi ha «Fet» ni «Ajorna…». Hi ha «Què t’ha dit?»:
+   - «Allarga»: surt «Apuntat a la pròrroga: allarga.» amb el botó «Ampliar estada» (per fer l'ampliació) i «D’acord».
+   - «Marxa el dd/mm».
+   - «Encara no ho sap…»: surt «Encara no ho sap · recorda-m’ho en:» amb els mateixos dies que «Ajorna…».
+6. El llapis («Editar») obre el recordatori per canviar-lo sense sortir d'aquí.
+
+**Què passa després / d'on surten les dades**
+- **«Fet»**: el recordatori desapareix del tauler i passa a la pestanya «Fets». Si estava al Google Calendar, se'n treu. Si es repeteix, es crea sol el següent.
+- **«Ajorna…»**: desapareix fins al dia triat. Aquell dia torna a sortir al tauler i t'arriba l'avís al mòbil. El dia del recordatori no canvia. A la targeta gran surt «ajornat 1 cop» (o «N cops»).
+- **«Allarga» / «Marxa»**: queda apuntat a la pròrroga de l'estada (a «Estades en curs» surt el pas «M’ha dit que allarga» o «M’ha dit que marxa», amb «Apuntat des del recordatori») i el recordatori queda fet.
+- **«Encara no ho sap…»**: el recordatori s'ajorna i, a «Estades en curs», l'estada passa a «Ho dirà el dd/mm».
+- **«Fet» en un «M’ha de pagar» amb import**: el cobrament pendent de l'estada també queda pagat.
+
+**Per què es fa així**
+Perquè el tauler només et mostri el que encara has de fer.
+
+**Si t'has equivocat**
+Ves a «Recordatoris» → pestanya «Fets» → clica «Desfer» al recordatori. Torna a estar pendent (i, si era un «M’ha de pagar», el cobrament torna a estar pendent).
+
+**Compte!**
+- «Fet» en un «M’ha de pagar» **no registra el pagament**: només treu l'avís. Els diners s'apunten a l'estada.
+- Si desfàs un recordatori que es repeteix, el següent que s'havia creat es queda. Si en surten dos, esborra el que sobra.
+- «Ajorna…» no canvia la data del recordatori: si el vols moure a un altre dia per sempre, edita'l.
+
+---
+
+## Com canvio o esborro un recordatori
+
+**Per a què serveix**
+Per corregir un recordatori (dia, hora, avisos, títol…) o treure'l si ja no cal.
+
+**On és**
+- Menú → «Recordatoris» → el llapis o la paperera de la fila.
+- Al tauler i al bloc «Ara toca»: el llapis de la targeta.
+- A «Estades en curs» (línia del temps de l'estada) i a la fitxa de l'estada (bloc «Recordatoris d’aquesta estada»): el botó «Editar».
+
+**Pas a pas**
+
+*Canviar-lo*
+
+1. Clica el llapis (o «Editar»). S'obre la finestra «Editar recordatori» amb tot el que hi havia.
+2. Canvia el que calgui.
+3. Clica «Desa el recordatori».
+
+*Esborrar-lo*
+
+1. A «Recordatoris», clica la paperera de la fila.
+2. Surt la finestra «Esborrar el recordatori»: «S’esborrarà «…» i no t’avisarà més.».
+3. Clica «Esborrar».
+
+**Què passa després / d'on surten les dades**
+- Si canvies el dia, t'avisarà segons el dia nou (l'ajornament que hi hagués es treu). El Google Calendar es posa al dia sol.
+- Si esborres un «M’ha de pagar» amb import, el cobrament pendent de l'estada també s'esborra (si encara no estava pagat).
+- Si esborres un «M’ha de dir si allarga», l'estada torna a sortir com abans a «Estades en curs» (es treu el «Ho dirà el…»).
+- Si l'esborres, també se'n va del Google Calendar.
+
+**Si t'has equivocat**
+Un recordatori esborrat no es pot recuperar des de l'app. Torna'l a crear.
+
+**Compte!**
+- Els recordatoris de la pestanya «Fets» no es poden editar. Si cal, primer «Desfer» i després el llapis.
+- Esborrar no és el mateix que «Fet»: si ja ho has fet, marca'l «Fet» (així queda a la pestanya «Fets» i, si es repeteix, es crea el següent).
+
+---
+
+## Com lligo un recordatori a una estada
+
+**Per a què serveix**
+Per recordar coses d'un hoste concret: que t'ha de dir si allarga, que t'ha de pagar, enviar-li el recordatori de sortida, fer-li la factura o qualsevol altra cosa. El dia que toca, el tauler et proposa directament què fer.
+
+**On és**
+Hi ha tres llocs:
+- Menú → «Recordatoris» → «Nou recordatori» → «Va lligat a una estada?» → «Sí, d’una estada».
+- Menú → «Tauler» → «Estades en curs» → obre l'estada → «+ Recordatori» (ja surt lligat a l'estada).
+- Fitxa de l'estada → bloc «Recordatoris d’aquesta estada» → «+ Recordatori» (ja surt lligat a l'estada). Aquest bloc mostra els recordatoris pendents de l'estada i de les seves ampliacions, cadascun amb «Editar».
+
+**Pas a pas**
+
+1. A «Va lligat a una estada?» clica «Sí, d’una estada» (si vens d'«Estades en curs» o de la fitxa, ja hi és).
+2. Busca l'estada a la caixa «Habitació, nom o contracte…» i clica-la. Si te n'has equivocat, clica «Canviar».
+3. A «Què és?» tria una de les cinc opcions:
+   - «M’ha de dir si allarga»
+   - «M’ha de pagar» (a «Quant?» pots posar l'import; és opcional)
+   - «Enviar el recordatori de sortida»
+   - «Fer-li la factura»
+   - «Una altra cosa»
+4. Sota les opcions surt, en blau, què farà el tauler aquell dia. El títol s'omple sol amb el nom de l'opció (el pots canviar). Amb «Una altra cosa» l'has d'escriure tu.
+5. A «Quan és?» posa el dia. Hi ha dreceres a partir de la sortida de l'estada: «una setmana abans de sortir», «3 dies abans» i «el dia abans».
+6. Per defecte t'avisa «El mateix dia». Canvia-ho a «Avisa’m abans» si vols.
+7. Clica «Desa el recordatori».
+
+**Què passa després / d'on surten les dades**
+
+El dia que toca, el tauler fa això segons el que hagis triat:
+
+- **«M’ha de dir si allarga»**: va a la pròrroga de l'estada. A «Estades en curs» surt «Ho dirà el dd/mm» i aquell dia el tauler et pregunta «Allarga» / «Marxa». Sempre és d'un sol cop (no es pot repetir).
+- **«M’ha de pagar» sense import**: el tauler et recorda que ha de pagar, amb el botó «Registrar el pagament».
+- **«M’ha de pagar» amb import**: és **el mateix** que un «Cobrament pendent» de l'estada. Es creen, es canvien, es paguen i s'esborren junts. Al tauler surt **un sol cop, com a cobrament** (targeta «Cobraments pendents» i finestra «Cobraments a punt»), no a «Recordatoris que toquen ara». I al revés: quan apuntes un «Cobrament pendent» a l'estada, es crea sol un recordatori «M’ha de pagar» amb el concepte com a títol, que avisa el dia abans i el mateix dia.
+- **«Enviar el recordatori de sortida»**: el botó «Escriure el missatge de sortida» t'obre el missatge de sortida per WhatsApp, en l'idioma de l'hoste.
+- **«Fer-li la factura»**: el botó «Fer la factura» et porta a l'estada per fer-la.
+- **«Una altra cosa»**: surt amb l'habitació i els hostes; el marques «Fet» quan ho hagis fet.
+
+**Fora de l'app no surten noms.** Al mòbil, al WhatsApp i al Google Calendar només hi surt «Hab. [número] · [títol]» (per exemple, «Hab. 4 · M’ha de dir si allarga»), sense els noms dels hostes.
+
+**Es tanquen sols** (queden fets sense que facis res):
+- tots, si l'estada es cancel·la o s'esborra;
+- «M’ha de dir si allarga» i «Enviar el recordatori de sortida», quan l'estada ja s'ha acabat (l'endemà de la sortida);
+- «M’ha de dir si allarga», també quan a «Estades en curs» apuntes «Allarga» o «Marxa»;
+- quan amplies l'estada, el «M’ha de dir si allarga» queda resolt (ja ha allargat) i **la resta passen al contracte nou**.
+
+«M’ha de pagar» i «Fer-li la factura» **no** es tanquen sols quan l'estada s'acaba: encara cal fer-ho.
+
+**Per què es fa així**
+Perquè tot el que has d'apuntar d'un hoste ho apuntis una sola vegada i en un sol lloc, i ho trobis el dia que toca, amb el botó per fer-ho.
+
+**Si t'has equivocat**
+Edita'l (llapis o «Editar») i canvia l'estada, l'opció o el dia. Si canvies un «M’ha de pagar» amb import per una altra opció, el cobrament pendent que anava lligat s'esborra (si no estava pagat).
+
+**Compte!**
+- La cerca d'estades només troba estades **d'ara o futures** que no estiguin cancel·lades.
+- Un «M’ha de pagar» amb import no surt al bloc «Recordatoris d’aquesta estada» de la fitxa: surt al bloc «Cobraments pendents».
+- «Fet» (o «Ja està pagat») en un «M’ha de pagar» **no registra el pagament**: els diners s'apunten a l'estada.
+- Les notes sí que surten fora de l'app: no hi posis el nom de l'hoste.
 
 ---
 
@@ -907,7 +1239,7 @@ Menú → «Plantilles» → bloc desplegable «Benvinguda i valoració».
 Perquè la valoració de l'hoste quedi al seu historial sense que hagi d'escriure qui és.
 
 **Si t'has equivocat**
-Si has clicat «Ja enviada» per error, l'estada ja no surt a la llista. Pots enviar-la des de l'estada («Missatges a l'hoste» → «Benvinguda WhatsApp»).
+Si has clicat «Ja enviada» per error, l'estada ja no surt a la llista. Pots enviar-la des de l'estada (bloc «Accions» → part «Hoste» → «Benvinguda»).
 
 **Compte!**
 - Aquí surten **tots** els hostes de l'estada, també els menors (al tauler no).
@@ -939,18 +1271,18 @@ Menú → «Plantilles» → bloc desplegable «Email de gràcies + ressenya Goo
 **Què passa després / d'on surten les dades**
 - «Programar email» deixa el correu a la cua per enviar-lo el **dia després de la sortida a les 12:00**, a l'adreça del titular, en l'idioma de l'estada.
 - L'app envia els correus de la cua **una vegada al dia, al matí**. Mira «Compte!».
-- El correu programat surt també a l'estada, al bloc «Missatges a l'hoste».
+- El correu programat surt també a l'estada, al bloc «Accions» (part «Hoste»).
 
 **Per què es fa així**
 Les ressenyes a Google ajuden molt a l'hostal, i és millor demanar-les quan l'estada encara és recent.
 
 **Si t'has equivocat**
-Per anul·lar un correu programat, ves a l'estada → «Missatges a l'hoste» → paperera «Cancel·lar» del correu (només si encara no s'ha enviat).
+Per anul·lar un correu programat, ves a l'estada → bloc «Accions» (part «Hoste») → paperera «Cancel·lar» del correu (només si encara no s'ha enviat).
 
 **Compte!**
 - El text «Programat per demà 12:00» vol dir «el dia després de la sortida a les 12:00», no necessàriament demà.
 - Com que l'app només envia la cua un cop al dia al matí, un correu programat per a les 12:00 pot sortir **l'endemà al matí** (mira DUBTES).
-- Si tornes a obrir la pàgina, el botó «Programar email» torna a sortir. **Si el tornes a clicar, l'hoste rebrà dos correus.** Abans de tornar-lo a programar, mira el bloc «Missatges a l'hoste» de l'estada.
+- Si tornes a obrir la pàgina, el botó «Programar email» torna a sortir. **Si el tornes a clicar, l'hoste rebrà dos correus.** Abans de tornar-lo a programar, mira el bloc «Accions» de l'estada (part «Hoste»).
 - Si el titular no té correu, el botó està apagat («Aquest hoste no té correu electrònic»).
 - L'enllaç de ressenya es guarda només en aquell navegador.
 
@@ -962,13 +1294,13 @@ Per anul·lar un correu programat, ves a l'estada → «Missatges a l'hoste» �
 Des de la fitxa d'una estada pots enviar la benvinguda o el gràcies per WhatsApp, i programar el correu de gràcies triant tu el dia i l'hora.
 
 **On és**
-Menú → «Estades» → obre l'estada → bloc «Missatges a l'hoste».
+Menú → «Estades» → obre l'estada → columna de la dreta, bloc «Accions» → part «Hoste» (a sota de la part «Mossos»).
 
 **Pas a pas**
 
-1. Tria l'idioma al desplegable («Idioma del missatge»).
-2. Per WhatsApp: «Benvinguda WhatsApp» o «Gràcies WhatsApp». Confirma i envia'l des de WhatsApp.
-3. Per correu: clica «Email de gràcies». S'obre el formulari «Email de gràcies + ressenya».
+1. Tria l'idioma al desplegable del costat de «Hoste» («Idioma del missatge»).
+2. Per WhatsApp: «Benvinguda» o «Gràcies» (el de gràcies porta l'enllaç per deixar una ressenya). Confirma i envia'l des de WhatsApp.
+3. Per correu: clica «Email». S'obre el formulari «Email de gràcies + ressenya».
 4. Revisa «Correu destinatari», «Nom», «Idioma», «Enviar el» (per defecte, l'endemà de la sortida a les 12:00) i «Enllaç ressenya Google».
 5. Clica «Programar» (o «Cancel·lar» per tancar sense fer res).
 6. A sota surt la llista de correus d'aquella estada:
@@ -977,12 +1309,12 @@ Menú → «Estades» → obre l'estada → bloc «Missatges a l'hoste».
    - Creu vermella: «Error: …».
 7. Per anul·lar-ne un que encara no ha sortit, clica la paperera («Cancel·lar»).
 
-[FOTO id=estada-missatges ruta=/estancies/[id] descripcio="Bloc Missatges a l'hoste d'una estada amb el desplegable d'idioma, els botons Benvinguda WhatsApp, Gràcies WhatsApp i Email de gràcies, i la llista amb un correu programat i un d'enviat" marques="Missatges a l’hoste|Benvinguda WhatsApp|Gràcies WhatsApp|Email de gràcies|Programat per|Enviat"]
+[FOTO id=estada-missatges ruta=/estancies/[id] descripcio="Part Hoste del bloc Accions d'una estada amb el desplegable d'idioma, els botons Benvinguda, Gràcies i Email, i la llista amb un correu programat i un d'enviat" marques="Hoste|Benvinguda|Gràcies|Email|Programat per|Enviat"]
 
 [FOTO id=estada-email-form ruta=/estancies/[id] descripcio="Formulari Email de gràcies + ressenya dins de l'estada amb els camps omplerts i els botons Programar i Cancel·lar" marques="Correu destinatari|Enviar el|Enllaç ressenya Google|Programar"]
 
 **Què passa després / d'on surten les dades**
-- «Benvinguda WhatsApp» marca la benvinguda com a enviada (si confirmes l'enviament). «Gràcies WhatsApp» no marca res.
+- «Benvinguda» marca la benvinguda com a enviada (si confirmes l'enviament). «Gràcies» no marca res.
 - El correu programat queda a la cua i s'envia en la primera passada diària de l'app després de l'hora triada.
 - Si l'enviament falla, queda l'error i l'app ho torna a intentar a la passada següent.
 
@@ -1669,20 +2001,19 @@ Aquest compte no pot fer canvis, així que no pot espatllar res.
 ## Com canvio el número de WhatsApp «des d'on envio»
 
 **Per a què serveix**
-A dalt de «Plantilles» hi ha el camp «El meu WhatsApp (des d'on envio):». És un recordatori de quin telèfon fas servir per enviar.
+És un recordatori de quin telèfon fas servir per enviar els missatges de «Plantilles». Abans era a dalt de «Plantilles»; ara és a «Configuració».
 
 **On és**
-Menú → «Plantilles» → primer quadre.
+Menú → «Configuració» → targeta «El meu WhatsApp (des d’on envio)». Només la veu l'administradora.
 
 **Pas a pas**
 
-1. Escriu el número al camp (per defecte, 687 558 248).
-2. Es desa sol mentre escrius.
-
-[FOTO id=plantilles-meu-whatsapp ruta=/plantilles descripcio="Quadre El meu WhatsApp a dalt de Plantilles amb el número i el text explicatiu" marques="El meu WhatsApp"]
+1. Obre la targeta «El meu WhatsApp (des d’on envio)».
+2. Escriu el número al camp (per defecte, 687 558 248).
+3. Es desa sol mentre escrius.
 
 **Què passa després / d'on surten les dades**
-Es guarda en aquell navegador. El text diu: «Els missatges s'obren al WhatsApp d'aquest telèfon i els envies tu manualment.»
+Es guarda en aquell navegador. El text del costat diu: «Els missatges de Plantilles s’obren al WhatsApp d’aquest telèfon i els envies tu manualment. Es desa en aquest navegador.»
 
 **Per què es fa així**
 Per recordar-te des de quin número surten els missatges.
@@ -1691,7 +2022,8 @@ Per recordar-te des de quin número surten els missatges.
 Torna a escriure el número.
 
 **Compte!**
-Aquest número **no canvia** des d'on s'envia: WhatsApp s'obre al WhatsApp que tinguis obert en aquell aparell (mòbil o WhatsApp Web).
+- Aquest número **no canvia** des d'on s'envia: WhatsApp s'obre al WhatsApp que tinguis obert en aquell aparell (mòbil o WhatsApp Web).
+- No el confonguis amb «WhatsApp (resum del matí)», que és on poses els números que **reben** el resum de cada matí.
 
 ---
 
@@ -1699,10 +2031,13 @@ Aquest número **no canvia** des d'on s'envia: WhatsApp s'obre al WhatsApp que t
 
 Aquí tens tot el que pot sortir al tauler, de dalt a baix, i què vol dir. Moltes coses **només surten si hi ha alguna cosa a dir**.
 
-[FOTO id=tauler-targetes ruta=/ descripcio="Graella de targetes d'avís del tauler, unes en blanc amb ✓ OK i altres de color amb Atenció (la segona és la de simplificades de més de 400 €)" marques="✓ OK|Atenció|Cobraments pendents|Simplificades de més de 400 € (cal factura completa)|Fitxes amb dades pendents|Pendents d'enviar a Mossos"]
+[FOTO id=tauler-targetes ruta=/ descripcio="Graella de targetes d'avís del tauler, unes en blanc amb ✓ OK i altres de color amb Atenció" marques="✓ OK|Atenció|Cobraments pendents|Fitxes amb dades pendents|Pendents d'enviar a Mossos"]
 
 ### Capçalera: «Tauler» i cercador
-Títol, la frase «Visió general de l'Hostal Coll» i la caixa de cerca. Mira «Com cerco qualsevol cosa».
+La data d'avui, el títol, la frase «Visió general de l'Hostal Coll» i la caixa de cerca. Mira «Com cerco qualsevol cosa».
+
+### Quadre groc «Recordatoris que toquen ara»
+Només si algun recordatori ja ha arribat al primer dia d'avís i no està fet ni ajornat. Cada línia: el dia, el títol, quan és («Avui», «Demà», «Fa N dies»…), el tipus i, si és d'una estada, l'habitació i els hostes. Té els botons «Fet» i «Ajorna…» (o les respostes «Allarga» / «Marxa» si és «M’ha de dir si allarga») i el llapis per editar-lo. L'enllaç «Tots els recordatoris» porta a «Recordatoris». Els «M’ha de pagar» amb import no surten aquí: surten com a cobrament. Mira «Com marco un recordatori com a fet o l'ajorno».
 
 ### «Calculadora de preus»
 Sempre hi és. Mira «Com calculo el preu d'una estada amb la calculadora del taulell».
@@ -1710,14 +2045,14 @@ Sempre hi és. Mira «Com calculo el preu d'una estada amb la calculadora del ta
 ### «Benvingudes pendents (N)»
 Només si hi ha estades que van entrar ahir o abans d'ahir, encara hi són, no són ampliació i no tenen la benvinguda marcada. Mira «Com envio la benvinguda als hostes des del tauler».
 
+### «Estades en curs»
+Només si hi ha alguna estada a l'hostal. Totes les estades que ja han entrat i encara no han sortit, amb la línia del temps de cada una: la pregunta de si allarga, el recordatori de sortida, els pagaments, els recordatoris i les notes. Mira «Com pregunto si volen allargar l'estada (pròrrogues) i envio el recordatori de sortida».
+
 ### Franja blava «N sortides avui · marca la neteja»
 Només si avui marxa algú. Cada botó és «Nom · Hab. N» i obre l'estada. L'enllaç «marca la neteja» porta a «Neteja».
 
 ### Franja groga «Fitxer de Mossos en format provisional»
 Només surt si el format del fitxer de Mossos no està confirmat. Ara mateix està confirmat, així que **normalment no la veuràs**. Si surt, vol dir: «Verifica'l amb el Manual i configura el file_identifier abans d'usar-lo en real.»
-
-### Quadre groc «Vigències a punt de caducar»
-Només si algun servei de «Proveïdors i serveis» (per exemple, una assegurança o un contracte) té data de fi de vigència d'aquí a **90 dies o menys**, o ja ha caducat. Cada línia: nom del servei (enllaç a «Proveïdors i serveis»), proveïdor i l'etiqueta «Caduca el [data]» (groga) o «Caducada el [data]» (vermella).
 
 ### Les targetes d'avís (comunes a totes)
 - Número gros = quantes coses pendents hi ha.
@@ -1728,14 +2063,8 @@ Només si algun servei de «Proveïdors i serveis» (per exemple, una asseguran�
 ### «Cobraments pendents» (rosa)
 Pagaments previstos d'estades que **no estan pagats** i que han de pagar **demà, avui o ja han vençut**. Línia: «Nom · import» i «Ha de pagar el [data] · concepte». Obre l'estada.
 
-### «Simplificades de més de 400 € (cal factura completa)» (groga)
-Factures **simplificades** (no de dipòsit) de **més de 400 €** que encara no tenen cap factura fiscal que les cobreixi. Per a l'allotjament, per sobre de 400 € cal factura completa. Línia: «Titular · import» i «Simplificada N del [data] · fes-ne la factura completa». Obre l'estada: fes-hi «Fiscal de simplificades». La veu tothom. Vegeu [Què faig amb una simplificada de més de 400 €](/manual/factures#que-faig-amb-una-simplificada-de-mes-de-400-avis-del-tauler).
-
 ### «Fitxes amb dades pendents» (groga)
 Estades (no cancel·lades) on falta alguna **dada obligatòria per als Mossos**. Línia: «Nom · contracte» i «Falta: …» amb els camps que falten. És la mateixa comprovació que fa servir «Justificants». Si una estada té l'avís de dades silenciat, no surt.
-
-### «Factures fixes pendents de pujar» (groga)
-Serveis fixos de «Proveïdors i serveis» que estan en mode **només recordatori** (no creen la despesa sols) i que vencen d'aquí a **3 dies o menys** o ja han vençut. Línia: nom del servei i «Venç/Vençut [data] · import · puja la factura». Porta a «Proveïdors i serveis». Hi has de pujar la factura perquè entri a les despeses i al llibre d'IVA.
 
 ### «Pendents d'enviar a Mossos» (groga)
 Estades **en curs o reservades** que encara **no tenen cap enviament correcte** als Mossos, que no tenen l'avís aturat i que **no són ampliacions** (les ampliacions no compten perquè els hostes ja es van comunicar). Línia: titular i «Entrada [data]». Recorda: **24 hores** per comunicar-ho.
@@ -1749,19 +2078,19 @@ Enviaments als Mossos que han donat **error o han estat rebutjats**, sempre que 
 ### «Estades a facturar» (verda) — només administradors
 Estades **en curs o finalitzades**, amb número de contracte «normal» (només números: queden fora les reserves sense número i les ampliacions), que **no tenen cap factura** (ni completa ni simplificada). Un **rebut no compta** com a factura. Línia: titular i «Contracte N/any · sortida [data]».
 
-### «Serveis/renovacions pròximes» (blava)
-Aquesta targeta és diferent: **no es desplega**. Mostra quants serveis de «Proveïdors i serveis» tenen la propera visita o renovació d'aquí a **30 dies o menys** (o ja vençuda). En clicar-la vas a «Proveïdors i serveis».
-
 ### «Properes entrades (7 dies)» i «Properes sortides (7 dies)»
 Les estades (fins a 10 de cada) que entren o surten en els pròxims 7 dies, amb les inicials, el nom del titular, «Hab. N» i la data. Si no n'hi ha: «Cap entrada propera.» / «Cap sortida propera.».
 
 [FOTO id=tauler-entrades-sortides ruta=/ descripcio="Els dos quadres Properes entrades (7 dies) i Properes sortides (7 dies) amb diversos hostes, les inicials, l'habitació i la data" marques="Properes entrades|Properes sortides|(7 dies)"]
 
-### «Serveis i renovacions pròximes (30 dies)»
-Només si n'hi ha. La llista dels serveis de la targeta blava: nom, proveïdor, import previst i la data (groga si encara no ha passat, vermella si ja ha vençut). Porta a «Proveïdors i serveis».
+### Finestra «Toca preguntar si vol allargar»
+Surt a sobre del tauler el dia que toca preguntar a algun hoste si allarga. Mira «Com gestiono la finestra «Toca preguntar si vol allargar»».
 
 ### Finestra «Cobraments a punt»
 No és al tauler sinó a sobre de qualsevol pàgina. Mira «Com gestiono la finestra de «Cobraments a punt»».
+
+### Què ja no surt al tauler
+Les targetes de serveis i renovacions de «Proveïdors», les vigències a punt de caducar, les factures fixes pendents de pujar i l'avís de simplificades de més de 400 € **ja no hi són**. Si et vols recordar una renovació o una assegurança, apunta-la a «Recordatoris».
 
 ### I els diners?
 El tauler **no mostra** ingressos, despeses ni benefici. Per a això, ves a «Balanç».
@@ -1795,10 +2124,10 @@ Segurament després has marcat alguna neteja com a feta: l'app recalcula la lín
 És el que fa l'app: en esborrar una línia de neteja, també esborra les tasques d'aquella persona d'aquell dia. Torna a fer el full de «Neteja» per a aquell dia i, si cal, torna a «Registrar pagament».
 
 **9. He programat el correu de gràcies i encara no ha sortit.**
-L'app envia els correus una vegada al dia, al matí. Un correu programat per a les 12:00 pot sortir l'endemà al matí. Mira l'estat a l'estada («Missatges a l'hoste»): rellotge = a la cua; «Enviat» = ja ha sortit; «Error: …» = ha fallat.
+L'app envia els correus una vegada al dia, al matí. Un correu programat per a les 12:00 pot sortir l'endemà al matí. Mira l'estat a l'estada (bloc «Accions», part «Hoste»): rellotge = a la cua; «Enviat» = ja ha sortit; «Error: …» = ha fallat.
 
 **10. La finestra «Cobraments a punt» em surt cada dia. Com la trec?**
-Si l'hoste ja ha pagat, clica «Ja està pagat». Si no, «Tancar per avui» (torna a sortir l'endemà). Recorda registrar el cobrament real a l'estada.
+Si l'hoste ja ha pagat, clica «Ja està pagat». Si no, «Tancar per avui» (torna a sortir l'endemà) o «Recorda-m’ho d’aquí 1 h». Recorda registrar el cobrament real a l'estada.
 
 **11. Puc fer servir la calculadora per saber si tinc lloc?**
 Sí: a la dreta del resultat surt «Disponibilitat … · X de Y lliures» amb cada habitació. Però només si les habitacions tenen el tipus guardat (Individual o Doble).
@@ -1811,6 +2140,18 @@ Sí, el preu del catàleg s'aplica a tot l'històric. Si un mes ja estava pagat 
 
 **14. La incidència de manteniment ha creat dues despeses.**
 Passa si la vas posar a «Resolta», després a una altra cosa i un altre cop a «Resolta». Esborra la despesa repetida a «Despeses».
+
+**15. On apunto que l'hoste m'ha dit que «ja m'ho dirà»?**
+Al tauler → «Estades en curs» → obre l'estada → «Què t’ha dit?» → «Encara no ho sap…» → tria el dia → «Recorda-m’ho». Es crea el recordatori «M’ha de dir si allarga» i aquell dia el tauler t'ho torna a preguntar.
+
+**16. He apuntat un «Cobrament pendent» i ara també em surt a «Recordatoris». És repetit?**
+No. És la mateixa cosa vista des de dos llocs: un «Cobrament pendent» i un recordatori «M’ha de pagar» amb import van sempre junts. Al tauler només surt una vegada, com a cobrament.
+
+**17. Al meu mòbil el recordatori surt amb «Hab. 4 · …» i sense el nom de l'hoste. Per què?**
+És a propòsit: fora de l'app (mòbil, WhatsApp, Google Calendar) els recordatoris d'una estada mai porten els noms dels hostes, per protegir les seves dades.
+
+**18. He marcat «Fet» en un recordatori que es repeteix. Ara en surt un altre.**
+És normal: quan marques «Fet» (o quan passa el dia), l'app programa sol el següent de la sèrie.
 
 ---
 
@@ -1843,3 +2184,10 @@ Passa si la vas posar a «Resolta», després a una altra cosa i un altre cop a 
 23. **Habitacions «Ocupada».** A `/habitacions`, «Ocupada» es basa només en l'estat «En curs», sense mirar les dates (el tauler sí que les mira).
 24. **CLAUDE.md vs pantalla del compte del treballador.** CLAUDE.md parla de dreceres «mes / mes pasado / 3 meses / año / tot», però la pantalla té «Mes», «Trimestre», «Any», «Personalitzat» i «Tot». El manual segueix la pantalla.
 25. **Model `Tarifa` antic.** A més de `TarifaTipus` (pantalla Tarifes), existeix el model `Tarifa` i `services/tarifes.ts` (preu suggerit per a factures, per habitació/tipus/dates). No té pantalla a l'àmbit d'aquest capítol; cal confirmar si encara es fa servir.
+26. **«Desfer» un recordatori que es repeteix.** «Fet» crea la següent repetició, però «Desfer» (`accio: 'DESFES'`) només treu el `fetAt`: la repetició nova es queda. A més, si el desfet ja té la data passada, `avancaRepeticions` el tornarà a tancar i en crearà una altra. Poden sortir duplicats. Cal decidir si «Desfer» ha d'esborrar la repetició creada.
+27. **«Ajorna…» no mou l'esdeveniment del Google Calendar.** L'ajornament (`ajornatFins`) no crida la sincronització: al Calendar l'esdeveniment es queda al dia original. Cal confirmar si és volgut.
+28. **Text del quadre groc de cobrament a «Estades en curs».** Diu «T’avisarà també al pop-up del tauler des del dia abans», però la finestra «Cobraments a punt» surt des de 2 dies abans (avui, demà i demà passat) i a qualsevol pàgina. No ho he copiat al manual.
+29. **Estat «Ja té l’ampliació creada».** `estades-en-curs.tsx` té el text «Ja té l’ampliació creada: l’estada següent ja és a gestio.» per a `situacio === 'ALLARGA' && estat !== 'SI'`, però `getEstadesEnCurs` sempre passa `teAmpliacio: false`, així que no es pot donar mai. No l'he documentat.
+30. **Notes dels recordatoris fora de l'app.** El títol d'un recordatori d'estada surt sense noms («Hab. X · …»), però les notes (i el «M’ha dit que…» de «Encara no ho sap…», que es desa com a nota) van tal qual al WhatsApp, a la notificació i a la descripció del Google Calendar. El manual avisa de no posar-hi noms; cal valorar si s'han de filtrar.
+31. **Recordatori creat des d'un cobrament pendent.** El títol per defecte, si el cobrament no té concepte, és «Cobro» (en castellà).
+32. **Text de «Notificacions al mòbil».** A Configuració, la guia de l'iPhone diu «prem «Activa-les»», però el botó es diu «Activa-les en aquest mòbil».

@@ -18,7 +18,7 @@ A l'app, la pàgina **«Impostos»** et mostra a dalt una franja taronja amb el 
 
 | Quan | Què | On ho prepares a l'app |
 |---|---|---|
-| **Sempre, cada dia** | Comunicar cada hoste als Mossos en un màxim de **24 hores** des que arriba | Fitxa de l'estada → «Comunicació a Mossos». El tauler t'avisa a «Pendents d'enviar a Mossos». |
+| **Sempre, cada dia** | Comunicar cada hoste als Mossos en un màxim de **24 hores** des que arriba | Fitxa de l'estada → bloc «Accions» → «Mossos» → «Pujar a Mossos». El tauler t'avisa a «Pendents d'enviar a Mossos». |
 | **Dia 1 de cada mes** | Còpia de les dades per correu i arxiu del mes a Google Drive (l'app ho fa sola) | No has de fer res. Es configura a «Configuració». |
 | **Gener, fins al 20** | Model 115 (retencions del lloguer) del 4T | «Impostos» → «4T» |
 | **Gener, fins al 30** | Models 303 (IVA) i 130 (renda a compte) del 4T | «Impostos» → «4T» (abans, el llibre d'IVA: «Facturació» → «Llibre d'IVA trimestral (ingressos)») |
@@ -110,7 +110,7 @@ Per tenir a punt els papers de l'establiment i del registre de viatgers.
 
 - **El registre de viatgers (llibre de registre).** «Llibre registre de viatgers» → tria l'«Any» (i el «Mes») → marca «Llibre registre» per veure totes les columnes → «Exportar Excel». El full en paper de cada estada: fitxa de l'estada → «Llibre registre» → «Imprimir PDF». Vegeu [Com faig servir el Llibre de registre](/manual/mossos#com-faig-servir-el-llibre-de-registre-consulta-i-excel) i [Com imprimeixo el Llibre de registre en paper](/manual/mossos#com-imprimeixo-el-llibre-de-registre-en-paper-i-el-faig-signar).
 - **Les fitxes signades pels hostes.** «Justificants» → fila de l'estada → «Registre persones allotjades» i «Reglament (LOPD)». Vegeu [Com faig servir la pàgina de Justificants](/manual/mossos#com-faig-servir-la-pagina-de-justificants).
-- **Els comprovants de la comunicació a Mossos.** Fitxa de l'estada → «Comunicació a Mossos» → «Comprovant mossos», o «Justificants». Si vas pujar el fitxer **a mà**, el comprovant bo és el que et va donar el portal: l'has de tenir guardat tu. Recorda que el comprovant **no** substitueix el llibre de registre.
+- **Els comprovants de la comunicació a Mossos.** Fitxa de l'estada → bloc «Accions» → «Mossos» → «Comprovant mossos», o «Justificants». Si vas pujar el fitxer **a mà**, el comprovant bo és el que et va donar el portal: l'has de tenir guardat tu. Recorda que el comprovant **no** substitueix el llibre de registre.
 - **La inscripció al Registre de Turisme de Catalunya.** **No és a l'app.** Guarda el document de la inscripció a part, a mà.
 - **Els preus exposats.** «Tarifes» → «Descarregar PDF:» → «Totes» → «Imprimir / Guardar PDF». Imprimeix-lo i penja'l a recepció. Abans, comprova que els preus són els d'ara. Vegeu [Com descarrego o imprimeixo el full de preus](/manual/dia-a-dia#com-descarrego-o-imprimeixo-el-full-de-preus).
 - **Les normes de l'hostal (reglament intern).** «Justificants» → «Plantilles en blanc:» → «Cartell normes» (per penjar a la paret).

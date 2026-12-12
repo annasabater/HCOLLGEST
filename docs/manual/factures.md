@@ -24,7 +24,7 @@ I una segona idea, igual d'important:
 | Factura fiscal a partir de simplificades | «Fiscal de simplificades» | Sèrie fiscal: 01/26, 02/26… | L'hoste ja tenia simplificades i després et demana la fiscal. |
 | Factura rectificativa | «Factura rectificativa» | Sèrie pròpia: R26-001, R26-002… | Has retornat diners, o t'has equivocat, i cal un document que rebaixi una factura anterior. |
 | Factura de dipòsit | «Factura de dipòsit» | Continua la numeració de l'estada: 26009.1, 26009.2… | Documentar un dipòsit. És simplificada, sense IVA i **no és ingrés**. |
-| Pressupost | «Nou pressupost» / «Fer pressupost» | Pròpia: 00001, 00002… | Oferir un preu abans de l'estada. No és cap factura. |
+| Pressupost | «Nou pressupost» / «Fer pressupost» / «Fer pressupost amb aquest preu» | Pròpia: 00001, 00002… | Oferir un preu abans de l'estada. No és cap factura. Té dues versions (la teva i la del client) i es pot enviar per WhatsApp. |
 
 ### On és tot plegat
 
@@ -49,14 +49,15 @@ I una segona idea, igual d'important:
 | L'estada passa de 400 €. | «Factura fiscal» (completa), amb el NIF/NIE i l'adreça del client, encara que sigui un particular. |
 | L'hoste és una empresa o et demana factura amb NIF. | Registra el pagament i fes una «Factura fiscal». Després, a la impressió, posa-hi el nom i el NIF de l'empresa i prem «Desar canvis». |
 | Ja vas fer simplificades i ara l'hoste et demana la factura fiscal. | «Fiscal de simplificades». No esborris les simplificades. |
-| L'hoste paga una part ara i una part més endavant. | Registra el pagament d'ara. Apunta la resta a «Cobraments pendents». Quan pagui, registra el nou pagament. |
+| L'hoste paga una part ara i una part més endavant. | Registra el pagament d'ara. Apunta la resta a «Cobraments pendents» (surt sol també a «Recordatoris»). Quan pagui, registra el nou pagament. |
 | L'hoste et deixa diners de garantia que li tornaràs en marxar. | «Afegir fiança». No facis factura d'aquests diners si no t'ho demanen. |
 | L'hoste et deixa un dipòsit i vols donar-li un paper que ho demostri. | «Afegir dipòsit» i després, a «Facturació», «Factura de dipòsit». |
 | Tornes la fiança o el dipòsit en marxar. | Botó «Tornar». No cal cap document. |
 | Et quedes la fiança (o una part) per un desperfecte. | Botó «Retenir» i escriu el motiu. |
 | L'hoste marxa abans i li tornes diners. | «Marxarà abans» → «Ha marxat» → «Torno diners». Després, a «Facturació», «Factura rectificativa». |
 | Li tornes diners sense que marxi (p. ex. entra més tard). | «Pagaments i fiances» → «Tornar diners» (i canvia les dates amb «Editar»). Després, a «Facturació», «Factura rectificativa». |
-| Vols enviar un preu a algú que encara no ha vingut. | «Nou pressupost» (a `/pressupostos`) o «Fer pressupost» (a l'estada). |
+| Vols enviar un preu a algú que encara no ha vingut. | «Fer pressupost amb aquest preu» (calculadora del tauler), «Nou pressupost» (a `/pressupostos`) o «Fer pressupost» (a l'estada). Després, «Enviar per WhatsApp». |
+| Ja tens el pressupost fet i ara has apuntat la reserva o l'estada. | A l'estada, bloc «Pressupostos» → «Enllaçar-ne un que ja tinc». |
 | T'has equivocat en una factura que encara no és a Veri*Factu. | Llapis de la factura a l'estada, o «Desar canvis» a la impressió. |
 | T'has equivocat en una factura que ja té registre Veri*Factu. | No es pot editar: cal una «Factura rectificativa». |
 
@@ -195,8 +196,12 @@ Si has eliminat un pagament per error, torna'l a crear amb «Afegir pagament» a
 **Per a què serveix**
 Per recordar-te que un hoste t'ha de pagar un import un dia concret (per exemple, la resta de l'estada a mig mes). **No és un pagament**: és només un recordatori. No compta com a ingrés.
 
+Un cobrament pendent i un recordatori «M’ha de pagar» de l'estada són **la mateixa cosa**. L'apuntes una sola vegada i l'app el posa als dos llocs.
+
 **On és**
-Fitxa de l'estada, caixa «Cobraments pendents». La poden fer servir l'administradora i recepció.
+- Fitxa de l'estada, caixa «Cobraments pendents». La poden fer servir l'administradora i recepció.
+- També el pots apuntar des del tauler, al quadre «Estades en curs»: obre l'estada i prem «Cobrament pendent» (només import i data).
+- O des de «Recordatoris», amb un recordatori lligat a l'estada: a «Què és?» tria «M’ha de pagar» i escriu l'import a «Quant?».
 
 **Pas a pas**
 
@@ -210,26 +215,39 @@ Fitxa de l'estada, caixa «Cobraments pendents». La poden fer servir l'administ
 [FOTO id=cobrament-pendent-afegir ruta=/estancies/[id] descripcio="Caixa Cobraments pendents amb el formulari d'import, data prevista i concepte, i un cobrament ja apuntat" marques="Import (€)|Data prevista|Concepte (opcional)|Afegir"]
 
 4. Quan arribi el dia i l'hoste pagui:
-   - Prem «Marcar pagat» al cobrament pendent.
-   - **I a més** registra el pagament de veritat a «Pagaments i fiances» → «Afegir pagament».
+   - Registra el pagament de veritat a «Pagaments i fiances» → «Afegir pagament».
+   - **I a més** prem «Marcar pagat» al cobrament pendent. Surt un avís: «Això només tanca l’avís, no registra el pagament…». Confirma amb «Marcar pagat».
+
+**Pas a pas per canviar-lo (import, data o concepte)**
+
+1. Al cobrament pendent, prem el llapis («Editar»).
+2. La línia es converteix en un formulari amb «Import (€)», «Data prevista» i «Concepte (opcional)».
+3. Canvia el que calgui i prem «Desar». Si t'ho repenses, «Cancel·lar».
 
 **Què passa després / d'on surten les dades**
 - A la llista surt l'import, «previst el …» i el concepte.
 - Si la data ja ha arribat i no està pagat, surt en groc amb l'etiqueta «Vençut».
 - Si està marcat, surt l'etiqueta «Pagat» i el botó «Desfer».
-- Al **tauler** surt a la targeta «Cobraments pendents» des del **dia abans** de la data prevista, i hi continua mentre estigui vençut, fins que el marquis com a pagat.
-- També pot sortir al **pop-up** «Cobraments a punt» (mira la secció següent).
+- **A «Recordatoris»** es crea sol un recordatori «M’ha de pagar» lligat a l'estada, amb l'import. El títol és el concepte (o «Cobro», si no n'has posat). Avisa el dia abans i el mateix dia.
+- **Al Google Calendar** (si està connectat) surt aquest recordatori com un esdeveniment.
+- **Van junts.** Si canvies l'import, la data o el concepte, el recordatori canvia igual. Si el marques pagat, el recordatori queda «Fet». Si l'esborres, el recordatori també s'esborra. I al revés: si fas «Fet» al recordatori, el cobrament queda pagat; si l'edites, el cobrament canvia.
+- Al **tauler** surt **un sol cop**, com a cobrament: a la targeta «Cobraments pendents», des del **dia abans** de la data prevista, i hi continua mentre estigui vençut, fins que el marquis com a pagat. No surt repetit a la llista de recordatoris del tauler.
+- També pot sortir al **pop-up** «Cobraments a punt» (mira la secció següent) i al resum del matí per WhatsApp, també un sol cop.
 - **Al balanç no compta res**: és un recordatori.
 
 **Per què es fa així**
-Perquè no se t'escapi cap cobrament quan un hoste paga a terminis.
+Perquè no se t'escapi cap cobrament quan un hoste paga a terminis. I perquè no l'hagis d'apuntar dues vegades (a l'estada i als recordatoris).
 
 **Si t'has equivocat**
-- Si l'has marcat com a pagat per error, prem «Desfer».
-- Si l'has apuntat malament, elimina'l amb la paperera i torna'l a fer.
+- Si l'has marcat com a pagat per error, prem «Desfer». El recordatori també torna a estar pendent.
+- Si l'import, la data o el concepte estan malament, corregeix-los amb el llapis.
+- Si no l'havies d'apuntar, elimina'l amb la paperera.
 
 **Compte!**
 - **«Marcar pagat» no crea cap pagament.** Només treu l'avís. Si no fas també «Afegir pagament», aquests diners no sortiran al balanç ni podràs fer-ne la factura.
+- El mateix passa amb «Fet» al recordatori «M’ha de pagar»: el cobrament queda pagat, però **no** es registra cap diner. El botó «Registrar el pagament» del recordatori t'obre l'estada per fer-ho.
+- Si edites o esborres el recordatori d'un cobrament que **ja està pagat**, el cobrament no es toca.
+- Els cobraments pendents que ja estaven apuntats abans de finals de novembre de 2026 no tenen recordatori: només surten a l'estada i al tauler.
 
 ---
 
@@ -243,17 +261,21 @@ Surt sola en entrar, a qualsevol pàgina de l'app, un cop al dia. No surt als us
 
 **Pas a pas**
 
-1. Llegeix la llista. Cada línia diu el nom del titular, l'import i «Ha de pagar el …».
+1. Llegeix la llista. Cada línia diu el nom del titular, l'import i «Ha de pagar el …» (i el concepte, si n'hi ha).
 2. Per a cada cobrament tens dos botons:
    - «Ja està pagat»: el treu de la llista i el marca com a pagat.
    - «Veure estada»: et porta a la fitxa de l'estada.
-3. Quan acabis, prem «Tancar per avui».
+3. Quan acabis, a baix tens dos botons:
+   - «Recorda-m’ho d’aquí 1 h»: la tanca ara i et torna a sortir d'aquí a una hora.
+   - «Tancar per avui»: la tanca fins demà.
 
 [FOTO id=popup-cobraments ruta=/ descripcio="Finestra emergent Cobraments a punt amb un cobrament i els botons" marques="Cobraments a punt|Ja està pagat|Veure estada|Tancar per avui"]
 
 **Què passa després / d'on surten les dades**
 - Si prems «Tancar per avui», no tornarà a sortir fins demà (es recorda en aquest navegador).
-- Les dades surten dels «Cobraments pendents» de cada estada.
+- Si prems «Recorda-m’ho d’aquí 1 h», torna a sortir sola al cap d'una hora si tens l'app oberta. Si l'has tancada, surt la propera vegada que entris, passada l'hora.
+- Les dades surten dels «Cobraments pendents» de cada estada (que són els mateixos que els recordatoris «M’ha de pagar»).
+- «Ja està pagat» també deixa «Fet» el recordatori «M’ha de pagar» lligat.
 
 **Per què es fa així**
 És un recordatori actiu per als dies just abans del pagament.
@@ -264,7 +286,7 @@ Si has premut «Ja està pagat» sense voler, ves a l'estada → «Cobraments pe
 **Compte!**
 - Igual que abans: «Ja està pagat» **no registra els diners**. Després ves a l'estada i fes «Afegir pagament».
 - La finestra només mostra els que vencen avui, demà o demà passat. Els que ja han vençut surten al tauler, a la targeta «Cobraments pendents», no a la finestra.
-- Com que es recorda «en aquest navegador», si canvies d'ordinador o de tauleta et pot tornar a sortir el mateix dia.
+- Com que es recorda «en aquest navegador», si canvies d'ordinador o de tauleta et pot tornar a sortir el mateix dia (també abans de l'hora, si l'havies deixat per a «d'aquí 1 h»).
 
 ---
 
@@ -672,7 +694,7 @@ Fitxa de l'estada, caixa «Facturació», botó «Factura simple».
 
 [FOTO id=facturacio-botons ruta=/estancies/[id] descripcio="Caixa Facturació d'una estada amb els botons per fer factures" marques="Factura simple|Factura fiscal|Factura de dipòsit|Fiscal de simplificades|Factura rectificativa"]
 
-4. Revisa «Núm. factura:». L'app proposa el número de contracte de l'estada (per exemple 26004). Si l'estada ja en té una, proposarà 26004.1, després 26004.2, etc. Les ampliacions de l'estada continuen la mateixa sèrie.
+4. Revisa «Núm. factura:». L'app proposa el número de contracte de l'estada (per exemple 26004). Si l'estada ja en té una, proposarà 26004.1, després 26004.2, etc. Les ampliacions de l'estada continuen la mateixa sèrie: si l'estada és la 26012 i l'ampliació la 26012_1, les factures seran 26012, 26012.1, 26012.2… (mai «26012_1»).
 5. Revisa «Data factura:». Per defecte és la del pagament seleccionat més recent. Si la canvies a mà, l'app ja no la tocarà.
 6. Si l'estada té viatgers en habitacions separades, tria a «Habitació de la factura:» quina habitació ha de sortir.
 7. A «Pagaments (ingrés)» hi ha tots els pagaments sense factura, **ja marcats**. Desmarca els que no vulguis incloure.
@@ -1276,32 +1298,39 @@ Corregeix, prem «Desar canvis» i torna a «Imprimir PDF».
 Per enviar un preu a algú (un particular o una empresa) **abans** que vingui. El pressupost **no és una factura**: no compta com a ingrés, no surt al llibre d'IVA i no va a Veri*Factu.
 
 **On és**
-Menú de finances → «Pressupostos» (`/pressupostos`). Només per a l'administradora.
+- Menú de finances → «Pressupostos» (`/pressupostos`). Només per a l'administradora.
+- També des del tauler: a la calculadora de preus, el botó «Fer pressupost amb aquest preu». Vegeu [Com calculo el preu d'una estada amb la calculadora del taulell](/manual/dia-a-dia#com-calculo-el-preu-d-una-estada-amb-la-calculadora-del-taulell).
+- I des de l'estada: bloc «Pressupostos» → «Fer pressupost» (mira «Com faig un pressupost des d'una estada»).
 
 **Pas a pas**
 
 1. Ves a «Pressupostos».
-2. Prem «Nou pressupost». L'app el crea amb el número següent (00001, 00002…) i t'obre la pàgina per omplir-lo.
+2. Prem «Nou pressupost». L'app el crea amb el número següent (00001, 00002…) i t'obre la pàgina «Pressupost …» per omplir-lo.
 3. Caixa «Dades del pressupost»:
    - «Número»: el proposat. Es pot canviar.
    - «Data».
    - «Vàlid fins a» (opcional).
-   - «Idioma del document»: en quin idioma sortirà imprès (català, castellà, francès o anglès).
-4. Caixa «Estada (opcional)»: si el pressupost és per a una estada que ja tens a l'app, enllaça-la. Si no, deixa-ho buit.
-5. Caixa «Client»: «Nom / Empresa», «NIF / CIF», «Adreça», «Localitat».
-6. Caixa «Conceptes»: escriu cada concepte a «Descripció» i l'«Import (€)». Afegeix-ne amb «Afegir concepte».
-7. Revisa la «Base», el percentatge d'«IVA» i el «Total».
+   - «Entrada» i «Sortida»: les dates de l'estada. Si el pressupost ve de la calculadora o d'una estada, ja hi són.
+   - «Idioma del document»: en quin idioma sortirà imprès i el missatge de WhatsApp («Català», «Castellà», «Francès» o «Anglès»).
+4. Caixa «Estada (opcional)»: si el pressupost és per a una estada que ja tens a l'app, enllaça-la (mira «Com enllaço un pressupost a una estada»). Si no, deixa-ho buit.
+5. Caixa «Client»: «Nom / Empresa», «NIF / CIF», «Telèfon» (per enviar-li per WhatsApp; sense prefix s'entén +34), «Adreça», «Localitat».
+6. Hi ha dues caixes de conceptes, una al costat de l'altra: «Detall · per a tu» i «Al client · el que li envies». A cada una, escriu cada concepte a «Descripció» i l'«Import (€)». Afegeix-ne amb «Afegir concepte». Mira «Com faig servir les dues versions del pressupost».
+7. A la caixa del client, revisa la «Base», el percentatge d'«IVA» i el «Total».
 8. Caixa «Pagament i notes»: «Número de compte (IBAN)» (per defecte, el de l'establiment) i «Notes / observacions» (condicions, terminis…).
-9. Prem «Desar».
-10. Prem «Imprimir / PDF». L'app desa i obre el pressupost imprès.
+9. Prem «Desar» (a dalt).
+10. Per treure'l en paper o PDF, prem «Imprimir / PDF» a la caixa de la versió que vulguis. L'app desa i obre el pressupost imprès.
+11. Per enviar-lo, baixa fins a «Enviar per WhatsApp» (o prem el botó «WhatsApp» de dalt). Mira «Com envio un pressupost per WhatsApp».
 
 [FOTO id=pressupostos-llista ruta=/pressupostos descripcio="Pàgina Pressupostos amb la llista i el botó per crear-ne un de nou" marques="Pressupostos|Nou pressupost|Número|Client|Total"]
 
-[FOTO id=pressupost-formulari ruta=/pressupostos/[id] descripcio="Pàgina d'edició d'un pressupost amb les caixes de dades, client, conceptes i pagament" marques="Desar|Imprimir / PDF|Dades del pressupost|Idioma del document|Conceptes|IVA|Número de compte (IBAN)"]
+[FOTO id=pressupost-formulari ruta=/pressupostos/[id] descripcio="Pàgina d'edició d'un pressupost amb les caixes de dades, client, conceptes i pagament" marques="Desar|Imprimir / PDF|Dades del pressupost|Idioma del document|Detall · per a tu|Al client · el que li envies|IVA|Número de compte (IBAN)"]
 
 **Què passa després / d'on surten les dades**
-- Surt a la llista de «Pressupostos» amb número, data, client i total.
+- Surt a la llista de «Pressupostos» amb «Número», «Data», «Client», «Total» i «WhatsApp». Si el detall té un total diferent, a sota del total surt en petit «detall …».
+- A dalt de la llista hi ha el cercador «Cerca per número o client…». Per tornar a veure-ho tot, «Treu la cerca».
 - Si l'has enllaçat a una estada, també surt a la caixa «Pressupostos» d'aquella estada.
+- Si el fas des de la calculadora, ja porta les línies, el preu, l'IVA del 10 % (el total és el mateix que la calculadora) i les dates (l'entrada del primer tram i la sortida de l'últim).
+- Si el fas des d'una estada, ja porta les dades del titular (nom, document, adreça, telèfon) i les dates de l'estada.
 
 **Per què es fa així**
 És una oferta, no un document fiscal. Per això té numeració pròpia i no afecta cap compte.
@@ -1310,8 +1339,96 @@ Menú de finances → «Pressupostos» (`/pressupostos`). Només per a l'adminis
 Torna a obrir-lo des de la llista (clic al número), corregeix i «Desar».
 
 **Compte!**
-- **L'IVA del pressupost és un 21% per defecte i se suma a sobre** de la base. Per a l'allotjament, l'IVA és el 10%: canvia la casella del percentatge si cal (mira els DUBTES).
+- **Amb «Nou pressupost» i «Fer pressupost», l'IVA és un 21% per defecte i se suma a sobre** de la base. Per a l'allotjament, l'IVA és el 10%: canvia la casella del percentatge si cal (mira els DUBTES). Des de la calculadora ja surt al 10 %.
+- El percentatge d'IVA és el mateix per a les dues versions.
 - El pressupost no es converteix sol en factura. Quan l'hoste vingui i pagui, registra el pagament i fes la factura des de l'estada.
+
+---
+
+## Com faig servir les dues versions del pressupost (detall i client)
+
+**Per a què serveix**
+Cada pressupost té **dues versions**: una per a tu, amb els números com són, i una per al client, amb el que li envies. Per exemple, el suplement d'una nit a part al teu detall, però ja inclòs dins del preu al del client.
+
+**On és**
+Pàgina del pressupost (`/pressupostos/[id]`), les dues caixes del mig:
+- «Detall · per a tu» (amb la ratlla de dalt grisa): «Els números com són (p. ex. el suplement a part). També el pots imprimir o enviar.»
+- «Al client · el que li envies» (amb la ratlla de dalt lila): «La versió per enviar-li (per defecte, la que s’imprimeix i s’envia).»
+
+**Pas a pas**
+
+1. Omple les línies de cada caixa amb «Descripció» i «Import (€)». «Afegir concepte» afegeix una línia; la paperera la treu.
+2. Si vols que les dues siguin iguals:
+   - A la del detall, «Posa-hi el del client» copia les línies del client.
+   - A la del client, «Posa-hi el detall» copia les línies del detall.
+3. Si els totals no són iguals, a sota de la caixa del client surt un avís en taronja: «Al client li surt … més (o menys) que al detall (…)». Revisa-ho.
+4. Si al document imprès vols que només surti el total, marca «Amagar base i IVA al document imprès (només el total)».
+5. Prem «Desar».
+6. Cada caixa té el seu botó «Imprimir / PDF», per imprimir la versió que vulguis.
+
+**Què passa després / d'on surten les dades**
+- A la llista de pressupostos, el «Total» és el del client. Si el detall és diferent, surt a sota en petit («detall …»).
+- Al bloc «Pressupostos» de l'estada surten les dues versions, cadascuna amb el seu total i la seva impressora: «Detall · per a tu» i «Al client».
+- Si el fas des de la calculadora amb un suplement, l'app ja omple les dues: al client, el suplement inclòs al preu; al detall, el suplement en una línia a part. El total és el mateix.
+- Els pressupostos que ja tenies abans del canvi comencen amb el detall igual que el del client.
+
+**Per què es fa així**
+Perquè tinguis guardat com has arribat al preu, sense haver-ho d'explicar al client.
+
+**Si t'has equivocat**
+Corregeix les línies i torna a «Desar». Si has copiat una versió sobre l'altra sense voler, torna a escriure les línies (no hi ha «desfer»).
+
+**Compte!**
+- El document imprès és igual per a les dues versions: només canvien les línies i els imports. **Fixa't quina envies.**
+- «Posa-hi el del client» i «Posa-hi el detall» **esborren** les línies que hi havia en aquella caixa.
+
+---
+
+## Com envio un pressupost per WhatsApp
+
+**Per a què serveix**
+Per enviar el pressupost al client pel WhatsApp, amb un missatge ja escrit en el seu idioma i el PDF del pressupost.
+
+**On és**
+- Pàgina del pressupost, caixa «Enviar per WhatsApp» (a sota de les dues versions). El botó «WhatsApp» de dalt de tot t'hi porta.
+- A la llista «Pressupostos», columna «WhatsApp»: botó «Enviar» (només el text, sense PDF).
+
+**Pas a pas (des del pressupost)**
+
+1. Comprova que a «Client» hi ha el «Telèfon». Si no n'hi ha, surt l'avís «Falta el telèfon del client (a «Client»)…» i el WhatsApp s'obrirà perquè triïs tu el contacte.
+2. Comprova que hi ha les dates d'«Entrada» i «Sortida». Si no, el missatge no dirà de quin dia a quin dia és.
+3. A «Quin li envies?», tria «El del client» (el normal) o «El detall». El PDF que s'adjunta és el d'aquesta versió.
+4. Mira la vista prèvia de la dreta: és com ho veurà el client. El text per defecte diu, per exemple: «Bones, Gema! T’envio el pressupost per a l’estada a l’Hostal Coll del dilluns 7 de desembre al dilluns 14 de desembre (7 nits). Qualsevol cosa, em dius. Gràcies!» i la teva signatura. El text no porta imports: els imports van al PDF.
+5. Si vols canviar el text, marca «Vull retocar el text abans d’enviar» i escriu. Per tornar al text de l'app, «Torna al text per defecte».
+6. Envia'l:
+   - **Al mòbil:** prem «Compartir amb el PDF». S'obre el menú de compartir del mòbil: tria WhatsApp i el contacte. El PDF hi va adjunt.
+   - **A l'ordinador:** prem «Descarregar el PDF» i després «Obrir al WhatsApp». Al xat del WhatsApp, arrossega-hi el PDF descarregat.
+   - Si només vols el text: «Obrir al WhatsApp» (o «Copiar el text» per enganxar-lo on vulguis).
+7. Al WhatsApp, **prem tu enviar**. L'app no envia res sola.
+
+**Pas a pas (des de la llista)**
+
+1. A «Pressupostos», columna «WhatsApp», prem «Enviar».
+2. Surt el missatge sencer per revisar-lo: «Enviar aquest WhatsApp a …?». Accepta.
+3. S'obre el WhatsApp amb el text escrit. Aquí **no** va el PDF.
+4. Si el pressupost no té telèfon, en lloc del botó surt «Posa-hi telèfon», que t'obre el pressupost.
+
+**Què passa després / d'on surten les dades**
+- Quan obres el WhatsApp o compartes, l'app ho apunta: «Enviat per WhatsApp el … (el del client)» o «(el detall)». Al bloc «Pressupostos» de l'estada, la versió enviada porta «✓ enviat». A la llista, el botó passa a «Enviat».
+- L'app desa el pressupost abans d'obrir el WhatsApp, perquè el PDF surti com el veus.
+- El telèfon, si és buit i el pressupost està enllaçat a una estada, surt del titular. Les dates, de la calculadora o, si són buides, de l'estada enllaçada.
+- L'idioma del text és el de «Idioma del document».
+
+**Per què es fa així**
+L'enllaç del WhatsApp no deixa adjuntar fitxers. Per això al mòbil es fa servir «Compartir» (que sí que adjunta el PDF) i a l'ordinador cal descarregar-lo i arrossegar-lo.
+
+**Si t'has equivocat**
+Si li has enviat la versió que no tocava, envia-li l'altra i explica-li-ho al xat. La marca d'enviat es queda amb l'última.
+
+**Compte!**
+- La marca «Enviat» vol dir que **has obert** el WhatsApp, no que el client l'hagi rebut. Si no vas prémer enviar al WhatsApp, no li ha arribat.
+- Alguns mòbils demanen tocar dues vegades: si surt «PDF a punt: torna a tocar «Compartir amb el PDF».», torna-hi.
+- Revisa sempre quina versió tens triada a «Quin li envies?» abans d'enviar.
 
 ---
 
@@ -1321,19 +1438,21 @@ Torna a obrir-lo des de la llista (clic al número), corregeix i «Desar».
 Drecera per fer una oferta a un hoste que ja tens registrat, amb les seves dades ja posades.
 
 **On és**
-Fitxa de l'estada, caixa «Pressupostos», botó «Fer pressupost».
+Fitxa de l'estada, caixa «Pressupostos», botó «Fer pressupost». Només per a l'administradora.
 
 **Pas a pas**
 
 1. Obre l'estada i desplega «Pressupostos».
 2. Prem «Fer pressupost».
-3. S'obre el pressupost per imprimir, amb les dades del titular com a client.
+3. S'obre en una pestanya nova el pressupost per imprimir (la versió del client), amb les dades del titular com a client.
 4. Omple les línies i prem «Desar canvis». Després, «Imprimir PDF».
+5. Si també el vols enviar per WhatsApp o omplir el detall, torna a l'estada i prem el llapis («Editar») del pressupost.
 
 [FOTO id=pressupost-estada ruta=/estancies/[id] descripcio="Caixa Pressupostos d'una estada amb un pressupost enllaçat i el botó per fer-ne un de nou" marques="Pressupostos|Fer pressupost"]
 
 **Què passa després / d'on surten les dades**
-- Surt a la caixa «Pressupostos» de l'estada («Pressupost 00003 · data · total») amb tres icones: imprimir, editar i eliminar.
+- Surt a la caixa «Pressupostos» de l'estada: «Pressupost 00003» i la data, amb el llapis («Editar») i la paperera («Eliminar»). A sota, les dues versions, «Detall · per a tu» i «Al client», cadascuna amb el seu total i una impressora.
+- Ja porta el nom, el document, l'adreça, el telèfon del titular i les dates de l'estada.
 - També surt a `/pressupostos`.
 - L'estada no canvia gens.
 
@@ -1344,7 +1463,53 @@ Per no haver de tornar a escriure les dades de l'hoste.
 Prem el llapis per anar a l'editor, o la paperera per esborrar-lo.
 
 **Compte!**
-- Recorda revisar el percentatge d'IVA.
+- Recorda revisar el percentatge d'IVA (per defecte, el 21 %).
+- A la impressió només canvies la versió del client. El detall queda com estava fins que l'omples a l'editor.
+
+---
+
+## Com enllaço un pressupost a una estada
+
+**Per a què serveix**
+Quan has fet un pressupost (per exemple, amb la calculadora del tauler) i després l'hoste fa la reserva o arriba, l'enllaces a la seva estada. Així el veus al bloc «Pressupostos» de l'estada.
+
+**On és**
+Hi ha dos camins:
+- **Des del pressupost:** pàgina del pressupost, caixa «Estada (opcional)», camp «Enllaça aquest pressupost a una estada».
+- **Des de l'estada:** fitxa de l'estada, bloc «Pressupostos», botó «Enllaçar-ne un que ja tinc».
+
+Tots dos funcionen també amb **reserves**, **esborranys** i estades **sense número de contracte**.
+
+**Pas a pas (des del pressupost)**
+
+1. Obre el pressupost (menú «Pressupostos» → clic al número).
+2. A «Estada (opcional)», toca la casella «Nom de l’hoste, número o data (15/12)…».
+3. Si el pressupost té dates, sense escriure res ja surten les «Estades i reserves d’aquestes dates».
+4. Si no hi és, escriu el nom o el cognom de l'hoste, el número de contracte o un dia (per exemple «15/12»: surten les estades que inclouen aquell dia).
+5. Toca l'estada. Queda desat de seguida i surt «Enllaçat a …».
+
+**Pas a pas (des de l'estada)**
+
+1. Obre l'estada i desplega «Pressupostos».
+2. Prem «Enllaçar-ne un que ja tinc».
+3. Sense escriure res, surt «Potser és algun d’aquests:» amb els pressupostos sense enllaçar de les mateixes dates o amb el nom del titular. Si no n'hi ha cap, surten els últims sense enllaçar.
+4. Si no hi és, escriu a «Número del pressupost o nom del client…».
+5. Toca el pressupost. Queda enllaçat de seguida i surt a la llista del bloc.
+
+**Què passa després / d'on surten les dades**
+- El pressupost surt al bloc «Pressupostos» de l'estada, amb les dues versions.
+- Si el pressupost no tenia client, telèfon o dates, a la pàgina del pressupost hi surten els del titular i els de l'estada. Queden desats quan prems «Desar».
+- L'estada no canvia gens.
+
+**Per què es fa així**
+Perquè tinguis el pressupost al costat de l'estada, sense haver de buscar-lo.
+
+**Si t'has equivocat**
+Obre el pressupost i, a «Estada (opcional)», prem «Treure». Després enllaça'l a l'estada bona.
+
+**Compte!**
+- No cal prémer «Desar» per enllaçar: es desa sol en triar.
+- Des de l'estada, en la cerca també poden sortir pressupostos que ja són d'una altra estada. Ho diu al costat («ja enllaçat a …»). Si el tries, passa a aquesta estada.
 
 ---
 
@@ -1354,20 +1519,23 @@ Prem el llapis per anar a l'editor, o la paperera per esborrar-lo.
 Per deixar el pressupost tal com el vols enviar.
 
 **On és**
-`/imprimir/pressupost/[id]`. S'hi arriba amb «Imprimir / PDF» (des de l'editor) o amb la icona d'impressora (des de l'estada).
+`/imprimir/pressupost/[id]`. S'hi arriba amb «Imprimir / PDF» de cada versió (des de l'editor) o amb la icona d'impressora de cada versió (des de l'estada).
 
 **Pas a pas**
 
-1. Fes clic sobre qualsevol text per canviar-lo (client, número, data, «Vàlid fins a», línies, IVA, forma de pagament…).
-2. «+ Afegir línia» per afegir conceptes.
-3. Prem «Desar canvis».
-4. Prem «Imprimir PDF».
+1. Mira la barra de dalt: diu «Pressupost · el del client» o «Pressupost · detall», segons la versió que has obert.
+2. Fes clic sobre qualsevol text per canviar-lo (client, número, data, «Vàlid fins a», línies, IVA, forma de pagament…).
+3. «+ Afegir línia» per afegir conceptes.
+4. Si vols que només surti el total, marca «Amagar base i IVA».
+5. Prem «Desar canvis».
+6. Prem «Imprimir PDF».
 
 [FOTO id=pressupost-imprimir ruta=/imprimir/pressupost/[id] descripcio="Pressupost a la pantalla d'impressió amb la barra superior i el bloc de totals" marques="Pressupost|+ Afegir línia|Desar canvis|Imprimir PDF|Base|IVA|Total"]
 
 **Què passa després / d'on surten les dades**
 - Els textos surten en l'idioma triat (per exemple, en castellà «Presupuesto», «Válido hasta»).
 - Si «Vàlid fins a» és buit, la fila no surt.
+- «Desar canvis» desa les línies **només de la versió que tens oberta**. L'altra no es toca. Les dades del client, el número, la data, l'IVA i «Amagar base i IVA» són comuns a les dues.
 
 **Per què es fa així**
 És el mateix sistema d'edició que les factures, perquè no hagis d'aprendre res nou.
@@ -1377,6 +1545,7 @@ Corregeix i torna a «Desar canvis».
 
 **Compte!**
 - Com a les factures, el PDF surt amb el que veus, encara que no hagis desat.
+- El PDF que s'envia pel WhatsApp es fa amb el que està **desat**. Si has canviat alguna cosa aquí, prem «Desar canvis» abans d'enviar-lo.
 
 ---
 
@@ -1392,13 +1561,13 @@ Per esborrar un pressupost que no vols.
 **Pas a pas**
 
 1. Prem «Eliminar» (o la paperera).
-2. Surt «Eliminar pressupost» i «Segur que vols eliminar el pressupost …? El número quedarà lliure.».
+2. Surt «Eliminar pressupost» i «Segur que vols eliminar el pressupost …? El número quedarà lliure.». Des de l'estada diu «… S’esborren les dues versions i el número queda lliure.».
 3. Confirma.
 
 [FOTO id=pressupost-eliminar ruta=/pressupostos/[id] descripcio="Finestra de confirmació Eliminar pressupost, amb el text «El número quedarà lliure.»" marques=""]
 
 **Què passa després / d'on surten les dades**
-- Desapareix de les llistes. El número queda lliure.
+- Desapareix de les llistes, amb les dues versions. El número queda lliure.
 
 **Per què es fa així**
 Els pressupostos no són documents fiscals: es poden esborrar sense problema.
@@ -1407,7 +1576,7 @@ Els pressupostos no són documents fiscals: es poden esborrar sense problema.
 Fes-ne un de nou.
 
 **Compte!**
-- Res.
+- Si només el volies treure d'una estada, no l'eliminis: obre'l i, a «Estada (opcional)», prem «Treure».
 
 ---
 
@@ -1456,7 +1625,7 @@ Perquè l'ingrés el fa el **pagament**, no la factura. Comprova que has registr
 Sí. Des del moment que el registres, compta al balanç. El que no tindràs és la fila al llibre d'IVA fins que facis la factura.
 
 **3. Quina diferència hi ha entre «Cobraments pendents» i un pagament?**
-El cobrament pendent és només un **recordatori** de diners que encara no tens. El pagament són diners que ja tens. Quan l'hoste et pagui, marca el pendent com a pagat **i** registra el pagament.
+El cobrament pendent és només un **recordatori** de diners que encara no tens (de fet, surt també a «Recordatoris» com a «M’ha de pagar»). El pagament són diners que ja tens. Quan l'hoste et pagui, registra el pagament **i** marca el pendent com a pagat.
 
 **4. M'he quedat només una part de la fiança. Com ho faig?**
 L'app no té un botó per retenir una part. Una manera de fer-ho: edita la fiança (llapis) i posa-hi només l'import que et quedes; després prem «Retenir». La part que tornes no cal apuntar-la. Si vols deixar constància, escriu-ho al motiu (per exemple «Retinguts 30 € de 100 € per una tovallola trencada; tornats 70 €»). Consulta-ho amb la gestoria si cal (mira els DUBTES).
@@ -1495,7 +1664,7 @@ No. Els pagaments tornen a «a compte» a l'estada i continuen comptant com a in
 Perquè els preus porten l'IVA inclòs i la simplificada només mostra el total. El desglossament (base i IVA del 10%) el fa el llibre d'IVA.
 
 **16. He marcat «Ja està pagat» al pop-up. Ja surt l'ingrés?**
-No. Només treu l'avís. Has de registrar el pagament a l'estada.
+No. Només treu l'avís (i deixa «Fet» el recordatori «M’ha de pagar»). Has de registrar el pagament a l'estada.
 
 **17. Puc fer una factura sense haver registrat cap pagament?**
 Des de l'estada, no: necessites com a mínim un pagament o una fiança seleccionats. Registra primer el pagament.
@@ -1505,6 +1674,21 @@ No. Un pressupost només és una oferta.
 
 **19. Un particular paga 600 € per una setmana. Puc fer-li una simplificada?**
 No: per a l'allotjament, la simplificada només arriba a 400 € IVA inclòs. Fes-li una «Factura fiscal» amb el seu NIF/NIE i l'adreça. Si ja li has fet la simplificada, fes «Fiscal de simplificades».
+
+**20. M'he equivocat en l'import o el dia d'un cobrament pendent. L'he d'esborrar?**
+No. Prem el llapis del cobrament pendent, corregeix-lo i «Desar». El recordatori «M’ha de pagar» (i el Google Calendar, si està connectat) canvien sols.
+
+**21. He apuntat un «M’ha de pagar» amb import a «Recordatoris». He d'apuntar també el cobrament pendent a l'estada?**
+No. Si el recordatori està lligat a l'estada i té import, el cobrament pendent es crea sol. És la mateixa cosa.
+
+**22. Com envio el pressupost amb el PDF pel WhatsApp?**
+Al mòbil, «Compartir amb el PDF» (tria WhatsApp i el contacte). A l'ordinador, «Descarregar el PDF», «Obrir al WhatsApp» i arrossega el PDF al xat. El botó «Enviar» de la llista només envia el text.
+
+**23. Quina de les dues versions del pressupost veu el client?**
+La que tu li enviïs o imprimeixis. Per defecte és «Al client · el que li envies». La de «Detall · per a tu» només la veu si la tries a «Quin li envies?» o si n'imprimeixes el PDF.
+
+**24. He fet un pressupost amb la calculadora i després l'hoste ha reservat. Com els ajunto?**
+A l'estada (també si és una reserva o un esborrany), bloc «Pressupostos» → «Enllaçar-ne un que ja tinc», i tria'l.
 
 ---
 
@@ -1524,7 +1708,9 @@ No: per a l'allotjament, la simplificada només arriba a 400 € IVA inclòs. Fe
 10. **Mode «simple + fiscal alhora».** Hi ha codi per crear les dues factures alhora («Nova factura simple + fiscal», «Crear les dues»), però cap botó l'obre. Està retirat o falta el botó?
 11. **Veri*Factu desactivat.** La creació de registres Veri*Factu està comentada al codi; la pantalla `/verifactu` diu «Factura fiscal creada i registre Veri*Factu generat» però no en genera. Confirmar l'estat real abans d'explicar-ho a l'usuària, i revisar aquest missatge.
 12. **Taxa turística (IEET) a la factura.** Només s'aplica des de `/verifactu` amb «Aplicar tassa turística…». El tractament a Veri*Factu (no subjecte, N1) està pendent de confirmar segons CLAUDE.md. S'ha d'explicar a l'usuària aquest camí o no s'utilitza?
-13. **IVA dels pressupostos.** Per defecte és el 21% i se suma a sobre. Per a l'allotjament seria el 10%. Canviar el valor per defecte?
+13. **IVA dels pressupostos.** *(Resolt en part: des de la calculadora del tauler, «Fer pressupost amb aquest preu», ja surt al 10 % i amb el mateix total.)* Amb «Nou pressupost» i «Fer pressupost» (des de l'estada) continua sortint el 21 % i se suma a sobre. Canviar el valor per defecte?
+21. **Pressupost des de l'estada i versió detall.** «Fer pressupost» obre directament la impressió de la versió del client; el detall es crea igual que el del client i no s'actualitza si després es canvien les línies a la impressió. És el comportament desitjat o hauria d'obrir l'editor (`/pressupostos/[id]`)?
+22. **Numeració de factures d'estades sense número.** Al codi hi ha canvis encara no publicats (`proximNumeroFacturaContracte`) perquè una estada sense número continuï la sèrie del primer número escrit a mà (50, 50.1, 50.2…). El manual encara diu que serà de l'estil 2026-0001. Actualitzar-ho quan es publiqui.
 14. **Límit de la factura simplificada.** *(Resolt al codi actual.)* L'app avisa a partir de 400 € (RD 1619/2012 art. 4.1; DGT V2030-18 i V1454/2026, citades al codi). Només avisa: no impedeix crear la simplificada. L'avís del formulari compta la fiança si es tria «Amb fiança», però la targeta del tauler mira el `total` desat de la factura. No he verificat si «Fes-la fiscal» manté la data o l'habitació triades (crida `obrir('fiscal')`, que torna a calcular-ho tot).
 15. **Factura de dipòsit i «Estades a facturar».** Com que la factura de dipòsit és de tipus simplificada, una estada amb només aquest document desapareix de l'avís «Estades a facturar». És el comportament desitjat?
 16. **Botó «Amb fiança» / «Sense fiança» del detall.** Només desa una preferència; no canvia l'import ni, en la pràctica, el contingut imprès (a la impressió simple les files de fiança només s'afegeixen si la factura no té la fiança inclosa, cosa que no passa quan es tria «Amb fiança»). Quina és la funció real d'aquest interruptor?

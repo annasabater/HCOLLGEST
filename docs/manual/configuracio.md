@@ -323,17 +323,23 @@ Al menú granat de l'esquerra, **a baix de tot**, l'enllaç «Configuració» (a
 
 Les targetes, en ordre, són:
 
-1. «Dades de l'establiment»
-2. «Fitxer massiu de Mossos»
-3. «Dades per a la factura»
-4. «Taxa turística (declaració)»
-5. «Facturació i RGPD»
-6. «Benvinguda als hostes»
-7. «Balanç de situació»
-8. «Còpia automàtica a Google Drive»
-9. «Còpia de seguretat de les dades»
-10. «Bugaderia (catàleg i valors per habitació)»
-11. «Manual d'usuari»
+1. «Estil visual» (aquesta surt oberta)
+2. «Dades de l'establiment»
+3. «Fitxer massiu de Mossos»
+4. «Dades per a la factura»
+5. «Taxa turística (declaració)»
+6. «Facturació i RGPD»
+7. «Benvinguda als hostes»
+8. «Balanç de situació»
+9. «Notificacions al mòbil»
+10. «Google Calendar (recordatoris)»
+11. «El meu WhatsApp (des d’on envio)»
+12. «WhatsApp (resum del matí)»
+13. «Còpia automàtica a Google Drive»
+14. «Còpia de seguretat de les dades»
+15. «Normes del hostal (reglament i cartell)»
+16. «Bugaderia (catàleg i valors per habitació)»
+17. «Manual d'usuari»
 
 [FOTO id=config-general ruta=/config descripcio="Pàgina Configuració amb totes les targetes tancades, una sota l'altra" marques="Dades de l'establiment|Fitxer massiu de Mossos|Dades per a la factura|Còpia de seguretat de les dades|Manual d'usuari"]
 
@@ -347,7 +353,7 @@ Les targetes tancades fan que la pàgina sigui curta i fàcil de llegir. Només 
 Si has obert una targeta que no volies, torna a prémer el títol i es tanca. Obrir-la no canvia res.
 
 **Compte!**
-Les **set primeres targetes** (de «Dades de l'establiment» a «Balanç de situació») són **un sol formulari**. Molt important:
+Les **set targetes** que van de «Dades de l'establiment» a «Balanç de situació» són **un sol formulari**. Molt important:
 
 - cada targeta té el seu botó «Desar configuració», però **qualsevol d'aquests botons desa TOTES les set targetes alhora**;
 - la targeta «Dades de l'establiment» no té botó propi: el que hi canviïs es desa amb qualsevol «Desar configuració» de les altres;
@@ -628,6 +634,140 @@ Corregeix l'import i desa. No pot ser negatiu.
 
 **Compte!**
 Fes servir el **punt** com a separador de decimals si el teu teclat t'ho demana (el camp és numèric).
+
+---
+
+## Com faig per rebre els avisos al mòbil (notificacions)
+
+**Per a què serveix**
+Perquè el mòbil et soni com qualsevol aplicació (també amb la pantalla bloquejada) amb el resum del matí, els recordatoris que tenen hora pròpia i les opinions noves dels hostes.
+
+**On és**
+Menú → «Configuració» → targeta «Notificacions al mòbil». **S'ha de fer des del mateix mòbil** que ha de rebre els avisos: entra a gestio.hostalcoll.com amb el mòbil i ves a «Configuració».
+
+**Pas a pas**
+
+1. Amb el mòbil, entra a l'app i obre «Configuració» → «Notificacions al mòbil».
+2. **Si és un iPhone**, primer surt «A l’iPhone, primer afegeix gestio a la pantalla d’inici:». Fes-ho així:
+   - A Safari, prem el botó de Compartir (el quadrat amb la fletxa).
+   - Tria «Afegir a la pantalla d’inici».
+   - Obre gestio des de la icona nova (HC) i torna a «Configuració» → «Notificacions al mòbil».
+3. Surt «Aquest dispositiu encara no té les notificacions activades.». Si vols, escriu el número del mòbil a «Número d’aquest mòbil (per distingir-lo)».
+4. Prem «Activa-les en aquest mòbil». El mòbil et demanarà permís per enviar notificacions: digues que sí.
+5. Surt «Fet! Aquest dispositiu ja rep les notificacions. Prova-ho amb «Envia una prova».».
+6. A la llista «Dispositius que reben avisos» hi surt el mòbil. Prem «Envia una prova»: hauria de sonar en uns segons.
+7. A cada mòbil de la llista pots triar què rep:
+   - «Resum del matí (sortides, cobraments, recordatoris i opinions)».
+   - «Al moment: ressenya o valoració nova».
+8. Per posar-li un nom (per exemple, «iPhone · 612 345 678»), escriu-lo a la casella del nom i prem «Desa».
+
+**Què passa després / d'on surten les dades**
+- Cada matí, cap a les 9, el mòbil rep una notificació «Bon dia: N coses per avui» amb les sortides d'avui i demà, els cobraments a punt, els recordatoris que toquen i les opinions noves. Si un dia no hi ha res, no arriba res.
+- Els recordatoris que tenen una **hora pròpia** no van al resum: arriben sols a la seva hora, als mòbils que tenen marcat «Resum del matí».
+- Amb «Al moment» marcat, rep un avís quan entra una ressenya de Google o una valoració nova.
+- Al formulari de recordatori, la casella «Notificació al mòbil» diu si aquell recordatori t'ha d'arribar o no.
+
+**Per què es fa així**
+Les notificacions van per aparell: cada mòbil ha de donar permís des d'ell mateix. Per això s'activen des del mòbil i no des de l'ordinador.
+
+**Si t'has equivocat**
+- Per deixar de rebre avisos en un mòbil, prem «Treure» al costat del mòbil.
+- Per deixar de rebre només una cosa, desmarca la casella que no vulguis.
+
+**Compte!**
+- Si surt «El mòbil no ha donat permís…», activa les notificacions de gestio a la configuració del navegador del mòbil i torna-ho a provar.
+- Si surt «Aquest navegador no admet notificacions.», prova amb Chrome (Android) o Safari (iPhone).
+- Si surt «Falten les claus de notificacions al servidor (VAPID).», avisa la persona tècnica.
+- Si un mòbil té «Últim error: …», prem «Envia una prova». Si no sona, treu-lo i torna'l a activar.
+- Només l'administradora pot entrar a «Configuració», així que per activar un mòbil s'hi ha d'entrar amb el compte d'administradora.
+
+---
+
+## Com faig per rebre el resum del matí per WhatsApp
+
+**Per a què serveix**
+Perquè cada matí t'arribi un WhatsApp amb el que toca fer avui: els recordatoris, les sortides d'avui i demà, els cobraments a punt i les opinions noves. També hi arriben els recordatoris que tenen hora pròpia.
+
+**On és**
+Menú → «Configuració» → targeta «WhatsApp (resum del matí)».
+
+**Pas a pas**
+
+*Primer, un cop per cada mòbil: donar permís a CallMeBot*
+
+1. Els missatges els envia **CallMeBot**, un servei gratuït. A la targeta, obre l'enllaç «aquesta pàgina de CallMeBot» i desa al mòbil el número que hi surt.
+2. Des d'aquest mòbil, envia-li per WhatsApp exactament: `I allow callmebot to send me messages`
+3. Et contestarà amb un número curt: és la **clau**.
+
+*Després, a l'app*
+
+4. A «Números que reben el resum», escriu el «Número de WhatsApp» i, al costat, la «Clau de CallMeBot».
+5. Deixa marcat «Rep el resum».
+6. Per afegir un altre número, prem «+ Afegir un altre número» (fins a 5).
+7. Prem «Desa». Surt «Desat.».
+8. Prem «Prova» al costat del número. Surt «Prova enviada al … Mira el WhatsApp.» i t'arriba un missatge de prova.
+9. Si vols veure el resum d'avui ara mateix, prem «Envia el resum d’avui ara».
+
+**Què passa després / d'on surten les dades**
+- Cada matí, cap a les 9, cada número marcat rep un sol WhatsApp amb els apartats «Recordatoris», «Sortides», «Cobraments a punt» i «Opinions noves», i l'enllaç a «Recordatoris». Si un dia no hi ha res, no arriba res.
+- Els recordatoris d'una estada hi surten com «Hab. [número] · [títol]», sense els noms dels hostes.
+- Si un recordatori té una hora pròpia, no va al resum: t'arriba un WhatsApp a aquella hora.
+- Si un recordatori d'un sol cop ha passat i no l'has marcat «Fet», el resum te'l torna a posar un cop per setmana.
+- A baix de la targeta surt «Últim resum revisat: dd/mm/aaaa».
+- Les claus es desen xifrades i no es tornen a mostrar mai (a la casella hi posa «desada ✓ (escriu per canviar-la)»).
+
+**Per què es fa així**
+WhatsApp no deixa que una web t'escrigui sense permís. Per això cada mòbil ha de donar permís a CallMeBot un cop.
+
+**Si t'has equivocat**
+- Per deixar de rebre el resum en un número, desmarca «Rep el resum» i prem «Desa».
+- Per treure un número, prem la paperera del costat i després «Desa».
+- Per canviar la clau, escriu la nova a la casella i prem «Desa».
+
+**Compte!**
+- El botó «Prova» està apagat fins que el número està desat amb la seva clau («Desa primer el número amb la clau»).
+- Si la pàgina de CallMeBot diu que està ple (el número surt amb asteriscs), cal esperar uns dies. Mentrestant, els recordatoris surten igualment al tauler.
+- Si surt «Últim error: …», revisa el número i la clau i prem «Prova».
+- Aquest resum porta els noms dels titulars a «Sortides» i «Cobraments a punt». Envia'l només a mòbils de l'hostal.
+- No el confonguis amb «El meu WhatsApp (des d’on envio)», que només és un recordatori del número des d'on envies els missatges als hostes.
+
+---
+
+## Com faig per posar els recordatoris al Google Calendar
+
+**Per a què serveix**
+Perquè cada recordatori de l'app surti sol al teu Google Calendar, amb els avisos dels dies que hagis triat. Si el canvies o el marques «Fet» a l'app, també canvia al calendari.
+
+**On és**
+Menú → «Configuració» → targeta «Google Calendar (recordatoris)».
+
+**Pas a pas**
+
+1. Obre la targeta i prem «Connecta amb Google Calendar».
+2. S'obre la pàgina de Google. Tria el compte de Google de l'hostal i accepta **tots** els permisos.
+3. Tornes a «Configuració» i surt «Google Calendar connectat. Els recordatoris ja hi són.».
+4. A la targeta posa «Connectat · N recordatoris al calendari».
+5. Si mai et sembla que falta algun recordatori al calendari, prem «Torna’ls a posar». Surt «Fet: N recordatoris revisats.».
+
+**Què passa després / d'on surten les dades**
+- L'app crea un calendari a part, **«Hostal Coll · Recordatoris»**, perquè no es barregi amb els teus. El pots compartir des de Google Calendar. L'app només pot tocar aquest calendari.
+- Cada recordatori pendent que tingui marcat «Al Google Calendar» és un esdeveniment el dia del recordatori, a l'hora triada (o a les 9:00 si no en té), amb els avisos dels dies que hagis triat.
+- La descripció porta les notes, cada quan es repeteix i l'enllaç per marcar-lo a l'app.
+- Els recordatoris d'una estada hi surten com «Hab. [número] · [títol]», sense els noms dels hostes.
+- Quan el marques «Fet» o l'esborres, desapareix del calendari. Si es repeteix, hi surt el següent.
+
+**Per què es fa així**
+Així veus els recordatoris al calendari del mòbil i de l'ordinador, encara que no obris l'app.
+
+**Si t'has equivocat**
+Per desconnectar-lo, prem «Desconnecta». Surt «Desconnectat. El calendari queda a Google; esborra’l des d’allà si no el vols.».
+
+**Compte!**
+- Google només deixa posar avisos fins a 4 setmanes abans: un avís d'«1 mes abans» surt 28 dies abans.
+- Si surt «Google no ha donat permís permanent. Torna a connectar i accepta tots els permisos.», torna a prémer «Connecta amb Google Calendar» i accepta-ho tot.
+- Si surt «No s’ha pogut connectar. Si Google diu que l’API no està activada…», cal que la persona tècnica activi la «Google Calendar API» al projecte de Google Cloud.
+- Si surt «Últim error: …», prem «Torna’ls a posar». Si continua, avisa la persona tècnica.
+- Les notes del recordatori van a la descripció de l'esdeveniment: no hi posis noms d'hostes.
 
 ---
 
@@ -1030,6 +1170,9 @@ Aquestes són les tasques automàtiques. Les hores són aproximades (hora de Cat
 | Cada dia | **Arxiu diari a Google Drive** (si està connectat). |
 | Cada dia | **Comprovació d'estat** i avís per correu si falla. |
 | Cada dia | **Correus programats**: envia els correus que estaven programats per a aquell moment. |
+| Cada dia, cap a les 9 | **Resum del matí**: notificació al mòbil i WhatsApp amb els recordatoris, les sortides, els cobraments a punt i les opinions noves (si hi ha mòbils o números activats). |
+| Cada minut | **Recordatoris amb hora**: avisa al mòbil i per WhatsApp dels recordatoris que tenen hora pròpia quan n'és l'hora. |
+| Amb els avisos i quan obres el tauler o «Recordatoris» | **Recordatoris que es repeteixen**: passat el dia, tanca el recordatori i programa el següent. També tanca els recordatoris d'estades cancel·lades, esborrades o (els de pròrroga i sortida) ja acabades. |
 | Dia 1 de cada mes | **Còpia de seguretat per correu** (Excel). |
 | Dia 1 de cada mes | **Arxiu mensual a Google Drive** del mes anterior (si està connectat). |
 
@@ -1370,7 +1513,7 @@ Perquè són dades de diners i només les veu l'administradora. Recepció pot fe
 El menú el mostra, però l'aplicació no el deixa entrar i el torna al Tauler. És una protecció: no és cap error.
 
 **7. Si prem «Desar configuració» a la targeta de factures, es desa també el que he canviat a Mossos?**
-Sí. Tots els botons «Desar configuració» desen les set primeres targetes alhora.
+Sí. Tots els botons «Desar configuració» desen alhora les set targetes de «Dades de l'establiment» a «Balanç de situació». Les altres targetes (notificacions, Google Calendar, WhatsApp…) van cadascuna pel seu compte: no les desa «Desar configuració».
 
 **8. Puc veure la contrasenya de Mossos que hi ha desada?**
 No. Es desa xifrada i l'aplicació no la mostra mai. Si no la recordes, mira-la al portal de Mossos o canvia-la allà i torna-la a posar aquí.
@@ -1399,6 +1542,12 @@ No. L'«Id policial» identifica l'hostal davant la policia. El «File identifie
 **16. Si canvio les dades de la factura, canvien les factures antigues?**
 No. Només les que imprimeixis a partir d'ara.
 
+**17. Tinc el mòbil activat però no m'arriben els recordatoris amb hora.**
+Mira que aquell mòbil tingui marcat «Resum del matí (sortides, cobraments, recordatoris i opinions)» a «Notificacions al mòbil», i que el recordatori tingui marcada la casella «Notificació al mòbil». Prova-ho amb «Envia una prova».
+
+**18. Puc rebre el resum del matí a més d'un mòbil?**
+Sí. Per notificació, activa-les des de cada mòbil. Per WhatsApp, afegeix cada número amb la seva clau de CallMeBot (fins a 5).
+
 ---
 
 ## DUBTES
@@ -1426,3 +1575,6 @@ No. Només les que imprimeixis a partir d'ara.
 19. **Sessió de 8 h:** és el valor per defecte (`JWT_TTL_SECONDS`); confirmar que a producció no s'ha canviat.
 20. **Text exacte del missatge de Google per a finestres emergents:** depèn del navegador; el pas a pas és genèric.
 21. **Missatge `norefresh` de Drive amb caràcters trencats** al codi (`config/page.tsx`: «perms d'accs»). Al manual l'he escrit corregit («permisos d'accés continu»); cal arreglar-lo al codi perquè coincideixi.
+22. **Hora del resum del matí:** el cron `whatsapp-diari` de `vercel.json` és a les 08:00 UTC i el codi no l'envia abans de les 9 (hora de Madrid). A l'hivern surt a les 9; a l'horari d'estiu sortirà cap a les 10. El manual diu «cap a les 9», com la pantalla. Confirmar si cal ajustar-ho.
+23. **Notificacions de recordatoris amb hora:** s'envien als mòbils amb «Resum del matí» marcat (no hi ha casella pròpia). Si algú desmarca el resum, tampoc rep els recordatoris amb hora.
+24. **Cron cada minut (recordatoris amb hora):** el crida Supabase (`pg_cron` + `pg_net`), configurat a mà a producció, no amb una migració. Si es canvia la clau `CRON_HORA_SECRET`, s'ha de canviar a Vercel, a GitHub i a Vault de Supabase.

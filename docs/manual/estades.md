@@ -87,6 +87,59 @@ Si la cerca no troba res, surt «Cap estada coincideix amb «…»». Esborra la
 
 ---
 
+## Com imprimeixo la llista d’estades d’un període (PDF o Excel)
+
+**Per a què serveix**
+Per tenir en paper, en PDF o en Excel la llista de les estades d’un període: per exemple, totes les d’aquest any, les d’un trimestre o les d’un mes. Hi surt l’habitació, el contracte, els clients, les dates, les nits i l’estat.
+
+**On és**
+Menú lateral → «Estades» → botó «Imprimir / PDF» (a dalt a la dreta, al costat de «Nova estada»). S’obre una finestra al mig de la pantalla amb el títol «Imprimir estades».
+
+**Pas a pas**
+
+1. Fes clic a «Imprimir / PDF».
+2. A «Període», tria una opció:
+   - «Totes»: totes les estades, des de la primera.
+   - «Any», «Trimestre» o «Mes»: surt el període d’ara (per exemple, l’any en curs). Amb les fletxes ‹ i › passes a l’anterior o al següent. Si fas clic al nom del període, tornes al d’ara.
+   - «Des de – fins a»: escriu tu les dues dates.
+   - A sota hi diu quines dates agafa (per exemple, «Del 01/01/26 al 31/12/26»).
+3. A «Quines», marca les que vols: «En curs», «Reserves», «Finalitzades» i «Cancel·lades». Al principi hi ha marcades totes menys «Cancel·lades».
+4. A «Què hi surt»:
+   - Sempre hi surten «Tots els clients de l’estada».
+   - «Ajunta les ampliacions en una fila»: marca-ho si vols una sola fila per a l’estada i totes les seves ampliacions. Si no ho marques, cada ampliació surt en una fila a part.
+   - «Telèfon», «Document (DNI / passaport)» i «Import cobrat»: marca les columnes que vulguis afegir.
+5. A «Ordre», tria com s’ordena la llista: «Per data d'entrada», «Per número de contracte», «Per habitació» o «Per nom del client».
+6. A la dreta, a «Estades del període», hi ha la llista de les estades que sortiran (per exemple, «12 estades · 12 triades»). Desmarca les que no vulguis. Amb «Treu-les totes» les desmarques totes; amb «Tria-les totes» les tornes a marcar.
+7. A baix, tria:
+   - «Veure el PDF»: obre el full en una pestanya nova, per mirar-lo.
+   - «Excel»: descarrega la llista per obrir-la amb Excel.
+   - «Imprimir / desar PDF»: obre el full i, de seguida, la finestra d’imprimir. Per desar-lo en PDF, tria «Desar com a PDF» a la impressora.
+8. Per tancar la finestra sense fer res, fes clic a la creu (a dalt a la dreta), prem la tecla Esc o fes clic fora de la finestra.
+
+**Què passa després / d’on surten les dades**
+
+- Surten les estades que **toquen** el període, encara que hi entrin abans o en surtin després. Per exemple, una estada del 28 de desembre al 5 de gener surt al desembre i també al gener.
+- Per defecte hi ha **una fila per estada**, igual que a la llista d’Estades: cada ampliació surt a part, amb el seu número (per exemple, 26011_1).
+- Si marques «Ajunta les ampliacions en una fila», l’estada i les seves ampliacions surten juntes, amb la primera entrada, l’última sortida i les nits de tots els trams.
+- L’**estat** i el **color** són els mateixos que a la llista d’Estades: verd hi és, taronja hi és amb fiança, vermell ja no hi és, blau reserva. Una estada desada com a reserva continua sortint com a reserva.
+- El **taronja** (fiança) només mira la fiança del tram d’**ara**. Si el primer mes tenia fiança però el tram d’ara ja no en té, surt en verd.
+- A baix del full hi ha el total d’estades, de clients i de nits (i del cobrat, si has marcat «Import cobrat»).
+- «Import cobrat» és el que s’ha cobrat (sense les fiances).
+- Cada vegada que imprimeixes o descarregues la llista, queda apuntat a l’historial intern (sense cap dada dels documents).
+
+**Per què es fa així**
+Per poder fer una llista ràpida de qui ha estat a l’hostal en un període, sense haver de copiar res a mà.
+
+**Si t’has equivocat**
+Torna a obrir «Imprimir / PDF» i canvia el que calgui. Les estades que desmarques **no** es recorden: només valen per a aquella impressió.
+
+**Compte!**
+- La columna «Document (DNI / passaport)» només surt si el teu usuari pot veure els documents.
+- Si no hi ha cap estada triada, els botons de baix queden desactivats. Si cap estada compleix els filtres, surt «Cap estada amb aquests filtres.»
+- Aquesta llista **no és** el llibre de registre. El llibre legal és a «Llibre registre de viatgers» (vegeu el capítol de Mossos).
+
+---
+
 ## Com creo una estada nova
 
 **Per a què serveix**
@@ -113,6 +166,7 @@ També s’hi pot arribar des de la fitxa d’un hoste: aleshores el formulari j
    - «Data de sortida»: el dia que marxa.
    - «Habitació»: tria l’habitació de la llista.
    - «Idioma de comunicació»: «Català», «Castellà», «Anglès» o «Francès». Es fa servir per als missatges a l’hoste (benvinguda i gràcies).
+   - «Import total» (opcional): el preu total d’aquest contracte, només per tenir-lo a la vista. No crea cap factura ni cap cobrament. Mira «Com apunto l’import total d’un contracte».
    - «Observacions»: notes lliures (s’escriuen en majúscules).
 4. Quan tens habitació i dates, a sota de l’habitació surt un avís verd «Habitació lliure en aquestes dates» o un avís taronja si està ocupada. Mira «Què vol dir l’avís d’habitació ocupada (solapament)».
 
@@ -158,8 +212,10 @@ També s’hi pot arribar des de la fitxa d’un hoste: aleshores el formulari j
 - **Estat.** Una «Reserva» es desa com a reserva. Un «Contracte en curs» es desa com a estada en curs.
 - **Nombre de viatgers.** Es compta sol: és el nombre de blocs «Viatger» que has omplert.
 - **Menor.** Si la data de naixement indica menys de 14 anys (comptant des de la data d’entrada), l’app marca la persona com a menor encara que no hagis marcat la casella.
-- **Mossos.** Amb aquestes dades es prepara el fitxer per a Mossos (bloc «Comunicació a Mossos» de la fitxa).
+- **Mossos.** Amb aquestes dades es prepara el fitxer per a Mossos (a la fitxa, bloc «Accions» → apartat «Mossos»).
 - **Llibre de registre i fitxa PDF.** Les dates, el contracte, el tipus de pagament, l’habitació i les dades dels viatgers omplen el llibre de registre i la fitxa «Registre de persones allotjades».
+- **Llibre per imprimir.** Cada estada nova neix amb el full del llibre de registre «per imprimir»: a la fitxa, el botó «Llibre registre» surt de color taronja fins que dius que l’has imprès (vegeu «Com imprimeixo els documents de l’estada»).
+- **Import total.** Si l’has posat, surt a la fitxa. No compta enlloc més (ni factures, ni cobraments, ni Balanç).
 - **Documents d’identitat.** Les fotos del document es desen **xifrades** a la fitxa de l’hoste un cop creada l’estada.
 - **Pagaments i fiança.** Es desen a l’estada (vegeu la secció corresponent).
 - **Mascotes.** Es desen a la fitxa del **titular**.
@@ -421,7 +477,7 @@ Per dir quina persona és la principal de l’estada (la que surt com a nom de l
 El titular es fa servir a molts llocs:
 - El seu nom és el títol de la fitxa de l’estada i el de la targeta a la llista d’estades.
 - Surt primer a la fitxa i als documents.
-- El bloc «Missatges a l’hoste» fa servir el seu nom, email i telèfon (benvinguda, gràcies).
+- Els missatges a l’hoste (bloc «Accions» → «Hoste»: benvinguda i gràcies) fan servir el seu nom, email i telèfon.
 - El bloc «Mascotes de l’hoste» mostra les mascotes del titular.
 - Si el titular té una «Habitació al llibre / factura» diferent, aquesta és l’habitació que surt a la factura i al balanç.
 - La nota de la «Sortida anticipada» s’apunta a la fitxa del titular.
@@ -520,6 +576,42 @@ Un cop desada l’estada, els pagaments i les fiances es corregeixen al bloc «P
 **Compte!**
 - Si un pagament o una fiança fallen en desar, l’estada es crea igualment; afegeix-los després des de la fitxa.
 - Revisa a la fitxa la data i el text del pagament (vegeu DUBTES).
+- No confonguis aquest bloc amb el camp «Import total» de «Dades de l’estada»: l’«Import total» és només un número de referència i no apunta cap pagament.
+
+---
+
+## Com apunto l’import total d’un contracte
+
+**Per a què serveix**
+Per tenir a la vista quant val en total cada contracte (l’estada i cada ampliació), sense haver de fer cap factura ni apuntar cap pagament. Per exemple, si has pactat 900 € per un mes, ho escrius aquí i ho veus sempre a la fitxa.
+
+**On és**
+- En crear o editar l’estada: formulari de l’estada («Nova estada» o fitxa → «Més» → «Editar») → bloc «Dades de l’estada» → camp «Import total».
+- En fer una ampliació: fitxa de l’estada → «Ampliar estada» → camp «Import total».
+
+**Pas a pas**
+
+1. Obre el formulari de l’estada (nova o «Editar»), o el formulari d’«Ampliar estada».
+2. Al camp «Import total», escriu el preu total d’aquest contracte, en euros. Pots posar decimals amb coma (per exemple, 900,50). El camp només deixa escriure xifres i la coma o el punt.
+3. Sota el camp hi ha l’ajuda: «Només de referència: no crea factura, cobrament ni compta al Balanç.»
+4. Desa amb «Desar estada», «Desar canvis» o «Crear ampliació».
+
+**Què passa després / d’on surten les dades**
+
+- A la fitxa de l’estada, bloc «Dades de l’estada», surt la línia «Import total» amb l’import (si no n’has posat cap, hi surt «—»).
+- Si l’estada té ampliacions, al requadre «Contractes d’aquesta estada (N)» cada contracte porta el seu import total a sota de les dates. Així veus d’un cop d’ull quant val cada tram.
+- Cada contracte té el seu import: una ampliació **no** copia l’import de l’estada original. Si no l’escrius en fer l’ampliació, queda buit.
+- **No** crea cap factura, cap rebut ni cap cobrament. **No** compta al Balanç ni enlloc dels números de l’hostal.
+
+**Per què es fa així**
+De vegades vols recordar el preu pactat abans de cobrar-lo o de fer la factura. Aquest camp és només una nota amb el número: els diners de veritat s’apunten a «Pagaments i fiances» i a «Facturació».
+
+**Si t’has equivocat**
+Obre «Més» → «Editar» del contracte, canvia l’import (o esborra’l per deixar-lo buit) i fes clic a «Desar canvis».
+
+**Compte!**
+- L’import no pot ser negatiu: «L’import no pot ser negatiu». Si escrius una cosa que no és un número: «Import no vàlid».
+- Per cobrar de veritat, apunta el pagament al bloc «Pagaments i fiances» de la fitxa (vegeu el capítol de Pagaments i Facturació). Per a un pagament que ha de venir més endavant, fes servir «Cobraments pendents».
 
 ---
 
@@ -678,6 +770,10 @@ Formulari de l’estada → botó «Desar com a esborrany» (a baix, al costat d
 **Què passa després / d’on surten les dades**
 
 - En esborrany no es comprova la majoria de dades obligatòries. També pots deixar buides la data d’entrada i la de sortida.
+- A part de l’etiqueta «Esborrany», la fitxa es veu **igual que la de qualsevol altra estada**:
+  - Al bloc «Dades de l’estada», a «Mossos», surt «PENDENT DE PUJAR» (o «FORA DE TERMINI» si ja ha passat el termini) amb la data límit i la nota «· esborrany: completa les dades per poder-la pujar».
+  - El botó «Llibre registre» surt de color taronja «PER IMPRIMIR», com en una estada nova (vegeu «Com imprimeixo els documents de l’estada»).
+  - Hi pots fer «Marxarà abans», «Ampliar estada», pagaments, recordatoris, pressupostos…
 - Quan generes correctament el fitxer de Mossos, l’esborrany es treu sol.
 - Desar l’estada sencera amb «Desar canvis» també el treu.
 
@@ -690,7 +786,8 @@ Si has tret l’esborrany abans d’hora, no passa res greu: el fitxer de Mossos
 **Compte!**
 - Si falta el nom o el cognom: «Per desar com a esborrany cal, com a mínim, nom i primer cognom del titular.»
 - Un esborrany es fa servir com qualsevol altra estada: també hi pots fer «Marxarà abans» i «Ha marxat».
-- El termini de 24 hores de Mossos continua corrent encara que l’estada sigui un esborrany.
+- El termini de 24 hores de Mossos continua corrent encara que l’estada sigui un esborrany. Per això la fitxa et mostra «PENDENT DE PUJAR» o «FORA DE TERMINI» igual que en les altres estades.
+- Pots imprimir el llibre d’un esborrany, però si hi falten dades el full sortirà amb buits. Millor completa-ho abans d’imprimir-lo.
 
 ---
 
@@ -800,34 +897,44 @@ Menú lateral → «Estades» → fes clic a una targeta. A dalt a l’esquerra 
    - «Estada acabada»: ja ha marxat.
 3. **Botons de la capçalera** (a la dreta):
    - «Registre persones allotjades», «Reglament intern (LOPD)», «Llibre registre» (o, si hi ha habitacions separades, un grup per full amb «Registre persones allotjades», «Reglament (LOPD)» i «Llibre registre»).
+   - El botó «Llibre registre» pot sortir de dues maneres: **taronja** amb «PER IMPRIMIR» (encara no l’has imprès) o normal amb «✓ Imprès» i, al costat, «Desfer». Mira «Com imprimeixo els documents de l’estada».
    - «Declaració IEET (menor)» (només si hi ha algun viatger de menys de 17 anys).
    - «Check-in» (només en reserves).
    - «Canviar d’habitació» (només si l’estada no està finalitzada ni cancel·lada, té data d’entrada i de sortida i dura més d’una nit).
    - «Marxarà abans» (o, si ja l’has marcat, «Ha marxat» i «Al final es queda»). No surt si l’estada ja està finalitzada o cancel·lada.
    - «Ampliar estada».
    - «Més»: menú amb «Editar», «Reactivar (tornar a allotjat)» (només si ha marxat abans), «Treure esborrany» (només en esborranys) i «Eliminar».
-4. **«Contractes d’aquesta estada (N)»**: només si l’estada té ampliacions. Mira «Com amplio una estada».
-5. **Bloc «Dades de l’estada»**: «Entrada», «Sortida» (o, si ha dit que marxarà abans, «Sortida oficial», «Sortida probable» i «Sortida real»; en les sortides anticipades antigues, «Sortida (anticipada)» amb l’oficial entre parèntesis), «Formalització», «Viatgers», «Pagament», «Habitació» (amb l’historial si s’ha canviat d’habitació, o «· al llibre: …» si consta en una altra), «Tipus de registre (Mossos)» («Reserva» o «Contracte en curs (estada formalitzada)») i «Observacions».
+4. **«Contractes d’aquesta estada (N)»**: només si l’estada té ampliacions. Hi ha un botó per contracte amb el número, les dates i, a sota, l’«Import total» (si n’hi has posat) i la marca del llibre: «Llibre per imprimir» (taronja) o «Llibre imprès» (verd). Mira «Com passo d’un contracte a l’altre d’una mateixa estada».
+5. **Bloc «Dades de l’estada»**: «Entrada», «Sortida» (o, si ha dit que marxarà abans, «Sortida oficial», «Sortida probable» i «Sortida real»; en les sortides anticipades antigues, «Sortida (anticipada)» amb l’oficial entre parèntesis), «Formalització», «Viatgers», «Pagament», «Habitació» (amb l’historial si s’ha canviat d’habitació, o «· al llibre: …» si consta en una altra), «Mossos», «Import total» i «Observacions».
+   - «Mossos» → «PUJAT» (verd): ja s’ha enviat. Al costat diu «Reserva» o «Contracte en curs» i la data de l’enviament.
+   - «Mossos» → «PENDENT DE PUJAR» (taronja) amb «abans del [data]»: encara no s’ha enviat i encara ets a temps (24 hores des de l’entrada).
+   - «Mossos» → «FORA DE TERMINI» (vermell) amb «havia de pujar-se abans del [data]»: ha passat el termini i encara no s’ha enviat.
+   - «Mossos» en un esborrany: a més, hi surt «· esborrany: completa les dades per poder-la pujar».
+   - «Mossos» en una ampliació: «Comunicat amb l'estada original». Si s’ha amagat l’avís: «No cal pujar-la (avís descartat)».
+   - «Import total»: el preu de referència del contracte (mira «Com apunto l’import total d’un contracte»). Si no n’hi ha, surt «—».
 6. **Bloc «Viatgers (N)»**: una targeta per persona amb el nom (fes-hi clic per obrir la fitxa de l’hoste), les etiquetes «Titular» i «Menor», els botons «Editar dades» i «Firmar» (o la signatura feta), i les dades: «Document», «Suport», «Naixement», «Nacionalitat», «Email», «Telèfon», «Adreça», «Parentesc».
 7. **«Pagaments i fiances»** (només per a l’administrador): cobraments i fiances de l’estada. Es plega i desplega fent clic al títol.
 8. **«Facturació»** (només per a l’administrador): factures i rebuts de tota l’estada, incloses les ampliacions.
-9. **«Cobraments pendents»**: pagaments que l’hoste ha de fer més endavant.
-10. **«Pressupostos»** (només per a l’administrador): pressupostos enllaçats a l’estada. Si no n’hi ha: «Cap pressupost enllaçat a aquesta estada.»
-11. **«Mascotes de l’hoste»**: mascotes del titular. Si no en té: «Sense mascotes.»
-12. **«Bugaderia»**: roba a rentar per a aquesta estada.
-13. **Columna de la dreta – «Comunicació a Mossos»**: enviar a Mossos i veure els comprovants.
-14. **Columna de la dreta – «Missatges a l’hoste»**: benvinguda i gràcies per WhatsApp o email.
+9. **«Recordatoris d’aquesta estada»**: els recordatoris pendents lligats a l’estada, amb el botó «+ Recordatori». Mira «Com apunto un recordatori d’aquesta estada».
+10. **«Cobraments pendents»**: pagaments que l’hoste ha de fer més endavant.
+11. **«Pressupostos»** (només per a l’administrador): pressupostos enllaçats a l’estada, amb els botons «Fer pressupost» i «Enllaçar-ne un que ja tinc». Si no n’hi ha: «Cap pressupost enllaçat a aquesta estada.» Mira «Com enllaço a l’estada un pressupost que ja tinc».
+12. **«Mascotes de l’hoste»**: mascotes del titular. Si no en té: «Sense mascotes.»
+13. **«Bugaderia»**: roba a rentar per a aquesta estada.
+14. **Columna de la dreta – bloc «Accions»**, amb dues parts:
+    - «Mossos»: els botons «Pujar a Mossos» i «.txt manual», i la llista dels fitxers enviats amb el «Comprovant mossos». Mira «Com comunico l’estada a Mossos des de la fitxa».
+    - «Hoste»: l’idioma i els botons «Benvinguda», «Gràcies» i «Email». Mira «Com envio la benvinguda i el missatge de gràcies».
 
-[FOTO id=fitxa-estada-general ruta=/estancies/ID descripcio="Fitxa completa d'una estada: capçalera amb títol, contracte, etiqueta d'estat i botons; blocs Dades de l'estada i Viatgers; columna dreta amb Comunicació a Mossos i Missatges a l'hoste" marques="Allotjat ara|Registre persones allotjades|Reglament intern (LOPD)|Llibre registre|Canviar d’habitació|Ampliar estada|Més|Dades de l’estada|Viatgers|Comunicació a Mossos|Missatges a l’hoste"]
+[FOTO id=fitxa-estada-general ruta=/estancies/ID descripcio="Fitxa completa d'una estada: capçalera amb títol, contracte, etiqueta d'estat i botons; blocs Dades de l'estada i Viatgers; columna dreta amb el bloc Accions (Mossos i Hoste)" marques="Allotjat ara|Registre persones allotjades|Reglament intern (LOPD)|Llibre registre|Canviar d’habitació|Ampliar estada|Més|Dades de l’estada|Viatgers|Accions|Mossos|Hoste"]
 
-[FOTO id=fitxa-blocs-plegables ruta=/estancies/ID descripcio="Part de baix de la fitxa amb els blocs plegables: Pagaments i fiances, Facturació, Cobraments pendents, Pressupostos, Mascotes de l'hoste i Bugaderia" marques="Pagaments i fiances|Facturació|Cobraments pendents|Pressupostos|Mascotes de l’hoste|Bugaderia"]
+[FOTO id=fitxa-blocs-plegables ruta=/estancies/ID descripcio="Part de baix de la fitxa amb els blocs plegables: Pagaments i fiances, Facturació, Recordatoris d'aquesta estada, Cobraments pendents, Pressupostos, Mascotes de l'hoste i Bugaderia" marques="Pagaments i fiances|Facturació|Recordatoris d’aquesta estada|Cobraments pendents|Pressupostos|Mascotes de l’hoste|Bugaderia"]
 
 **Què passa després / d’on surten les dades**
 
 - L’etiqueta d’estat es calcula amb les dates d’avui, d’entrada i de sortida.
 - Les dades dels viatgers venen de les seves fitxes d’hoste.
 - Els blocs plegables surten oberts si tenen alguna cosa dins i plegats si són buits. Al costat del títol hi ha un número amb quants elements tenen.
-- El que es veu depèn del teu usuari: una persona amb permís només de consulta no veu els botons per canviar res; «Pagaments i fiances», «Facturació» i «Pressupostos» només els veu l’administrador.
+- Un **esborrany** es veu igual que qualsevol altra estada: només hi canvia l’etiqueta «Esborrany» i la nota de «Mossos».
+- El que es veu depèn del teu usuari: una persona amb permís només de consulta no veu els botons per canviar res (ni el bloc «Recordatoris d’aquesta estada», i el «Llibre registre» li surt sense el taronja); «Pagaments i fiances», «Facturació» i «Pressupostos» només els veu l’administrador.
 
 **Per què es fa així**
 Tenir-ho tot en una pàgina evita anar saltant de menú en menú.
@@ -857,8 +964,24 @@ Fitxa de l’estada → botons de la capçalera.
 
 [FOTO id=documents-capcalera ruta=/estancies/ID descripcio="Botons de documents a la capçalera de la fitxa d'una estada" marques="Registre persones allotjades|Reglament intern (LOPD)|Llibre registre|Declaració IEET (menor)"]
 
+**Pas a pas – el llibre «per imprimir» (botó taronja)**
+
+Cada contracte nou (una estada nova o una ampliació) neix amb el full del llibre de registre **per imprimir**. L’app t’ho recorda pintant el botó de taronja fins que li dius que ja l’has imprès.
+
+1. A la capçalera, el botó «Llibre registre» surt amb una vora taronja i l’etiqueta «PER IMPRIMIR».
+2. Fes-hi clic. El full s’obre en una pestanya nova i l’imprimeixes com sempre.
+3. Quan tornes a la fitxa, al costat del botó hi ha la pregunta «L’has imprès?» amb dos botons:
+   - «Sí»: el marques com a imprès.
+   - «Encara no»: no canvia res; continua taronja.
+4. Si l’has imprès per una altra banda (per exemple, des de «Justificants»), fes clic a l’enllaç «Ja l’he imprès» (al costat del botó) i després a «Sí».
+5. Un cop fet, el botó surt normal amb «✓ Imprès». Passant-hi el ratolí hi diu «Marcat com a imprès el [data]».
+
 **Què passa després / d’on surten les dades**
 
+- La marca «imprès» és de **cada contracte**: l’estada original i cada ampliació tenen la seva. A «Contractes d’aquesta estada (N)» cada contracte diu «Llibre per imprimir» (taronja) o «Llibre imprès» (verd).
+- Al menú lateral, al costat de «Llibre registre de viatgers», surt un **número taronja** amb quants contractes tens per imprimir. A la pàgina del llibre hi ha la caixa «Per imprimir» amb tots (vegeu [Com sé quins fulls del llibre de registre em falta imprimir](/manual/mossos#com-se-quins-fulls-del-llibre-de-registre-em-falta-imprimir)).
+- Els **esborranys** també surten per imprimir, com qualsevol altra estada. Les estades cancel·lades, no.
+- Les estades que ja existien quan es va posar aquesta funció compten com a impreses: només surten en taronja les noves i les ampliacions.
 - Les dades de l’estada (contracte, dates, tipus de pagament, habitació) i dels viatgers (nom, document, adreça…) surten de l’estada i de les fitxes d’hoste. Per a estades antigues que tinguin les dades «congelades», surten les dades d’aquell moment.
 - Les signatures surten del que s’ha signat al bloc «Viatgers» (vegeu «Com faig signar els viatgers»).
 - En una **ampliació**, si un viatger no ha signat l’ampliació, la fitxa i el reglament fan servir la signatura que va fer a l’estada original.
@@ -869,7 +992,13 @@ Fitxa de l’estada → botons de la capçalera.
 La llei obliga a tenir el registre de persones allotjades i a conservar-lo **3 anys**. La signatura del reglament recull el consentiment de protecció de dades.
 
 **Si t’has equivocat**
-Si una dada surt malament, corregeix-la amb «Editar» i torna a treure el PDF.
+- Si una dada surt malament, corregeix-la amb «Editar» i torna a treure el PDF.
+- Si has dit «Sí» però encara no l’havies imprès, fes clic a «Desfer» (al costat de «✓ Imprès»). El botó torna a sortir taronja «PER IMPRIMIR».
+
+**Compte!**
+- Obrir el llibre des de «Justificants» o des del full imprès **no** el marca com a imprès. Només es marca amb «Sí» a la fitxa o amb «Fet» a la caixa «Per imprimir» del llibre.
+- Si hi ha viatgers en una habitació separada (diversos fulls), la marca és una per a tota l’estada: en dir «Sí» a un full, tots els botons «Llibre registre» d’aquella estada surten com a impresos.
+- Les persones amb permís només de consulta veuen el botó «Llibre registre» normal, sense el taronja ni la pregunta.
 
 ---
 
@@ -933,31 +1062,41 @@ Fitxa de l’estada → botó «Ampliar estada» (a la capçalera).
 3. «Nova entrada»: surt la data de sortida actual (normalment, l’ampliació comença el dia que s’acabava l’estada).
 4. «Habitació»: surt la mateixa habitació. Al desplegable, cada habitació porta un text: «· lliure», «· lliure fins [data]» o «· ocupada».
 5. «Nova sortida»: el nou dia de marxa.
-6. «Reaprofitar les signatures (no cal tornar a signar)»: deixa-ho marcat perquè l’hoste no hagi de tornar a signar. Si està marcat, pots ajustar:
+6. «Import total» (opcional): el preu total d’aquesta ampliació, només de referència. No crea factura ni cobrament (mira «Com apunto l’import total d’un contracte»).
+7. «Qui es queda?» (només surt si l’estada té més d’un viatger): deixa marcats els hostes que continuen. Al principi hi són tots. Si en desmarques un, no passa a l’ampliació. N’hi ha d’haver almenys un: si no, surt «Marca almenys un hoste.»
+8. «Número de contracte de la nova estada»: tria una opció.
+   - «Continuació: 26015_1 · el mateix contracte, allargat». És l’opció normal: el número de l’estada amb un guió baix i un número.
+   - «Número nou: … · el següent lliure»: un contracte nou, amb el següent número lliure de l’any.
+   - «Escriure'l»: escriu tu el número a la casella. Si ja el fa servir una altra estada, surt «Aquest número ja el fa servir una altra estada.»
+   - «Sense número · (fiança)»: l’ampliació queda sense número de contracte.
+   - Si cap contracte de l’estada té número, surt «Cap contracte d'aquesta estada té número encara: no es pot fer una continuació.» i l’app proposa «Número nou».
+9. «Reaprofitar les signatures (no cal tornar a signar)»: deixa-ho marcat perquè l’hoste no hagi de tornar a signar. Si està marcat, pots ajustar:
    - «Localitat de la signatura» (surt «Barcelona»).
    - «Data de la signatura» (surt avui).
-7. Llegeix els avisos de sota:
-   - «L'habitació … està lliure (sense reserves posteriors).»
-   - «L'habitació … està lliure fins al …»
-   - «⚠ L'habitació … ja consta ocupada el … per una altra estada. Pots crear l'ampliació igualment (si comparteixen habitació) o triar-ne una altra.»
-   - En vermell: «La sortida supera la disponibilitat de l’habitació (lliure només fins al …). Tria una altra habitació o una data anterior.»
-8. Fes clic a «Crear ampliació». (Per tancar sense fer res, «Cancel·lar».)
-9. L’app t’obre la fitxa de l’ampliació nova.
+10. Llegeix els avisos de sota:
+    - «L'habitació … està lliure (sense reserves posteriors).»
+    - «L'habitació … està lliure fins al …»
+    - «⚠ L'habitació … ja consta ocupada el … per una altra estada. Pots crear l'ampliació igualment (si comparteixen habitació) o triar-ne una altra.»
+    - En vermell: «La sortida supera la disponibilitat de l’habitació (lliure només fins al …). Tria una altra habitació o una data anterior.»
+11. Fes clic a «Crear ampliació». (Per tancar sense fer res, «Cancel·lar».)
+12. L’app t’obre la fitxa de l’ampliació nova.
 
 [FOTO id=ampliar-estada ruta=/estancies/ID descripcio="Formulari d'ampliació obert (substitueix el botó Ampliar estada) amb les dates, el desplegable d'habitacions (cada opció diu si és lliure o ocupada) i la casella de reaprofitar signatures" marques="Nova entrada|Habitació|Nova sortida|Reaprofitar les signatures (no cal tornar a signar)|Localitat de la signatura|Data de la signatura|Crear ampliació"]
 
 **Què passa després / d’on surten les dades**
 
 - Es crea una estada nova enganxada a l’original, amb:
-  - **Número de contracte**: el de l’original amb un guió baix i un número: per exemple, 26015 → **26015_1**, després **26015_2**… Si l’original no té número, l’ampliació tampoc. Si se n’ha esborrat alguna, el seu número torna a quedar lliure.
-  - Els **mateixos viatgers**, titular, parentesc i menors.
+  - **Número de contracte**: el que has triat. Amb «Continuació», és el de l’original amb un guió baix i un número: per exemple, 26015 → **26015_1**, després **26015_2**… Si se n’ha esborrat alguna, el seu número torna a quedar lliure.
+  - Els viatgers que has deixat marcats a «Qui es queda?» (si només n’hi havia un, aquell), amb el titular, el parentesc i els menors.
   - El mateix tipus de pagament, internet i any de contracte.
   - Tipus «Contracte en curs», estat en curs, i data de formalització d’avui.
   - Les signatures copiades (si has marcat la casella), amb la localitat i la data que has posat.
+  - L’«Import total» que has escrit (si n’has escrit cap).
+  - El llibre de registre «per imprimir»: a la fitxa de l’ampliació, el botó «Llibre registre» surt taronja (vegeu «Com imprimeixo els documents de l’estada»).
 - A les dues fitxes surt el bloc «Contractes d’aquesta estada (N)» per saltar d’un contracte a l’altre (vegeu la secció següent).
-- Al bloc «Comunicació a Mossos» de l’ampliació surt: «Ampliació: els hostes ja es van comunicar a Mossos a l’estada original; normalment no cal reenviar-los (§4).»
+- Al bloc «Accions» de l’ampliació, a dalt, surt: «Ampliació: els hostes ja es van comunicar a Mossos a l’estada original; normalment no cal reenviar-los (§4).»
 - Les factures de tota l’estada (original + ampliacions) es veuen juntes al bloc «Facturació», com una sola sèrie.
-- L’ampliació **no** copia: les observacions, l’idioma de comunicació, l’habitació separada dels viatgers ni els pagaments.
+- L’ampliació **no** copia: les observacions, l’idioma de comunicació, l’habitació separada dels viatgers, els pagaments ni l’«Import total» de l’original.
 
 **Per què es fa així**
 L’estada original ja està comunicada a Mossos i signada. L’ampliació permet allargar-la sense tocar el contracte original i sense tornar a demanar dades ni signatures.
@@ -990,8 +1129,15 @@ Fitxa de l’estada (original o ampliació) → requadre «Contractes d’aquest
 
 [FOTO id=cadena-contractes ruta=/estancies/ID descripcio="Requadre Contractes d'aquesta estada d'una estada amb una ampliació: dos contractes, el que estàs mirant marcat Aquí" marques="Contractes d’aquesta estada|Aquí"]
 
+**Què hi veus a cada contracte**
+
+- El número i l’any (per exemple, «26015_1/2026») i les dates d’entrada i sortida.
+- A sota, si n’hi has posat, l’**«Import total»** d’aquell contracte (mira «Com apunto l’import total d’un contracte»).
+- I la marca del llibre de registre: «Llibre per imprimir» (requadre taronja) o «Llibre imprès» (verd). Així veus d’un cop d’ull de quin tram et falta imprimir el full.
+
 **Què passa després / d’on surten les dades**
-Un contracte surt en **lila** amb «€ pendent» si té cobraments previstos sense pagar i encara no ha acabat. Passant-hi el ratolí hi diu «Té cobraments pendents de pagar».
+- Un contracte surt en **lila** amb «€ pendent» si té cobraments previstos sense pagar i encara no ha acabat. Passant-hi el ratolí hi diu «Té cobraments pendents de pagar».
+- L’import i la marca del llibre són de cada contracte, no de tota l’estada.
 
 ---
 
@@ -1146,6 +1292,97 @@ Fes servir «Desfer» o la paperera.
 
 ---
 
+## Com apunto un recordatori d’aquesta estada
+
+**Per a què serveix**
+Per no oblidar-te d’una cosa que has de fer amb aquesta estada: preguntar si allarga, cobrar, enviar el recordatori de sortida, fer la factura… Des de la fitxa veus els recordatoris pendents de l’estada i en pots afegir un de nou, ja lligat a ella.
+
+Aquí només s’explica el que es fa des de la fitxa de l’estada. Com funcionen els recordatoris (dies d’avís, repeticions, WhatsApp, mòbil, Calendar) s’explica al [capítol del dia a dia](/manual/dia-a-dia).
+
+**On és**
+Fitxa de l’estada → bloc plegable «Recordatoris d’aquesta estada» (entre «Facturació» i «Cobraments pendents»).
+
+**Pas a pas – afegir-ne un**
+
+1. Obre la fitxa de l’estada.
+2. Al bloc «Recordatoris d’aquesta estada», fes clic a «+ Recordatori».
+3. S’obre la finestra «Nou recordatori». A «Va lligat a una estada?» ja hi ha marcat «Sí, d’una estada», amb aquesta estada (habitació i hostes).
+4. A «Què és?», tria: «M’ha de dir si allarga», «M’ha de pagar», «Enviar el recordatori de sortida», «Fer-li la factura» o «Una altra cosa». Al principi surt triat «M’ha de dir si allarga».
+5. A «Què t’he de recordar?» surt el títol de l’opció que has triat. El pots canviar.
+6. A «Quan és?», posa el dia.
+7. Fes clic a «Desa el recordatori». (Per tancar sense desar, «Cancel·la».)
+
+**Pas a pas – canviar-ne un**
+
+1. Al bloc «Recordatoris d’aquesta estada», fes clic a «Editar» de la línia.
+2. S’obre «Editar recordatori». Canvia el que calgui i fes clic a «Desa el recordatori».
+
+**Què hi veus a cada línia**
+
+- Una etiqueta blava amb el tipus (per exemple, «M’ha de dir si allarga»).
+- El dia i quant falta (per exemple, «avui»).
+- El títol.
+- Si el recordatori és d’un altre contracte de la mateixa estada (l’original o una ampliació), hi surt «(contracte …)».
+- Si no n’hi ha cap: «Cap. P. ex. «M’ha de dir si allarga» el dia que t’ha dit, o «M’ha de pagar».»
+
+**Què passa després / d’on surten les dades**
+
+- El recordatori surt al tauler els dies d’avís, fins que el marques «Fet». També surt a la pàgina «Recordatoris» del menú.
+- Al bloc només hi surten els recordatoris **pendents** (els fets ja no hi surten), de tots els contractes de l’estada.
+- Un «M’ha de pagar» amb import és el mateix que un cobrament pendent: no surt en aquest bloc sinó a «Cobraments pendents» (vegeu «Com apunto un cobrament pendent (pagament previst)»).
+- Al mòbil, al WhatsApp i al Calendar només hi surt l’habitació i el títol, mai els noms dels hostes.
+
+**Per què es fa així**
+Tenir els recordatoris a la mateixa fitxa de l’estada t’evita haver d’escriure de quina estada parles: el recordatori ja hi va lligat.
+
+**Si t’has equivocat**
+Fes clic a «Editar» i corregeix-lo. Per esborrar-lo o marcar-lo com a fet, mira el capítol del dia a dia.
+
+**Compte!**
+- El bloc no el veuen les persones amb permís només de consulta.
+- El botó «Desa el recordatori» està desactivat si falta el títol o el dia.
+
+---
+
+## Com enllaço a l’estada un pressupost que ja tinc
+
+**Per a què serveix**
+Si ja havies fet un pressupost (per exemple, amb la calculadora del tauler) abans de crear l’estada, el pots enganxar a l’estada perquè surti a la seva fitxa. Funciona també amb esborranys i reserves.
+
+Com es fa i com s’edita un pressupost s’explica al [capítol de pagaments i factures](/manual/factures).
+
+**On és**
+Fitxa de l’estada → bloc plegable «Pressupostos» → botó «Enllaçar-ne un que ja tinc». Només el veu l’administrador.
+
+**Pas a pas**
+
+1. Obre la fitxa de l’estada.
+2. Al bloc «Pressupostos», fes clic a «Enllaçar-ne un que ja tinc».
+3. Sense escriure res, l’app ja et proposa pressupostos: surt «Potser és algun d’aquests:» amb els que encara no estan enllaçats a cap estada i tenen dates que coincideixen amb les de l’estada o el nom del titular. Si no en troba cap, et mostra els últims pressupostos sense enllaçar.
+4. Si no hi és, escriu a la casella «Número del pressupost o nom del client…». La llista es filtra sola.
+5. Cada línia mostra «Pressupost [número] · [client]» i, a la dreta, les dates (o la data), el total i, si cal, «ja enllaçat a …».
+6. Fes clic al pressupost bo. Queda enllaçat de seguida i surt a la llista del bloc «Pressupostos».
+7. Per tancar sense enllaçar res, fes clic a la creu.
+
+**Què passa després / d’on surten les dades**
+
+- El pressupost surt al bloc «Pressupostos» de la fitxa, amb les seves dues versions («Detall · per a tu» i «Al client»), el total de cada una i els botons per editar-lo i imprimir-lo.
+- No es copia res: el pressupost és el mateix, només queda lligat a aquesta estada.
+- Queda apuntat a l’historial intern.
+
+**Per què es fa així**
+Moltes vegades el pressupost es fa abans que l’estada existeixi. Així no l’has de tornar a fer.
+
+**Si t’has equivocat**
+Si has enllaçat un pressupost que no tocava, obre’l (icona del llapis) i canvia’n l’estada des de la pàgina del pressupost (vegeu el capítol de pagaments i factures).
+
+**Compte!**
+- Si busques per número o nom, també poden sortir pressupostos que ja són d’una **altra** estada («ja enllaçat a …»). Si en tries un, passa a ser d’aquesta estada i deixa de ser de l’altra.
+- Si no troba res: «Cap pressupost trobat.» Si no n’hi ha cap per enllaçar: «No hi ha cap pressupost sense enllaçar.»
+- Per fer-ne un de nou des de l’estada, fes servir «Fer pressupost».
+
+---
+
 ## Com indico la bugaderia de l’estada
 
 **Per a què serveix**
@@ -1187,23 +1424,23 @@ Canvia les quantitats i torna a «Desar», o «Per defecte».
 Per enviar a l’hoste el missatge de benvinguda (amb l’enllaç a la pàgina de benvinguda de l’hostal) i, quan marxa, un missatge de gràcies amb l’enllaç per deixar una ressenya a Google.
 
 **On és**
-Fitxa de l’estada → columna de la dreta → bloc «Missatges a l’hoste».
+Fitxa de l’estada → columna de la dreta → bloc «Accions» → part «Hoste» (sota de la part «Mossos»).
 
 **Pas a pas – WhatsApp de benvinguda**
 
-1. Tria l’idioma al desplegable (surt l’«Idioma de comunicació» de l’estada): «Català», «Castellà», «Anglès» o «Francès».
-2. Fes clic a «Benvinguda WhatsApp».
+1. Tria l’idioma al desplegable del costat de «Hoste» (surt l’«Idioma de comunicació» de l’estada): «Català», «Castellà», «Anglès» o «Francès».
+2. Fes clic al botó verd «Benvinguda».
 3. Surt una finestra amb el text sencer i la pregunta «Enviar aquest WhatsApp a …?». Revisa’l i accepta.
 4. S’obre WhatsApp amb el missatge ja escrit. Envia’l des de WhatsApp.
 
 **Pas a pas – WhatsApp de gràcies**
 
-1. Tria l’idioma i fes clic a «Gràcies WhatsApp».
+1. Tria l’idioma i fes clic al botó verd «Gràcies».
 2. Revisa el text, accepta i envia’l des de WhatsApp.
 
 **Pas a pas – email de gràcies programat**
 
-1. Fes clic a «Email de gràcies».
+1. Fes clic a «Email».
 2. S’obre «Email de gràcies + ressenya» amb:
    - «Correu destinatari» (surt l’email del titular),
    - «Nom»,
@@ -1213,7 +1450,7 @@ Fitxa de l’estada → columna de la dreta → bloc «Missatges a l’hoste».
 3. Fes clic a «Programar». (Per tancar, «Cancel·lar».)
 4. Surt a la llista amb un rellotge i «Programat per [data i hora]».
 
-[FOTO id=missatges-hoste ruta=/estancies/ID descripcio="Bloc Missatges a l'hoste amb el selector d'idioma, els dos botons verds de WhatsApp i el botó d'email" marques="Missatges a l’hoste|Benvinguda WhatsApp|Gràcies WhatsApp|Email de gràcies"]
+[FOTO id=missatges-hoste ruta=/estancies/ID descripcio="Part Hoste del bloc Accions amb el selector d'idioma, els dos botons verds de WhatsApp i el botó d'email" marques="Hoste|Benvinguda|Gràcies|Email"]
 
 [FOTO id=email-gracies ruta=/estancies/ID descripcio="Formulari d'email de gràcies obert i, a sota, un email programat a la llista" marques="Correu destinatari|Nom|Idioma|Enviar el|Enllaç ressenya Google|Programar|Programat per"]
 
@@ -1232,7 +1469,7 @@ Un bon tracte i les ressenyes a Google ajuden a omplir l’hostal.
 - Un WhatsApp ja enviat no es pot desfer des de l’app.
 
 **Compte!**
-- Si el titular no té telèfon, els botons de WhatsApp estan desactivats («El titular no té telèfon»). Afegeix el telèfon amb «Editar».
+- Si el titular no té telèfon, els botons «Benvinguda» i «Gràcies» estan desactivats («El titular no té telèfon»). Afegeix el telèfon amb «Editar».
 - Si falta el correu o l’hora: «Omple correu i hora».
 - Si no hi ha cap email: «Cap email programat per a aquesta estada.»
 - Si cancel·les la finestra de confirmació del WhatsApp de benvinguda, **no** es marca com a enviada.
@@ -1245,19 +1482,20 @@ Un bon tracte i les ressenyes a Google ajuden a omplir l’hostal.
 Per enviar les dades dels viatgers a Mossos d’Esquadra, tal com obliga la llei. (El detall complet és al capítol de Mossos; aquí només el que es fa des de l’estada.)
 
 **On és**
-Fitxa de l’estada → columna de la dreta → bloc «Comunicació a Mossos».
+Fitxa de l’estada → columna de la dreta → bloc «Accions» → part «Mossos».
 
 **Pas a pas**
 
-1. Fes clic a «Pujar a Mossos» (automàtic) o «Descarregar .txt (manual)» (per pujar-lo tu al portal).
+1. Fes clic a «Pujar a Mossos» (automàtic) o «.txt manual» (per descarregar el fitxer i pujar-lo tu al portal).
 2. Amb «Pujar a Mossos» surt la finestra «Pujar a Mossos automàticament» amb «Segur que vols enviar el contracte … a Mossos?». Fes clic a «Sí, pujar ara».
-3. Amb «Descarregar .txt (manual)» s’obre «Revisa el que s’enviarà a Mossos»: hi veus tot el que es comunicarà. Després, «Sí, generar i descarregar».
-4. Cada fitxer generat surt a la llista amb el seu nom, l’estat («Pendent», «Enviat», «Acceptat», «Rebutjat», «Error»), el «Contracte enviat» i el botó «Comprovant mossos».
+3. Amb «.txt manual» s’obre «Revisa el que s’enviarà a Mossos»: hi veus tot el que es comunicarà. Després, «Sí, generar i descarregar».
+4. Cada fitxer generat surt a la llista, a sota dels botons, amb el seu nom, l’estat («Pendent», «Enviat», «Acceptat», «Rebutjat», «Error»), el «Contracte enviat» i el botó «Comprovant mossos». Si encara no n’hi ha cap: «Encara no s’ha generat cap fitxer per a aquesta estada.»
 
-[FOTO id=mossos-estada ruta=/estancies/ID descripcio="Bloc Comunicació a Mossos amb els dos botons i un enviament a la llista" marques="Comunicació a Mossos|Pujar a Mossos|Descarregar .txt (manual)|Comprovant mossos"]
+[FOTO id=mossos-estada ruta=/estancies/ID descripcio="Part Mossos del bloc Accions amb els dos botons i un enviament a la llista" marques="Accions|Mossos|Pujar a Mossos|.txt manual|Comprovant mossos"]
 
 **Què passa després / d’on surten les dades**
-El fitxer es fa amb les dades de l’estada (contracte, dates, tipus de registre, tipus de pagament) i de **tots** els viatgers. Si les dades són prou completes per generar el fitxer, l’esborrany es treu sol.
+- El fitxer es fa amb les dades de l’estada (contracte, dates, tipus de registre, tipus de pagament) i de **tots** els viatgers. Si les dades són prou completes per generar el fitxer, l’esborrany es treu sol.
+- Al bloc «Dades de l’estada», la línia «Mossos» passa a «PUJAT» quan hi ha un enviament «Enviat» o «Acceptat». Mentre no, hi surt «PENDENT DE PUJAR» o «FORA DE TERMINI» amb la data límit.
 
 **Per què es fa així**
 Termini legal: **24 hores**.
@@ -1356,6 +1594,27 @@ Perquè l’estada és d’una sola nit, no té dates d’entrada i sortida, o j
 **14. He eliminat una estada que ja havia enviat a Mossos. Ja no hi consta?**
 Sí que hi consta. Eliminar a l’app no retira res del portal de Mossos.
 
+**15. Vull apuntar quant val l’estada, però encara no l’han pagada. On ho poso?**
+Al camp «Import total» del formulari de l’estada (o d’«Ampliar estada»). És només de referència: no fa cap factura, cap cobrament ni compta al Balanç. Quan et paguin, apunta el pagament a «Pagaments i fiances».
+
+**16. Per què el botó «Llibre registre» surt de color taronja?**
+Perquè aquell contracte és nou (o és una ampliació) i encara no has dit que n’has imprès el full del llibre. Imprimeix-lo i respon «Sí» a «L’has imprès?». Si ja l’havies imprès per una altra banda, fes clic a «Ja l’he imprès».
+
+**17. He dit «Sí» però no l’havia imprès. Com ho desfaig?**
+Fes clic a «Desfer», al costat de «✓ Imprès». El botó torna a sortir taronja.
+
+**18. Necessito la llista de totes les estades d’aquest any en paper. Com la trec?**
+A «Estades», fes clic a «Imprimir / PDF», tria «Any» i fes clic a «Imprimir / desar PDF». Si la vols en Excel, fes clic a «Excel».
+
+**19. Al PDF de les estades, l’estada i la seva ampliació surten en dues files. És normal?**
+Sí: per defecte surt igual que a la llista d’Estades, amb cada ampliació a part. Si les vols juntes, marca «Ajunta les ampliacions en una fila».
+
+**20. Vaig fer un pressupost abans de crear l’estada. L’he de tornar a fer?**
+No. A la fitxa de l’estada, bloc «Pressupostos», fes clic a «Enllaçar-ne un que ja tinc» i tria’l.
+
+**21. Per què un esborrany em surt «FORA DE TERMINI»?**
+Perquè el termini de 24 hores de Mossos corre igual encara que l’estada sigui un esborrany. Completa les dades amb «Editar» i comunica-la a Mossos com més aviat millor.
+
 ---
 
 ## DUBTES
@@ -1377,3 +1636,5 @@ Sí que hi consta. Eliminar a l’app no retira res del portal de Mossos.
 13. **Nom «Barcelona» per defecte a la localitat de signatura de l’ampliació.** L’hostal és a Calella, però el formulari d’ampliació proposa «Barcelona». Cal confirmar si és correcte.
 14. **Menor de 14 per a Mossos vs. menor de 17 per a l’IEET.** El botó «Declaració IEET (menor)» surt amb menors de 17 anys; la casella «És menor» és per a menors de 14. Cal confirmar que l’edat de 17 és la correcta per a l’exempció de l’impost turístic.
 15. **Les mascotes no segueixen el canvi de titular.** Les mascotes queden a la fitxa del titular que hi havia en crear l’estada. Si es canvia el titular, el bloc «Mascotes de l’hoste» passa a mostrar les del nou titular. Cal confirmar si és el comportament desitjat.
+16. **«Import total» visible per a tothom.** A diferència de «Pagaments i fiances» i «Facturació» (només administrador), l’«Import total» surt a «Dades de l’estada» i a «Contractes d’aquesta estada» per a qualsevol usuari, també el de consulta. Cal confirmar si és volgut.
+17. **Ampliació «Sense número · (fiança)».** El formulari d’ampliació ofereix aquesta opció, però el codi no explica quan s’ha de fer servir (el text «(fiança)» fa pensar en un tram només de fiança). El manual només diu que l’ampliació queda sense número. Cal confirmar-ne l’ús.
