@@ -22,7 +22,7 @@ I una segona idea, igual d'important:
 | Factura simplificada | «Factura simple» | Número de contracte de l'estada: 26001, i les següents 26001.1, 26001.2… | El document normal per a un hoste particular, **fins a 400 €** IVA inclòs. |
 | Factura fiscal (completa) | «Factura fiscal» | Sèrie pròpia per any: 01/26, 02/26… | Quan l'hoste és una empresa o et demana factura amb el seu NIF. |
 | Factura fiscal a partir de simplificades | «Fiscal de simplificades» | Sèrie fiscal: 01/26, 02/26… | L'hoste ja tenia simplificades i després et demana la fiscal. |
-| Factura rectificativa | «Factura rectificativa» | Sèrie pròpia: R26-001, R26-002… | Has retornat diners i cal un document que rebaixi una factura anterior. |
+| Factura rectificativa | «Factura rectificativa» | Sèrie pròpia: R26-001, R26-002… | Has retornat diners, o t'has equivocat, i cal un document que rebaixi una factura anterior. |
 | Factura de dipòsit | «Factura de dipòsit» | Continua la numeració de l'estada: 26009.1, 26009.2… | Documentar un dipòsit. És simplificada, sense IVA i **no és ingrés**. |
 | Pressupost | «Nou pressupost» / «Fer pressupost» | Pròpia: 00001, 00002… | Oferir un preu abans de l'estada. No és cap factura. |
 
@@ -296,7 +296,7 @@ Per apuntar que has **tornat diners** a un hoste (per exemple, perquè ha marxat
 - A «Pagaments i fiances» apareix un pagament negatiu amb el text «Devolució per sortida anticipada» (o «Devolució: …» amb el motiu, si l'has fet amb «Tornar diners»).
 - La devolució es data **el dia de l'últim pagament** de l'hoste (no el dia que la fas). Així, al balanç, es resta del mateix mes on va entrar el diner i l'ingrés d'aquell mes queda net.
 - L'estada passa a finalitzada, s'allibera l'habitació i queda una nota interna.
-- A «Facturació» apareix el botó «Factura rectificativa» (si l'estada ja tenia alguna factura).
+- A «Facturació», el botó «Factura rectificativa» ja et proposa aquesta devolució (si l'estada té alguna factura).
 
 **Per què es fa així**
 Si ja havies fet una factura per l'import complet i després tornes diners, la llei obliga a fer un document que rebaixi aquella factura: la factura rectificativa (mira la seva secció).
@@ -866,21 +866,24 @@ Elimina la fiscal: les simplificades queden lliures de nou i pots tornar-ho a fe
 ## Com faig per fer una factura rectificativa
 
 **Per a què serveix**
-Quan has fet una factura per un import i després **has tornat diners** a l'hoste (per exemple, perquè ha marxat abans), la factura original queda massa alta. La factura rectificativa és el document, amb **import negatiu**, que la rebaixa.
+Quan una factura ja feta queda massa alta i s'ha de rebaixar. Hi ha dos casos:
+- **Has tornat diners** a l'hoste (per exemple, perquè ha marxat abans o entra més tard).
+- **T'has equivocat** a la factura (per exemple, hi vas posar més import del que tocava) i no has de tornar res.
+
+La factura rectificativa és el document, amb **import negatiu**, que la rebaixa.
 
 **On és**
-Caixa «Facturació» de l'estada, botó «Factura rectificativa».
-**Només surt si** hi ha alguna devolució registrada (un pagament negatiu encara sense factura) **i** alguna factura positiva que no sigui de dipòsit.
+Caixa «Facturació» de l'estada, botó «Factura rectificativa». Surt sempre que l'estada té alguna factura positiva que no sigui de dipòsit.
 
 **Pas a pas**
 
-1. Registra primer la devolució (mira «Com faig per registrar una devolució»).
+1. **Si has tornat diners**, apunta-ho primer (mira «Com faig per registrar una devolució»). Si és per corregir un error i no tornes res, salta aquest pas.
 2. A «Facturació», prem «Factura rectificativa».
-3. Llegeix el missatge: diu quant has retornat, que l'import serà negatiu i que la numeració és pròpia (R26-001, -002…). També diu que «No es torna a comptar cap ingrés (la devolució ja està registrada).».
+3. Llegeix el missatge. Si hi ha devolució, diu quant has retornat i que «No es torna a comptar cap ingrés (la devolució ja està registrada).». Si no n'hi ha, diu que és per **corregir un error** i que no mou cap diner.
 4. A «Rectifica la factura:», tria la factura original. Per defecte, l'app proposa una simplificada.
-5. A la llista de devolucions, deixa marcades les que cobreix aquesta rectificativa. L'import s'actualitza sol.
-6. Revisa «Import de la reducció (€):». Escriu-lo en **positiu**: l'app el desarà en negatiu («es desarà com a −… €»).
-7. Revisa el «Motiu:». Per defecte posa «reducción de estancia». Canvia'l si cal.
+5. Si hi ha devolucions, deixa marcades les que cobreix aquesta rectificativa. L'import s'actualitza sol.
+6. Revisa «Import de la reducció (€):». Escriu-lo en **positiu**: l'app el desarà en negatiu («es desarà com a −… €»). No pot ser més gran que la factura original.
+7. Revisa el «Motiu:». Per defecte posa «reducción de estancia» (amb devolució) o «corrección de error en la factura» (sense). Canvia'l si cal.
 8. Prem «Crear rectificativa».
 
 [FOTO id=rectificativa-formulari ruta=/estancies/[id] descripcio="Requadre Factura rectificativa amb la factura original triada, la devolució marcada, l'import i el motiu" marques="Factura rectificativa|Rectifica la factura:|Import de la reducció (€):|Motiu:|Crear rectificativa"]
@@ -892,7 +895,7 @@ Caixa «Facturació» de l'estada, botó «Factura rectificativa».
 **Què passa després / d'on surten les dades**
 - A «Facturació» surt amb el text «Factura rectificativa» i l'estat «Devolta». A la pàgina «Facturació» porta l'etiqueta «Devolució».
 - Les devolucions marcades queden enganxades a la rectificativa i ja no surten com a «a compte».
-- **Balanç:** **no canvia res**. La devolució ja havia restat l'ingrés quan la vas registrar. La rectificativa és només el paper.
+- **Balanç:** **no canvia res**. Si has tornat diners, la devolució ja havia restat l'ingrés quan la vas registrar; si és per corregir un error, no s'ha mogut cap diner. La rectificativa és només el paper.
 - **Llibre d'IVA:** surt amb import negatiu, **just després** de la factura que rectifica (si és del mateix trimestre), i el client amb «(RECTIFICA 26001)». La base i l'IVA també surten en negatiu.
 - **Veri*Factu:** ara mateix no genera cap registre (Veri*Factu està desactivat).
 
@@ -905,7 +908,7 @@ Caixa «Facturació» de l'estada, botó «Factura rectificativa».
 - O bé elimina-la: les devolucions tornen a quedar lliures i pots tornar-la a fer.
 
 **Compte!**
-- Sense una devolució registrada, el botó no surt. No es pot fer una rectificativa «en blanc».
+- Sense devolució, la rectificativa **no mou cap diner**. Si l'hoste t'havia pagat de més i li tornes la diferència, apunta-ho amb «Tornar diners» (així el Balanç queda bé).
 - No es pot rectificar una altra rectificativa ni un document de dipòsit.
 - La **data** de la rectificativa és la del dia que la crees (la data d'expedició). Per això entra al llibre d'IVA del **trimestre en què la fas**, encara que l'estada sigui d'un trimestre anterior. Si l'has de canviar, fes-ho a la impressió (casella «Data») i prem «Desar canvis».
 - La sèrie R no reaprofita números: si n'esborres una del mig, quedarà un forat.
@@ -1474,7 +1477,7 @@ No. Té base, IVA i total a zero als comptes. Al llibre d'IVA l'import va a la c
 No. Fes «Fiscal de simplificades». Les simplificades es conserven i el llibre d'IVA no duplica l'IVA.
 
 **10. Per què el botó «Factura rectificativa» no em surt?**
-Perquè només surt quan hi ha una **devolució** registrada (un pagament negatiu sense factura) i una factura positiva per rectificar. Registra primer la devolució: «Ha marxat» → «Torno diners» si marxa abans, o «Pagaments i fiances» → «Tornar diners» si no marxa.
+Surt sempre que l'estada té alguna factura positiva que no sigui de dipòsit. Si no et surt, és que encara no hi ha cap factura (o només de dipòsit), o que la de l'estada ja és una rectificativa. Si has tornat diners, apunta-ho abans: «Ha marxat» → «Torno diners» si marxa abans, o «Pagaments i fiances» → «Tornar diners» si no marxa.
 
 **11. Per què la rectificativa no segueix el número del contracte (26001.1)?**
 Perquè la llei (RD 1619/2012, art. 6.1.a) obliga a fer les rectificatives en una sèrie pròpia. Per això són R26-001, R26-002…

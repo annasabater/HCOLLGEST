@@ -166,7 +166,9 @@ export function FacturaPanel({
   // Una rectificativa només pot rectificar una factura positiva (no una altra
   // rectificativa ni un document de dipòsit).
   const facturesRectificables = factures.filter((f) => Number(f.total) > 0 && !f.esDiposit);
-  const potRectificar = facturesRectificables.length > 0 && devolucions.length > 0;
+  // Surt sempre que hi hagi una factura per rectificar: amb devolució (has tornat
+  // diners) o sense (per corregir un error de la factura).
+  const potRectificar = facturesRectificables.length > 0;
   // Simplificades que encara NO tenen factura fiscal vinculada i són positives
   // (candidates a agrupar en una factura fiscal quan l'hoste la demana).
   const simplesDisponibles = facturesSimples.filter((f) => !f.fiscalNum && Number(f.total) > 0);
@@ -211,7 +213,8 @@ export function FacturaPanel({
     setRectFacturaId(orig?.id ?? '');
     setSelDevolucions(new Set(devolucions.map((p) => p.id)));
     setRectImport(totalDevolucions ? totalDevolucions.toFixed(2) : '');
-    setRectMotiu('reducción de estancia');
+    // Sense devolució, és per corregir un error de la factura.
+    setRectMotiu(devolucions.length > 0 ? 'reducción de estancia' : 'corrección de error en la factura');
     setRectOpen(true);
   }
 
@@ -220,6 +223,11 @@ export function FacturaPanel({
     const imp = Number(rectImport.replace(',', '.'));
     if (!rectFacturaId) { setRectError('Tria la factura que es rectifica.'); return; }
     if (!imp || imp <= 0) { setRectError("Indica l'import de la reducció (positiu)."); return; }
+    const original = facturesRectificables.find((f) => f.id === rectFacturaId);
+    if (original && imp > Number(original.total) + 0.005) {
+      setRectError(`La reducció no pot ser més gran que la factura (${formatEur(Number(original.total))}).`);
+      return;
+    }
     setRectBusy(true);
     setRectError(null);
     try {
@@ -950,12 +958,21 @@ export function FacturaPanel({
       ) : rectOpen ? (
         <form onSubmit={crearRectificativa} className="space-y-3 rounded-lg border border-amber-300 bg-amber-50/40 p-3">
           <p className="text-sm font-semibold text-slate-800">Factura rectificativa</p>
-          <p className="text-xs text-slate-500">
-            S&apos;ha detectat una devolució de <strong>{formatEur(totalDevolucions)}</strong>. Es crearà una
-            factura rectificativa amb import <strong>negatiu</strong> que redueix la factura original, amb
-            numeració pròpia (<code>R{String(new Date().getFullYear() % 100).padStart(2, '0')}-001</code>,{' '}
-            <code>-002</code>…). No es torna a comptar cap ingrés (la devolució ja està registrada).
-          </p>
+          {devolucions.length > 0 ? (
+            <p className="text-xs text-slate-500">
+              S&apos;ha detectat una devolució de <strong>{formatEur(totalDevolucions)}</strong>. Es crearà una
+              factura rectificativa amb import <strong>negatiu</strong> que redueix la factura original, amb
+              numeració pròpia (<code>R{String(new Date().getFullYear() % 100).padStart(2, '0')}-001</code>,{' '}
+              <code>-002</code>…). No es torna a comptar cap ingrés (la devolució ja està registrada).
+            </p>
+          ) : (
+            <p className="text-xs text-slate-600">
+              No hi ha cap devolució apuntada: aquesta rectificativa és per <strong>corregir un error</strong> de la
+              factura (rebaixa l&apos;import, en <strong>negatiu</strong>, amb numeració pròpia{' '}
+              <code>R{String(new Date().getFullYear() % 100).padStart(2, '0')}-001</code>…). No mou cap diner. Si li has
+              tornat diners, apunta-ho abans a «Pagaments i fiances» → «Tornar diners».
+            </p>
+          )}
           <label className="flex flex-wrap items-center gap-2 text-sm">
             <span className="text-xs font-medium text-slate-500">Rectifica la factura:</span>
             <Select
@@ -1155,7 +1172,12 @@ export function FacturaPanel({
             </Button>
           )}
           {potRectificar && (
-            <Button variant="outline" size="sm" onClick={obrirRectificativa} title="S'han retornat diners: crea una factura de reducció">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={obrirRectificativa}
+              title="Rebaixa una factura: perquè has tornat diners o per corregir un error"
+            >
               <Undo2 className="h-4 w-4" /> Factura rectificativa
             </Button>
           )}
