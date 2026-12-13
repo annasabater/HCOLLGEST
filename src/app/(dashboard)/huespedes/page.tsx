@@ -12,6 +12,7 @@ import { AutoSubmitCheckbox } from '@/components/ui/auto-submit-checkbox';
 import { TIPUS_DOCUMENT_LABELS } from '@/lib/validation/enums';
 import { cn } from '@/lib/utils';
 import { nomPropi } from '@/lib/nom-propi';
+import { estatClient, TEXT_CLIENT, type EstatClient } from '@/lib/estat-estada';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,14 +21,8 @@ export const dynamic = 'force-dynamic';
 //  verd = hi és ara (només oficial) · taronja = hi és amb fiança ·
 //  partit (verd/taronja) = paga part oficial i part amb fiança ·
 //  turquesa = hi és amb dipòsit (documentat, `esDiposit`; NO és una fiança) · gris = no hi és.
-type EstatClient = 'verd' | 'taronja' | 'mixt' | 'turquesa' | 'fora';
-
-const ESTAT_TEXT: Record<Exclude<EstatClient, 'fora'>, string> = {
-  verd: 'Hi és',
-  taronja: 'Hi és amb fiança',
-  mixt: 'Hi és · part amb fiança',
-  turquesa: 'Hi és amb dipòsit',
-};
+// La lògica és a `lib/estat-estada.ts` (la mateixa a la fitxa del client).
+const ESTAT_TEXT = TEXT_CLIENT;
 const ESTAT_COLOR: Record<Exclude<EstatClient, 'fora'>, string> = {
   verd: 'text-emerald-700',
   taronja: 'text-amber-700',
@@ -224,19 +219,9 @@ export default async function HuespedesPage({
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {huespedes.map((h) => {
-            const estaAra = h.estancies.length > 0;
-            const teFianca = h.estancies.some((ev) => ev.estancia.diposits.some((d) => !d.esDiposit));
-            const teDiposit = h.estancies.some((ev) => ev.estancia.diposits.some((d) => d.esDiposit && d.estat === 'EN_CUSTODIA'));
-            const teOficial = h.estancies.some((ev) => ev.estancia.cobraments.length > 0);
-            const estat: EstatClient = !estaAra
-              ? 'fora'
-              : teFianca && teOficial
-              ? 'mixt'
-              : teFianca
-              ? 'taronja'
-              : teDiposit
-              ? 'turquesa'
-              : 'verd';
+            const estat: EstatClient = estatClient(
+              h.estancies.map((ev) => ({ diposits: ev.estancia.diposits, teCobraments: ev.estancia.cobraments.length > 0 })),
+            );
             const hab = h.estancies.find((ev) => ev.estancia.habitacio)?.estancia.habitacio?.nom;
             const ultima = ultimes.get(h.id);
             // Sempre igual: «Martín Infante Guanumen» (encara que estigui desat en majúscules).

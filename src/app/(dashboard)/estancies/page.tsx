@@ -11,6 +11,7 @@ import { ImprimirEstades } from '@/components/estancia/imprimir-estades';
 import { getSessionUser } from '@/lib/auth/session';
 import { teVistaRestringida } from '@/lib/auth/restriccions';
 import { ROLES_WRITE } from '@/lib/auth/rbac';
+import { colorEstada, estatEfectiu as estatEfectiuDe, toEstada } from '@/lib/estat-estada';
 import { formatDate } from '@/lib/utils';
 import { ESTAT_ENVIAMENT_LABELS } from '@/lib/validation/enums';
 import type { EstatEnviament, EstatEstancia, Prisma } from '@prisma/client';
@@ -245,35 +246,13 @@ export default async function EstanciesPage({
               .filter((v) => v.huespedId !== titularRow?.huespedId && v.huesped)
               .map((v) => `${v.huesped!.nom} ${v.huesped!.cognom1}${v.huesped!.cognom2 ? ` ${v.huesped!.cognom2}` : ''}`);
             const env = e.enviaments[0];
-            // Hi és ara: ha entrat (entrada ja passada) i encara no ha marxat (sortida
-            // futura o SENSE sortida —estada oberta—), i no està cancel·lada.
-            const estaAra =
-              e.estat !== 'CANCELLADA' &&
-              !!e.dataEntrada && e.dataEntrada <= now &&
-              (!e.dataSortida || e.dataSortida > now);
-            // Si en té de les dues, mana la fiança.
-            const teFianca = e.diposits.some((d) => !d.esDiposit);
-            const teDiposit = e.diposits.some((d) => d.esDiposit);
-            const estatColor: EstatEstada = estaAra ? (teFianca ? 'taronja' : teDiposit ? 'turquesa' : 'verd') : 'vermell';
-            // Estat EFECTIU (per dates): un tram EN_CURS amb la sortida ja passada
-            // en realitat ha finalitzat; i un amb l'entrada encara futura (p. ex. una
-            // ampliació que arrenca més endavant) és, ara mateix, una reserva.
-            const estatEfectiu: EstatEstancia =
-              e.estat === 'EN_CURS' && !!e.dataSortida && e.dataSortida <= now
-                ? 'FINALITZADA'
-                : e.estat === 'EN_CURS' && !!e.dataEntrada && e.dataEntrada > now
-                  ? 'RESERVA'
-                  : e.estat;
+            // Estat i color: la mateixa lògica que Clients i la fitxa (`lib/estat-estada.ts`):
+            // verd hi és · turquesa amb dipòsit · taronja amb fiança (mana) · vermell no hi és;
+            // estat EFECTIU per dates (EN_CURS ja sortida → Finalitzada; entrada futura → Reserva).
+            const estatColor: EstatEstada = colorEstada(e, now);
+            const estatEfectiu: EstatEstancia = estatEfectiuDe(e, now);
             const cfg = ESTAT_CONFIG[estatEfectiu];
-            // Color del badge coordinat amb l'avatar: verd hi és · taronja amb fiança ·
-            // vermell no hi és (reserva futura en blau, cancel·lada en neutre).
-            const badgeTone: 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'custodia' =
-              estatEfectiu === 'RESERVA' ? 'info'
-              : estatEfectiu === 'CANCELLADA' ? 'neutral'
-              : estatColor === 'verd' ? 'success'
-              : estatColor === 'taronja' ? 'warning'
-              : estatColor === 'turquesa' ? 'custodia'
-              : 'danger';
+            const badgeTone = toEstada(estatEfectiu, estatColor);
             // Cobrament pendent (lila): en Reserva/En curs amb algun cobrament previst
             // sense pagar. No es marca si ja ha finalitzat o s'ha cancel·lat.
             const teCobramentPendent =

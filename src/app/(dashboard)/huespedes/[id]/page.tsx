@@ -18,6 +18,7 @@ import { EliminarEstada } from '@/components/estancia/eliminar-estada';
 import { formatDate } from '@/lib/utils';
 import { nights } from '@/lib/dates';
 import { TIPUS_DOCUMENT_LABELS } from '@/lib/validation/enums';
+import { colorEstada, estatClient, estatEfectiu, ETIQUETA_ESTAT, hiEsAra, TEXT_CLIENT, toEstada } from '@/lib/estat-estada';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,6 +38,10 @@ export default async function HuespedDetailPage({ params }: { params: Promise<{ 
             include: {
               enviaments: { select: { estat: true } },
               factures: { where: { deletedAt: null }, select: { id: true } },
+              // Per a l'estat i el color, com a Estades i Clients (dipòsit ≠ fiança).
+              diposits: { select: { esDiposit: true, estat: true } },
+              cobraments: { select: { id: true }, take: 1 },
+              habitacio: { select: { nom: true } },
             },
           },
         },
@@ -63,6 +68,13 @@ export default async function HuespedDetailPage({ params }: { params: Promise<{ 
   const nitsAcumulades = estancies.reduce((a, e) => a + (e.dataEntrada && e.dataSortida ? nights(e.dataEntrada, e.dataSortida) : 0), 0);
   const dates = estancies.map((e) => e.dataEntrada).filter(Boolean).sort((a, b) => a!.getTime() - b!.getTime());
   const noAcollir = huesped.anotacions.some((a) => a.noAcollir);
+
+  // Estat d'ara (com a la targeta de Clients) i de cada estada (com a la llista d'Estades).
+  const now = new Date();
+  const ara = estancies.filter((e) => hiEsAra(e, now));
+  const estatAra = estatClient(ara.map((e) => ({ diposits: e.diposits, teCobraments: e.cobraments.length > 0 })));
+  const habAra = ara.find((e) => e.habitacio)?.habitacio?.nom;
+  const custodia = (e: (typeof estancies)[number]) => ({ ...e, diposits: e.diposits.filter((d) => d.estat === 'EN_CUSTODIA') });
 
   const stats = [
     { label: 'Estades', value: estancies.length, icon: BedDouble },
@@ -112,6 +124,25 @@ export default async function HuespedDetailPage({ params }: { params: Promise<{ 
           </div>
         }
       />
+
+      {estatAra !== 'fora' && (
+        <div
+          className={`relative mb-4 flex flex-wrap items-center gap-2 border border-l-4 px-4 py-2.5 text-[13px] font-bold uppercase tracking-[0.12em] ${
+            estatAra === 'taronja'
+              ? 'border-amber-200 border-l-amber-500 bg-amber-50 text-amber-800'
+              : estatAra === 'turquesa'
+                ? 'border-teal-200 border-l-teal-500 bg-teal-50 text-teal-800'
+                : 'border-emerald-200 border-l-emerald-500 bg-emerald-50 text-emerald-800'
+          }`}
+        >
+          {/* Part oficial i part amb fiança: ratlla meitat verda, meitat taronja (com a Clients). */}
+          {estatAra === 'mixt' && (
+            <span aria-hidden="true" className="absolute -left-1 inset-y-[-1px] w-1" style={{ background: 'linear-gradient(#16a34a 0 50%, #d97706 50% 100%)' }} />
+          )}
+          {TEXT_CLIENT[estatAra]}
+          {habAra ? ` · Hab. ${habAra}` : ''}
+        </div>
+      )}
 
       {noAcollir && (
         <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -189,6 +220,7 @@ export default async function HuespedDetailPage({ params }: { params: Promise<{ 
                       <Th>Entrada</Th>
                       <Th>Sortida</Th>
                       <Th>Nits</Th>
+                      <Th>Estat</Th>
                       {canEdit && <Th>Accions</Th>}
                     </tr>
                   </Thead>
@@ -203,6 +235,23 @@ export default async function HuespedDetailPage({ params }: { params: Promise<{ 
                         <Td>{formatDate(e.dataEntrada)}</Td>
                         <Td>{formatDate(e.dataSortida)}</Td>
                         <Td>{e.dataEntrada && e.dataSortida ? nights(e.dataEntrada, e.dataSortida) : '—'}</Td>
+                        <Td>
+                          {(() => {
+                            const ef = estatEfectiu(e, now);
+                            const color = colorEstada(custodia(e), now);
+                            return (
+                              <span className="inline-flex flex-wrap items-center gap-1.5">
+                                <Badge tone={toEstada(ef, color)}>{ETIQUETA_ESTAT[ef]}</Badge>
+                                {ef === 'EN_CURS' && color === 'turquesa' && (
+                                  <span className="rounded-full border border-teal-300 bg-white px-2 py-0.5 text-[11px] font-medium text-teal-800">Dipòsit</span>
+                                )}
+                                {ef === 'EN_CURS' && color === 'taronja' && (
+                                  <span className="rounded-full border border-amber-300 bg-white px-2 py-0.5 text-[11px] font-medium text-amber-800">Fiança</span>
+                                )}
+                              </span>
+                            );
+                          })()}
+                        </Td>
                         {canEdit && (
                           <Td>
                             <EliminarEstada
