@@ -18,24 +18,28 @@ export const dynamic = 'force-dynamic';
 // L'estat de cada client surt escrit a la targeta i amb una ratlla de color a
 // l'esquerra (com es paga l'estada d'ara):
 //  verd = hi és ara (només oficial) · taronja = hi és amb fiança ·
-//  partit (verd/taronja) = paga part oficial i part amb fiança · gris = no hi és.
-type EstatClient = 'verd' | 'taronja' | 'mixt' | 'fora';
+//  partit (verd/taronja) = paga part oficial i part amb fiança ·
+//  turquesa = hi és amb dipòsit (documentat, `esDiposit`; NO és una fiança) · gris = no hi és.
+type EstatClient = 'verd' | 'taronja' | 'mixt' | 'turquesa' | 'fora';
 
 const ESTAT_TEXT: Record<Exclude<EstatClient, 'fora'>, string> = {
   verd: 'Hi és',
   taronja: 'Hi és amb fiança',
   mixt: 'Hi és · part amb fiança',
+  turquesa: 'Hi és amb dipòsit',
 };
 const ESTAT_COLOR: Record<Exclude<EstatClient, 'fora'>, string> = {
   verd: 'text-emerald-700',
   taronja: 'text-amber-700',
   mixt: 'text-emerald-700',
+  turquesa: 'text-teal-700',
 };
 // La ratlla de l'esquerra (la mixta, meitat verda i meitat taronja).
 const RATLLA: Record<EstatClient, string | undefined> = {
   verd: 'inset 3px 0 0 #16a34a',
   taronja: 'inset 3px 0 0 #d97706',
   mixt: undefined,
+  turquesa: 'inset 3px 0 0 #14b8a6',
   fora: undefined,
 };
 
@@ -109,8 +113,8 @@ export default async function HuespedesPage({
       anotacions: { where: { noAcollir: true, deletedAt: null }, select: { id: true }, take: 1 },
       animals: { where: { deletedAt: null }, select: { id: true }, take: 1 },
       // Estades que cobreixen AVUI (per pintar l'estat). El color depèn de com es
-      // paga aquesta estada: si té alguna fiança/dipòsit (→ taronja) i/o algun
-      // cobrament oficial (→ verd). Amb les dues coses, avatar partit.
+      // paga aquesta estada: si té alguna fiança (→ taronja) i/o algun cobrament
+      // oficial (→ verd); amb les dues coses, ratlla partida. Un dipòsit (no fiança) → turquesa.
       estancies: {
         where: {
           estancia: { deletedAt: null, estat: { not: 'CANCELLADA' }, dataEntrada: { lte: now }, dataSortida: { gt: now } },
@@ -119,7 +123,8 @@ export default async function HuespedesPage({
           estancia: {
             select: {
               habitacio: { select: { nom: true } },
-              diposits: { select: { id: true }, take: 1 },
+              // Fiança i dipòsit es pinten diferent (com a Estades).
+              diposits: { select: { esDiposit: true, estat: true } },
               cobraments: { select: { id: true }, take: 1 },
             },
           },
@@ -220,7 +225,8 @@ export default async function HuespedesPage({
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {huespedes.map((h) => {
             const estaAra = h.estancies.length > 0;
-            const teFianca = h.estancies.some((ev) => ev.estancia.diposits.length > 0);
+            const teFianca = h.estancies.some((ev) => ev.estancia.diposits.some((d) => !d.esDiposit));
+            const teDiposit = h.estancies.some((ev) => ev.estancia.diposits.some((d) => d.esDiposit && d.estat === 'EN_CUSTODIA'));
             const teOficial = h.estancies.some((ev) => ev.estancia.cobraments.length > 0);
             const estat: EstatClient = !estaAra
               ? 'fora'
@@ -228,6 +234,8 @@ export default async function HuespedesPage({
               ? 'mixt'
               : teFianca
               ? 'taronja'
+              : teDiposit
+              ? 'turquesa'
               : 'verd';
             const hab = h.estancies.find((ev) => ev.estancia.habitacio)?.estancia.habitacio?.nom;
             const ultima = ultimes.get(h.id);
