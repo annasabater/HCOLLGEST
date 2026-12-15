@@ -6,7 +6,8 @@ import { Undo2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/input';
 import { ApiError, postJSON } from '@/lib/api';
-import { formatDate, formatEur } from '@/lib/utils';
+import { formatEur } from '@/lib/utils';
+import { toISODate } from '@/lib/dates';
 import { METODE_COBRAMENT_LABELS, metodeCobramentValues } from '@/lib/validation/enums';
 
 /**
@@ -26,15 +27,11 @@ export function TornarDiners({
   const [importVal, setImportVal] = useState('');
   const [metode, setMetode] = useState<string>('EFECTIU');
   const [motiu, setMotiu] = useState('canvi de dates de l’estada');
+  const [dia, setDia] = useState(() => toISODate(new Date()));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const net = pagaments.reduce((a, p) => a + p.import, 0);
-  const darrer = pagaments
-    .filter((p) => p.import > 0)
-    .map((p) => p.data)
-    .sort()
-    .at(-1);
   const valor = Number(importVal.replace(',', '.'));
   const massa = valor > net + 0.005;
 
@@ -45,7 +42,7 @@ export function TornarDiners({
     setBusy(true);
     setError(null);
     try {
-      await postJSON(`/api/estancies/${estanciaId}/devolucio`, { import: valor, metode, motiu });
+      await postJSON(`/api/estancies/${estanciaId}/devolucio`, { import: valor, metode, motiu, data: dia });
       setObert(false);
       setImportVal('');
       router.refresh();
@@ -63,6 +60,7 @@ export function TornarDiners({
         variant="outline"
         onClick={() => {
           setError(null);
+          setDia(toISODate(new Date()));
           setObert(true);
         }}
         title="Li tornes diners sense que hagi marxat (p. ex. entra més tard). Si marxa abans, fes «Ha marxat»."
@@ -101,6 +99,10 @@ export function TornarDiners({
             ))}
           </Select>
         </label>
+        <label className="grid gap-1 text-xs font-medium text-slate-600">
+          Dia que li tornes
+          <Input type="date" className="h-9 w-40" value={dia} onChange={(e) => setDia(e.target.value)} />
+        </label>
         <label className="grid min-w-48 flex-1 gap-1 text-xs font-medium text-slate-600">
           Motiu
           <Input className="h-9" value={motiu} onChange={(e) => setMotiu(e.target.value)} maxLength={200} />
@@ -108,12 +110,12 @@ export function TornarDiners({
       </div>
       {massa && <p className="text-xs text-red-600">No pots tornar més del que ha pagat ({formatEur(net)}).</p>}
       <p className="text-xs text-slate-500">
-        Es desa com a pagament negatiu{darrer ? ` amb la data de l’últim pagament (${formatDate(darrer)})` : ''}, perquè
-        l’ingrés d’aquell mes quedi net. Després, a «Facturació», fes «Factura rectificativa».
+        Es desa com a pagament negatiu amb el dia que li tornes. Al balanç per mesos es reparteix igual que el pagament,
+        així cada mes queda net. Després, a «Facturació», fes «Factura rectificativa».
       </p>
       {error && <p className="text-sm text-red-600">{error}</p>}
       <div className="flex gap-2">
-        <Button type="submit" size="sm" disabled={busy || !(valor > 0) || massa}>
+        <Button type="submit" size="sm" disabled={busy || !(valor > 0) || massa || !dia}>
           {busy ? 'Desant…' : 'Desar devolució'}
         </Button>
         <Button type="button" size="sm" variant="ghost" onClick={() => setObert(false)}>

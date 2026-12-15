@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { efecteAlBalanc, nitsPerMes, ocupaMesDunMes, periodesCoberts, resumNitsPerMes } from './repartiment';
+import { efecteAlBalanc, nitsPerMes, ocupaMesDunMes, periodesCoberts, repartimentDevolucio, resumNitsPerMes } from './repartiment';
 
 describe('periodesCoberts', () => {
   // 15/10 → 15/12: 61 nits (17 oct, 30 nov, 14 des) a 10 €/nit = 610 €.
@@ -92,5 +92,38 @@ describe('resumNitsPerMes', () => {
   it('text curt per a la llista', () => {
     expect(resumNitsPerMes('2026-10-25', '2026-11-25')).toBe('oct 7 nits · nov 24 nits');
     expect(resumNitsPerMes('2026-10-31', '2026-11-02')).toBe('oct 1 nit · nov 1 nit');
+  });
+});
+
+describe('repartimentDevolucio', () => {
+  const d = (s: string) => new Date(`${s}T00:00:00Z`);
+  const pag = {
+    import: 245,
+    periodes: [
+      { dataInici: d('2026-12-17'), dataFi: d('2026-12-31'), import: 118.55 },
+      { dataInici: d('2027-01-01'), dataFi: d('2027-01-16'), import: 126.45 },
+    ],
+  };
+
+  it('una devolució de tot el pagament deixa cada mes a zero', () => {
+    const r = repartimentDevolucio(-245, [pag]);
+    expect(r.resta).toBe(0);
+    expect(r.trossos.map((t) => t.import)).toEqual([-118.55, -126.45]);
+  });
+
+  it('una devolució parcial es reparteix en proporció', () => {
+    const r = repartimentDevolucio(-122.5, [pag]);
+    expect(r.trossos[0]!.import).toBeCloseTo(-59.275, 3);
+    expect(r.trossos[1]!.import).toBeCloseTo(-63.225, 3);
+    expect(r.resta).toBe(0);
+  });
+
+  it('sense pagaments repartits, compta tota pel dia (com abans)', () => {
+    expect(repartimentDevolucio(-100, [{ import: 100, periodes: [] }])).toEqual({ trossos: [], resta: -100 });
+  });
+
+  it('si torna més del que hi ha repartit, la resta va pel dia', () => {
+    const r = repartimentDevolucio(-300, [pag]);
+    expect(r.resta).toBeCloseTo(-55, 5);
   });
 });

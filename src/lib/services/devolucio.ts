@@ -4,8 +4,9 @@
  * NEGATIU de l'estada —igual que la de «Ha marxat» → «Torno diners»— i així a
  * «Facturació» surt «Factura rectificativa».
  *
- * Es data el dia de l'últim pagament de l'estada (com la de la sortida
- * anticipada): al balanç es resta del mateix període i l'ingrés queda net.
+ * Es data el dia que es tornen els diners (per defecte avui; es pot triar). Al
+ * balanç per dies es reparteix igual que els pagaments que corregeix
+ * (`repartimentDevolucio`), així els mesos queden nets sigui quina sigui la data.
  */
 import 'server-only';
 import { z } from 'zod';
@@ -20,6 +21,8 @@ export const DevolucioSchema = z.object({
   import: z.coerce.number().positive('Indica quant tornes'),
   metode: z.enum(metodeCobramentValues),
   motiu: z.preprocess((v) => (typeof v === 'string' && v.trim() === '' ? undefined : v), z.string().trim().max(200).optional()),
+  /** Dia que es tornen els diners (YYYY-MM-DD). Per defecte, avui. */
+  data: z.preprocess((v) => (v === '' || v == null ? undefined : v), z.coerce.date().optional()),
 });
 
 export async function registraDevolucio(
@@ -34,15 +37,14 @@ export async function registraDevolucio(
     if (!est) throw new DevolucioError('Estada no trobada');
     const cobs = await tx.cobrament.findMany({
       where: { estanciaId },
-      select: { import: true, data: true },
-      orderBy: { data: 'desc' },
+      select: { import: true },
     });
     const net = cobs.reduce((a, c) => a + Number(c.import), 0);
     // No es pot tornar més del que ha pagat (net de devolucions anteriors).
     if (input.import > net + 0.005) {
       throw new DevolucioError(`No pots tornar més del que ha pagat (${net.toFixed(2).replace('.', ',')} €).`);
     }
-    const darrerPagament = cobs.find((c) => Number(c.import) > 0)?.data ?? new Date();
+    const dia = input.data ?? new Date();
     const c = await tx.cobrament.create({
       data: {
         estanciaId,
@@ -50,7 +52,7 @@ export async function registraDevolucio(
         descripcio: input.motiu ? `Devolució: ${input.motiu}` : 'Devolució',
         metode: input.metode,
         import: -input.import,
-        data: darrerPagament,
+        data: dia,
       },
     });
     await audit(
@@ -64,6 +66,6 @@ export async function registraDevolucio(
       },
       tx,
     );
-    return { id: c.id, data: darrerPagament.toISOString() };
+    return { id: c.id, data: dia.toISOString() };
   });
 }

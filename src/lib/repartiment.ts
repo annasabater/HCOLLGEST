@@ -127,3 +127,32 @@ export function efecteAlBalanc(
     .filter((e) => Math.abs(e.ara - e.despres) >= 0.01)
     .sort((a, b) => a.mes.localeCompare(b.mes));
 }
+
+/** Un tros d'un pagament repartit per nits (CobramentPeriode). */
+export interface TrosRepartit {
+  dataInici: Date;
+  dataFi: Date;
+  import: number;
+}
+
+/**
+ * Devolució (cobrament NEGATIU sense repartiment) al balanç per dies: es reparteix
+ * igual que els pagaments que corregeix —els repartits de la mateixa estada fets
+ * ABANS que la devolució—, en proporció. Així una devolució de tot el pagament
+ * deixa cada mes a zero (no resta tot d'un mes i deixa l'ingrés a l'altre).
+ * Torna els trossos (negatius) i el que no es pot repartir (`resta`, negatiu), que
+ * compta pel dia de la devolució com fins ara.
+ */
+export function repartimentDevolucio(
+  devolucio: number,
+  pagaments: { import: number; periodes: TrosRepartit[] }[],
+): { trossos: TrosRepartit[]; resta: number } {
+  const repartits = pagaments.filter((p) => p.import > 0 && p.periodes.length > 0);
+  const base = repartits.reduce((a, p) => a + p.import, 0);
+  if (devolucio >= 0 || base <= 0) return { trossos: [], resta: devolucio };
+  const f = Math.min(1, -devolucio / base);
+  const trossos = repartits.flatMap((p) => p.periodes.map((t) => ({ ...t, import: -t.import * f })));
+  const repartit = trossos.reduce((a, t) => a + t.import, 0);
+  const resta = devolucio - repartit;
+  return { trossos, resta: Math.abs(resta) < 0.005 ? 0 : resta };
+}

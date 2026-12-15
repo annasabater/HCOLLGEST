@@ -211,6 +211,9 @@ export function PagamentsPanel({
   const [editPagData, setEditPagData] = useState('');
   const [editPagObservacions, setEditPagObservacions] = useState('');
   const [editPagBusy, setEditPagBusy] = useState(false);
+  // Pagaments ja facturats: només se'n pot canviar la data (la factura no es toca).
+  const [editDataId, setEditDataId] = useState<string | null>(null);
+  const [editDataValor, setEditDataValor] = useState('');
 
   // Edit fiança inline
   const [editFiancaId, setEditFiancaId] = useState<string | null>(null);
@@ -263,6 +266,19 @@ export function PagamentsPanel({
         observacions: editPagObservacions.trim(),
       });
       setEditPagId(null);
+      router.refresh();
+    } catch (err) {
+      alert(err instanceof ApiError ? err.message : 'Error desant');
+    } finally {
+      setEditPagBusy(false);
+    }
+  }
+
+  async function desarData(id: string) {
+    setEditPagBusy(true);
+    try {
+      await patchJSON(`/api/cobraments/${id}`, { data: editDataValor });
+      setEditDataId(null);
       router.refresh();
     } catch (err) {
       alert(err instanceof ApiError ? err.message : 'Error desant');
@@ -746,9 +762,36 @@ export function PagamentsPanel({
           {facturats.map((p) => (
             <div key={p.id} className="rounded-lg px-3 py-1.5 text-sm text-slate-500">
               <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-2">
+                <span className="flex flex-wrap items-center gap-2">
                   <TipusPill tipus="PAGAMENT" />
-                  {formatEur(p.import)} · {METODE_COBRAMENT_LABELS[p.metode]} · {formatDate(p.data)}
+                  {formatEur(p.import)} · {METODE_COBRAMENT_LABELS[p.metode]} ·{' '}
+                  {editDataId === p.id ? (
+                    <>
+                      <Input type="date" className="h-8 w-40" value={editDataValor} onChange={(e) => setEditDataValor(e.target.value)} />
+                      <Button type="button" size="sm" onClick={() => desarData(p.id)} disabled={editPagBusy || !editDataValor}>
+                        <Check className="h-4 w-4" /> Desar
+                      </Button>
+                      <Button type="button" size="sm" variant="ghost" onClick={() => setEditDataId(null)}>
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      {formatDate(p.data)}
+                      <button
+                        type="button"
+                        className="p-1 touch-manipulation text-slate-400 hover:text-brand-600"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setEditDataId(p.id);
+                          setEditDataValor(p.data.slice(0, 10));
+                        }}
+                        title="Canviar la data (la factura no es toca)"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                    </>
+                  )}
                 </span>
                 {p.facturaId && (
                   <a href={`/imprimir/factura-simple/${p.facturaId}`} target="_blank" rel="noopener noreferrer">

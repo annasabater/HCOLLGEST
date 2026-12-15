@@ -11,6 +11,7 @@ import { habitacioLlibre } from '../habitacio-llibre';
 import { generarDespesesVencudes } from './serveis-recurrents';
 import { idsAmbContinuacio } from './continuacions';
 import { indicadorsHostal } from '../indicadors-hostal';
+import { repartimentDevolucio } from '../repartiment';
 
 export interface FinanceOpts {
   /**
@@ -113,7 +114,8 @@ async function cobramentsEfectius(start: Date, end: Date, opts?: FinanceOpts): P
       AND: [
         {
           OR: [
-            { periodes: { none: {} }, data: { gte: start, lte: end } },
+            // Les devolucions sense repartiment van a part (a sota).
+            { periodes: { none: {} }, import: { gte: 0 }, data: { gte: start, lte: end } },
             { periodes: { some: { dataInici: { lte: end }, dataFi: { gte: start } } } },
           ],
         },
@@ -121,8 +123,9 @@ async function cobramentsEfectius(start: Date, end: Date, opts?: FinanceOpts): P
     },
     select: { import: true, metode: true, concepte: true, data: true, periodes: { select: { dataInici: true, dataFi: true, import: true } }, estancia: titularSelDash },
   });
+  const devolucions = await devolucionsPerDies(start, end, opts);
   return rows
-    .map((c) => {
+    .map((c): EfectiuRow => {
       const part =
         c.periodes.length > 0
           ? c.periodes.filter((p) => p.dataInici <= end && p.dataFi >= start).reduce((a, p) => a + Number(p.import), 0)
@@ -142,7 +145,68 @@ async function cobramentsEfectius(start: Date, end: Date, opts?: FinanceOpts): P
         estancia: c.estancia,
       };
     })
+    .concat(devolucions)
     .filter((c) => c.import !== 0);
+}
+
+/**
+ * Balanç per dies: les devolucions (cobraments negatius sense repartiment) es
+ * reparteixen igual que els pagaments repartits de l'estada que corregeixen
+ * (`repartimentDevolucio`). Sense pagaments repartits, compten pel dia, com abans.
+ */
+async function devolucionsPerDies(start: Date, end: Date, opts?: FinanceOpts): Promise<EfectiuRow[]> {
+  const solapa = { dataInici: { lte: end }, dataFi: { gte: start } };
+  const facturaViva = { OR: [{ facturaId: null }, { factura: { deletedAt: null } }] };
+  const negs = await prisma.cobrament.findMany({
+    where: {
+      estancia: { deletedAt: null },
+      ...facturaViva,
+      ...metodeFiltre(opts),
+      import: { lt: 0 },
+      periodes: { none: {} },
+      AND: [
+        {
+          OR: [
+            { data: { gte: start, lte: end } },
+            { estancia: { cobraments: { some: { import: { gt: 0 }, periodes: { some: solapa } } } } },
+          ],
+        },
+      ],
+    },
+    select: { import: true, metode: true, concepte: true, data: true, createdAt: true, estanciaId: true, estancia: titularSelDash },
+  });
+  if (!negs.length) return [];
+  const positius = await prisma.cobrament.findMany({
+    where: { estanciaId: { in: [...new Set(negs.map((n) => n.estanciaId))] }, ...facturaViva, import: { gt: 0 }, periodes: { some: {} } },
+    select: { estanciaId: true, import: true, createdAt: true, periodes: { select: { dataInici: true, dataFi: true, import: true } } },
+  });
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const out: EfectiuRow[] = [];
+  for (const n of negs) {
+    const total = Number(n.import);
+    const { trossos, resta } = repartimentDevolucio(
+      total,
+      positius
+        .filter((p) => p.estanciaId === n.estanciaId && p.createdAt <= n.createdAt)
+        .map((p) => ({ import: Number(p.import), periodes: p.periodes.map((t) => ({ ...t, import: Number(t.import) })) })),
+    );
+    const dins = trossos.filter((t) => t.dataInici <= end && t.dataFi >= start);
+    const ambData = n.data >= start && n.data <= end;
+    const part = Math.round((dins.reduce((a, t) => a + t.import, 0) + (ambData ? resta : 0)) * 100) / 100;
+    if (part === 0) continue;
+    const parcial = trossos.length > 0 && Math.abs(part - total) > 0.005;
+    out.push({
+      concepte: n.concepte,
+      import: part,
+      importTotal: parcial ? total : undefined,
+      coberturaDel: parcial && dins.length ? iso(new Date(Math.min(...dins.map((t) => t.dataInici.getTime())))) : undefined,
+      coberturaAl: parcial && dins.length ? iso(new Date(Math.max(...dins.map((t) => t.dataFi.getTime())))) : undefined,
+      metode: n.metode,
+      data: n.data,
+      estancia: n.estancia,
+    });
+  }
+  return out;
 }
 
 /**
