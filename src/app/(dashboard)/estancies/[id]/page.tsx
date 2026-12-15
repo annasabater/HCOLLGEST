@@ -31,6 +31,7 @@ import { tramsHabitacio } from '@/lib/habitacio-trams';
 import { MarxaraAbans } from '@/components/estancia/marxara-abans';
 import { FinalitzarAnticipada } from '@/components/estancia/finalitzar-anticipada';
 import { EliminarEstada } from '@/components/estancia/eliminar-estada';
+import { CancelarEstada } from '@/components/estancia/cancelar-estada';
 import { TreureEsborrany } from '@/components/estancia/treure-esborrany';
 import { ConvertirAEnCurs } from '@/components/estancia/convertir-a-en-curs';
 import { EmailsPanel } from '@/components/estancia/emails-panel';
@@ -340,6 +341,17 @@ export default async function EstanciaDetailPage({ params }: { params: Promise<{
                   />
                 )}
                 {estancia.esBorrany && <TreureEsborrany estanciaId={estancia.id} />}
+                {/* Encara no ha començat: es pot cancel·lar sense esborrar factures. */}
+                {(estancia.estat === 'RESERVA' || estancia.estat === 'EN_CURS') &&
+                  estancia.dataEntrada &&
+                  toISODate(estancia.dataEntrada) > toISODate(new Date()) && (
+                    <CancelarEstada
+                      id={estancia.id}
+                      esAmpliacio={!!estancia.estanciaOrigenId}
+                      pagatNet={estancia.cobraments.reduce((s, c) => s + Number(c.import), 0)}
+                      comunicada={estancia.enviaments.some((e) => e.estat === 'ENVIAT' || e.estat === 'ACCEPTAT')}
+                    />
+                  )}
                 <EliminarEstada
                   id={estancia.id}
                   contracte={`${estancia.numContracte}/${estancia.anyContracte}`}
