@@ -1103,6 +1103,22 @@ export async function createFacturaSeleccio(
   });
 }
 
+/** L'estada original d'un tram (puja per les ampliacions; màx. 8 nivells). */
+async function arrelEstada(tx: Prisma.TransactionClient, id: string): Promise<string> {
+  let actual = id;
+  for (let i = 0; i < 8; i++) {
+    const e = await tx.estancia.findUnique({ where: { id: actual }, select: { estanciaOrigenId: true } });
+    if (!e?.estanciaOrigenId) break;
+    actual = e.estanciaOrigenId;
+  }
+  return actual;
+}
+
+/** Els dos trams són de la mateixa estada (la mateixa o estada + ampliacions). */
+async function mateixaEstada(tx: Prisma.TransactionClient, a: string, b: string): Promise<boolean> {
+  return a === b || (await arrelEstada(tx, a)) === (await arrelEstada(tx, b));
+}
+
 /**
  * Crea una FACTURA RECTIFICATIVA (reducció) d'una factura simplificada anterior:
  * una nova factura simplificada amb import NEGATIU i una única línia que explica
@@ -1121,11 +1137,15 @@ export async function createFacturaRectificativa(
   const input = FacturaRectificativaSchema.parse(raw);
 
   return prisma.$transaction(async (tx) => {
+    // La factura original pot ser d'un ALTRE tram de la mateixa estada (p. ex. es
+    // rectifica la factura del contracte 26011 des de l'ampliació 26011_1).
     const original = await tx.factura.findFirst({
-      where: { id: input.facturaOriginalId, estanciaId, deletedAt: null },
-      select: { numero: true, tipusDocument: true },
+      where: { id: input.facturaOriginalId, deletedAt: null },
+      select: { numero: true, tipusDocument: true, estanciaId: true },
     });
-    if (!original) throw new Error('Validación fallida: factura original no trobada');
+    if (!original || !(await mateixaEstada(tx, original.estanciaId, estanciaId))) {
+      throw new Error('Validación fallida: factura original no trobada');
+    }
 
     // Data d'expedició: el dia que es fa la rectificativa (no la d'entrada de
     // l'estada, que la podia fer caure en un trimestre anterior).

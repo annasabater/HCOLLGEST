@@ -208,8 +208,14 @@ export function FacturaPanel({
 
   function obrirRectificativa() {
     setRectError(null);
-    // Original per defecte: la darrera factura simplificada (o qualsevol).
-    const orig = facturesRectificables.find((f) => f.tipusDocument !== 'FACTURA') ?? facturesRectificables[0];
+    // Original per defecte: la factura simplificada d'AQUEST contracte (on hi ha la
+    // devolució); si no n'hi ha, la d'un altre tram de l'estada.
+    const propies = facturesRectificables.filter((f) => !f.esAltra);
+    const orig =
+      propies.find((f) => f.tipusDocument !== 'FACTURA') ??
+      propies[0] ??
+      facturesRectificables.find((f) => f.tipusDocument !== 'FACTURA') ??
+      facturesRectificables[0];
     setRectFacturaId(orig?.id ?? '');
     setSelDevolucions(new Set(devolucions.map((p) => p.id)));
     setRectImport(totalDevolucions ? totalDevolucions.toFixed(2) : '');
@@ -983,6 +989,7 @@ export function FacturaPanel({
               {facturesRectificables.map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.numero} · {f.tipusDocument ? tipusDocumentLabel(f.tipusDocument, Number(f.total)) : 'Factura'} · {formatEur(Number(f.total))}
+                  {f.contracte ? ` · contracte ${f.contracte}` : ''}
                 </option>
               ))}
             </Select>
