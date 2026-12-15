@@ -16,6 +16,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { cn, formatDate, formatEur } from '@/lib/utils';
 import { toISODate, addDays } from '@/lib/dates';
 import { tipusNetejaValues, TIPUS_NETEJA_LABELS } from '@/lib/validation/enums';
+import { EnquestaNetejaBoto } from '@/components/neteja/enquesta-neteja-boto';
 
 interface Habitacio {
   id: string;
@@ -520,6 +521,8 @@ export default function NetejaPage() {
                               <Undo2 className="h-4 w-4" /> Desfer
                             </Button>
                           )}
+                          {/* Enquesta de neteja a l'hoste (només quan ja està feta). */}
+                          {r.estat === 'FETA' && <EnquestaNetejaBoto key={r.taskId} tascaNetejaId={r.taskId} />}
                         </div>
                       )}
                     </>

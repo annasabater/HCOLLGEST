@@ -49,7 +49,7 @@ async function cobramentsPopup(): Promise<CobramentItem[]> {
 // recorden al navegador (continuen pendents fins que es decideix a /ressenyes).
 async function opinionsPopup(): Promise<OpinioNova[]> {
   const des = new Date(Date.now() - 14 * 86_400_000);
-  const [ressenyes, valoracions] = await Promise.all([
+  const [ressenyes, valoracions, neteges] = await Promise.all([
     prisma.ressenya.findMany({
       where: { estat: 'PENDENT', font: { not: 'MANUAL' }, createdAt: { gte: des } },
       orderBy: { createdAt: 'desc' },
@@ -58,6 +58,12 @@ async function opinionsPopup(): Promise<OpinioNova[]> {
     prisma.valoracio.findMany({
       where: { vista: false, createdAt: { gte: des } },
       orderBy: { createdAt: 'desc' },
+      take: 10,
+    }),
+    // Respostes noves de l'enquesta de neteja.
+    prisma.enquestaNeteja.findMany({
+      where: { deletedAt: null, vista: false, respostaAt: { gte: des } },
+      orderBy: { respostaAt: 'desc' },
       take: 10,
     }),
   ]);
@@ -77,6 +83,14 @@ async function opinionsPopup(): Promise<OpinioNova[]> {
       puntuacio: v.puntuacio,
       text: v.comentari,
       data: v.createdAt.toISOString(),
+    })),
+    ...neteges.map((e) => ({
+      id: `n:${e.id}`,
+      tipus: 'NETEJA' as const,
+      autor: `${e.nom || 'Hoste'}${e.habitacio ? ` · habitació ${e.habitacio}` : ''}`,
+      puntuacio: e.puntuacio ?? 0,
+      text: e.comentari,
+      data: (e.respostaAt ?? e.updatedAt).toISOString(),
     })),
   ];
 }

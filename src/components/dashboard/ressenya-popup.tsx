@@ -9,7 +9,7 @@ import { postJSON } from '@/lib/api';
 
 export interface OpinioNova {
   id: string;
-  tipus: 'GOOGLE' | 'VALORACIO'; // ressenya de Google pendent | valoració privada de la benvinguda
+  tipus: 'GOOGLE' | 'VALORACIO' | 'NETEJA'; // ressenya de Google pendent | valoració privada de la benvinguda | enquesta de neteja
   autor: string;
   puntuacio: number;
   text: string | null;
@@ -43,11 +43,14 @@ export function RessenyaPopup({ items }: { items: OpinioNova[] }) {
 
   const google = useMemo(() => noves.filter((n) => n.tipus === 'GOOGLE'), [noves]);
   const valoracions = useMemo(() => noves.filter((n) => n.tipus === 'VALORACIO'), [noves]);
+  const neteges = useMemo(() => noves.filter((n) => n.tipus === 'NETEJA'), [noves]);
 
   function tanca() {
     // Valoracions: llegides a la BD (no tornen a sortir en cap dispositiu).
     const valIds = noves.filter((n) => n.tipus === 'VALORACIO').map((n) => n.id.replace(/^v:/, ''));
     if (valIds.length) void postJSON('/api/valoracions/vistes', { ids: valIds }).catch(() => undefined);
+    const netIds = noves.filter((n) => n.tipus === 'NETEJA').map((n) => n.id.replace(/^n:/, ''));
+    if (netIds.length) void postJSON('/api/neteja/enquestes/vistes', { ids: netIds }).catch(() => undefined);
     try {
       const vistes = llegeixVistes();
       for (const n of noves) vistes.add(n.id);
@@ -66,7 +69,9 @@ export function RessenyaPopup({ items }: { items: OpinioNova[] }) {
     noves.length === 1
       ? google.length
         ? 'Tens una ressenya nova de Google'
-        : 'Un hoste t’ha deixat una valoració'
+        : neteges.length
+          ? 'Un hoste ha valorat la neteja'
+          : 'Un hoste t’ha deixat una valoració'
       : `Tens ${noves.length} opinions noves`;
 
   return (
@@ -89,6 +94,7 @@ export function RessenyaPopup({ items }: { items: OpinioNova[] }) {
               {[
                 google.length && `${google.length} de Google per decidir si surten a la web`,
                 valoracions.length && `${valoracions.length} de la pàgina de benvinguda`,
+                neteges.length && `${neteges.length} de l’enquesta de neteja`,
               ]
                 .filter(Boolean)
                 .join(' · ')}
@@ -121,7 +127,7 @@ export function RessenyaPopup({ items }: { items: OpinioNova[] }) {
                 </span>
               </div>
               <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                {n.tipus === 'GOOGLE' ? 'Google' : 'Valoració privada'}
+                {n.tipus === 'GOOGLE' ? 'Google' : n.tipus === 'NETEJA' ? 'Neteja' : 'Valoració privada'}
               </p>
               {n.text && <p className="mt-1 text-sm text-slate-600">“{textCurt(n.text, 160)}”</p>}
             </div>
@@ -132,6 +138,11 @@ export function RessenyaPopup({ items }: { items: OpinioNova[] }) {
           <Button variant="outline" onClick={tanca}>
             D’acord
           </Button>
+          {neteges.length > 0 && (
+            <Link href="/valoracions?tab=neteja" onClick={tanca}>
+              <Button variant={google.length || valoracions.length ? 'outline' : 'primary'}>Veure la neteja</Button>
+            </Link>
+          )}
           {valoracions.length > 0 && (
             <Link href="/valoracions" onClick={tanca}>
               <Button variant={google.length ? 'outline' : 'primary'}>Veure valoracions</Button>

@@ -531,6 +531,7 @@ model Estancia {
   pagamentsPrevistos PagamentPrevist[]
   pressupostos       Pressupost[]
   recordatoris       Recordatori[]
+  enquestesNeteja    EnquestaNeteja[]
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
@@ -771,6 +772,7 @@ model TascaNeteja {
   // La bugaderia també se li paga: data en què s'ha liquidat. null = pendent
   // (o la tasca no porta bugaderia).
   bugaderiaPagadaEl  DateTime?    @map("bugaderia_pagada_el")
+  enquestes          EnquestaNeteja[]
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -1819,4 +1821,35 @@ model NotaOcupacio {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("nota_ocupacio")
+}
+
+/// Enquesta de neteja que s'envia a l'hoste per WhatsApp després d'una neteja
+/// (com la de benvinguda, però amb un codi propi a l'enllaç: hostalcoll.com/neteja.html?c=…).
+/// Cada enviament és d'una neteja concreta; la resposta es pot canviar (substitueix l'anterior).
+model EnquestaNeteja {
+  id            String       @id @default(cuid())
+  codi          String       @unique // aleatori, va a l'enllaç (sense noms ni ids)
+  estanciaId    String       @map("estancia_id")
+  estancia      Estancia     @relation(fields: [estanciaId], references: [id], onDelete: Cascade)
+  tascaNetejaId String?      @map("tasca_neteja_id")
+  tascaNeteja   TascaNeteja? @relation(fields: [tascaNetejaId], references: [id], onDelete: SetNull)
+  // Foto del moment (no canvia si després canvien les dades):
+  habitacio     String?
+  treballador   String? // qui va fer la neteja
+  dataNeteja    DateTime?    @map("data_neteja")
+  nom           String? // nom de pila de l'hoste, per saludar-lo a la pàgina
+  idioma        String? // ca / es / en / fr
+  enviadaAt     DateTime     @default(now()) @map("enviada_at")
+  puntuacio     Int? // 1..5 (null = encara no ha respost)
+  comentari     String?
+  respostaAt    DateTime?    @map("resposta_at")
+  vista         Boolean      @default(false) // llegida al panell (pop-up)
+  deletedAt     DateTime?    @map("deleted_at")
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
+
+  @@index([estanciaId])
+  @@index([tascaNetejaId])
+  @@index([respostaAt])
+  @@map("enquesta_neteja")
 }

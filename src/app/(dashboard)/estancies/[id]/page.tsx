@@ -34,6 +34,7 @@ import { EliminarEstada } from '@/components/estancia/eliminar-estada';
 import { TreureEsborrany } from '@/components/estancia/treure-esborrany';
 import { ConvertirAEnCurs } from '@/components/estancia/convertir-a-en-curs';
 import { EmailsPanel } from '@/components/estancia/emails-panel';
+import { EnquestaNetejaBoto } from '@/components/neteja/enquesta-neteja-boto';
 import { FacturaPanel } from '@/components/factura/factura-panel';
 import { PagamentsPanel } from '@/components/factura/pagaments-panel';
 import { ocupaMesDunMes } from '@/lib/repartiment';
@@ -861,6 +862,13 @@ export default async function EstanciaDetailPage({ params }: { params: Promise<{
                   idioma={estancia.idioma ?? 'ca'}
                 />
               </div>
+              {/* Enquesta de neteja («Com has trobat l'habitació?») per WhatsApp. */}
+              {canWrite && estancia.estat !== 'CANCELLADA' && (
+                <div className="border-t border-slate-100 pt-4">
+                  <p className="ui-label mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-600">Neteja</p>
+                  <EnquestaNetejaBoto estanciaId={estancia.id} />
+                </div>
+              )}
             </CardBody>
           </Card>
         </div>
