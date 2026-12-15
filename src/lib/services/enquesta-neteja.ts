@@ -12,6 +12,8 @@ import { audit } from '../audit';
 import { diaMadrid } from '../recordatoris';
 import { avisAlMoment } from '../push';
 import { idiomaEnquesta, nomDePila, textEnquestaNeteja, urlEnquestaNeteja } from '../enquesta-neteja';
+import { habitacioEnData, SELECT_CANVIS } from '../habitacio-trams';
+import { nomPropi } from '../nom-propi';
 
 type Actor = { id: string } | null;
 
@@ -248,6 +250,111 @@ export async function respon(codi: string, raw: unknown): Promise<boolean> {
     tag: `enquesta-neteja-${e.id}`,
   });
   return true;
+}
+
+// ── Neteja → pestanya «Enquestes» ───────────────────────────────────────────
+
+export interface HosteAra {
+  estanciaId: string;
+  habitacio: string | null;
+  nom: string;
+  /** Última neteja feta de la seva habitació (últims 7 dies). */
+  neteja: { data: string; treballador: string | null } | null;
+}
+
+export interface EnquestaEnviada extends EnquestaVista {
+  estanciaId: string;
+  hoste: string;
+}
+
+/**
+ * Tot el que cal per a la pestanya «Enquestes»: els hostes que hi són ara (amb
+ * l'habitació d'avui, tenint en compte els canvis d'habitació) i totes les enviades.
+ */
+export async function panellEnquestes() {
+  const ara = new Date();
+  const avui = diaMadrid(ara);
+  const [estades, habitacions, enviades, mitjana] = await Promise.all([
+    prisma.estancia.findMany({
+      where: {
+        deletedAt: null,
+        estat: { in: ['RESERVA', 'EN_CURS'] },
+        dataEntrada: { lte: new Date(ara.getTime() + DIA) },
+        dataSortida: { gte: new Date(ara.getTime() - DIA) },
+      },
+      select: {
+        id: true,
+        habitacioId: true,
+        dataEntrada: true,
+        dataSortida: true,
+        ...SELECT_CANVIS,
+        viatgers: {
+          orderBy: { esTitular: 'desc' },
+          take: 1,
+          select: { huesped: { select: { nom: true, cognom1: true } } },
+        },
+      },
+    }),
+    prisma.habitacio.findMany({ select: { id: true, nom: true } }),
+    prisma.enquestaNeteja.findMany({
+      where: { deletedAt: null },
+      orderBy: { enviadaAt: 'desc' },
+      take: 200,
+      include: {
+        estancia: {
+          select: { viatgers: { orderBy: { esTitular: 'desc' }, take: 1, select: { huesped: { select: { nom: true, cognom1: true } } } } },
+        },
+      },
+    }),
+    prisma.enquestaNeteja.aggregate({
+      where: { deletedAt: null, respostaAt: { not: null } },
+      _avg: { puntuacio: true },
+      _count: { puntuacio: true },
+    }),
+  ]);
+
+  const nomHab = new Map(habitacions.map((h) => [h.id, h.nom]));
+  // Hi són avui i no marxen avui.
+  const presents = estades
+    .filter((e) => e.dataEntrada && e.dataSortida && diaMadrid(e.dataEntrada) <= avui && diaMadrid(e.dataSortida) > avui)
+    .map((e) => ({ e, habId: habitacioEnData(e, ara) }));
+
+  const habIds = [...new Set(presents.map((p) => p.habId).filter((x): x is string => !!x))];
+  const neteges = habIds.length
+    ? await prisma.tascaNeteja.findMany({
+        where: { habitacioId: { in: habIds }, estat: 'FETA', data: { gte: new Date(ara.getTime() - 7 * DIA) } },
+        orderBy: { data: 'desc' },
+        select: { habitacioId: true, data: true, treballador: { select: { nom: true } } },
+      })
+    : [];
+  const darreraNeteja = new Map<string, (typeof neteges)[number]>();
+  for (const t of neteges) if (t.habitacioId && !darreraNeteja.has(t.habitacioId)) darreraNeteja.set(t.habitacioId, t);
+
+  const nomHoste = (v: { huesped: { nom: string; cognom1: string | null } }[]) => {
+    const h = v[0]?.huesped;
+    return h ? nomPropi([h.nom, h.cognom1].filter(Boolean).join(' ')) : 'Hoste';
+  };
+
+  const hostes: HosteAra[] = presents
+    .map(({ e, habId }) => {
+      const t = habId ? darreraNeteja.get(habId) : undefined;
+      return {
+        estanciaId: e.id,
+        habitacio: habId ? (nomHab.get(habId) ?? null) : null,
+        nom: nomHoste(e.viatgers),
+        neteja: t ? { data: diaMadrid(t.data), treballador: t.treballador?.nom ?? null } : null,
+      };
+    })
+    .sort((a, b) => (a.habitacio ?? '').localeCompare(b.habitacio ?? '', 'ca', { numeric: true }));
+
+  return {
+    hostes,
+    enviades: enviades.map(
+      (e): EnquestaEnviada => ({ ...vistaEnquesta(e), estanciaId: e.estanciaId, hoste: nomHoste(e.estancia.viatgers) }),
+    ),
+    mitjana: mitjana._avg.puntuacio,
+    respostes: mitjana._count.puntuacio,
+  };
 }
 
 // ── Valoracions i pop-up ─────────────────────────────────────────────────────

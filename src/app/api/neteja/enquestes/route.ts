@@ -1,9 +1,10 @@
 import { authorize, clientIp } from '@/lib/auth/guard';
 import { ROLES_WRITE } from '@/lib/auth/rbac';
 import { badRequest, created, handleApiError, ok, readJson } from '@/lib/http';
-import { creaEnquesta, EnquestaError, estatPerEstada, estatPerTasca } from '@/lib/services/enquesta-neteja';
+import { creaEnquesta, EnquestaError, estatPerEstada, estatPerTasca, panellEnquestes } from '@/lib/services/enquesta-neteja';
 
 // GET /api/neteja/enquestes?tasca=ID | ?estada=ID — l'hoste i les enquestes enviades.
+// GET /api/neteja/enquestes?panell=1 — pestanya «Enquestes»: hostes d'ara + totes les enviades.
 export async function GET(req: Request) {
   try {
     const auth = await authorize(ROLES_WRITE);
@@ -11,6 +12,7 @@ export async function GET(req: Request) {
     const p = new URL(req.url).searchParams;
     const tasca = p.get('tasca');
     const estada = p.get('estada');
+    if (p.get('panell')) return ok(await panellEnquestes());
     if (tasca) return ok(await estatPerTasca(tasca));
     if (estada) return ok(await estatPerEstada(estada));
     return badRequest('Falta la neteja o l’estada');

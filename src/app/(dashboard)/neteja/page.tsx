@@ -17,6 +17,7 @@ import { cn, formatDate, formatEur } from '@/lib/utils';
 import { toISODate, addDays } from '@/lib/dates';
 import { tipusNetejaValues, TIPUS_NETEJA_LABELS } from '@/lib/validation/enums';
 import { EnquestaNetejaBoto } from '@/components/neteja/enquesta-neteja-boto';
+import { EnquestesPanell } from '@/components/neteja/enquestes-panell';
 
 interface Habitacio {
   id: string;
@@ -63,8 +64,8 @@ interface PlaDia {
 }
 
 export default function NetejaPage() {
-  // Dues pestanyes: el full d'un dia (com sempre) i la planificació per setmanes.
-  const [vista, setVista] = useState<'dia' | 'planificacio'>('dia');
+  // Pestanyes: el full d'un dia (com sempre), la planificació per setmanes i les enquestes.
+  const [vista, setVista] = useState<'dia' | 'planificacio' | 'enquestes'>('dia');
   // Llista d'habitacions amagable; es recorda al navegador.
   const [fullAmagat, setFullAmagat] = useState(false);
   useEffect(() => {
@@ -341,11 +342,17 @@ export default function NetejaPage() {
     <div>
       <PageHeader
         title="Neteja"
-        subtitle={vista === 'dia' ? 'Full de neteja diari per persona' : 'Registre de neteges: les fetes i les que vénen'}
+        subtitle={
+          vista === 'dia'
+            ? 'Full de neteja diari per persona'
+            : vista === 'planificacio'
+              ? 'Registre de neteges: les fetes i les que vénen'
+              : 'Enquestes de neteja: «Com has trobat l’habitació?»'
+        }
       />
       {/* Pestanyes com les de Finances: lletra normal, la triada en granat amb ratlla a sota. */}
       <div role="tablist" aria-label="Neteja" className="mb-6 flex flex-wrap gap-1 border-b border-slate-200">
-        {([['dia', 'Full del dia'], ['planificacio', 'Planificació']] as const).map(([v, l]) => (
+        {([['dia', 'Full del dia'], ['planificacio', 'Planificació'], ['enquestes', 'Enquestes']] as const).map(([v, l]) => (
           <button
             key={v}
             type="button"
@@ -362,7 +369,9 @@ export default function NetejaPage() {
         ))}
       </div>
 
-      {vista === 'planificacio' ? (
+      {vista === 'enquestes' ? (
+        <EnquestesPanell />
+      ) : vista === 'planificacio' ? (
         <PlanificacioNeteja
           onObreDia={(iso, persona) => {
             setData(iso);

@@ -37,7 +37,16 @@ function textEstat(v: Vista): string {
  * estada (fitxa). Obre el WhatsApp amb el text i l'enllaç, en l'idioma de l'hoste.
  * Si ja n'hi ha una de fa menys d'una setmana, pregunta: recordar la mateixa o una de nova.
  */
-export function EnquestaNetejaBoto({ tascaNetejaId, estanciaId }: { tascaNetejaId?: string; estanciaId?: string }) {
+export function EnquestaNetejaBoto({
+  tascaNetejaId,
+  estanciaId,
+  onEnviada,
+}: {
+  tascaNetejaId?: string;
+  estanciaId?: string;
+  /** Avisa quan se n'ha preparat una (p. ex. per refrescar la llista d'enviades). */
+  onEnviada?: () => void;
+}) {
   const [estat, setEstat] = useState<Estat | null>(null);
   const [triant, setTriant] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -68,6 +77,7 @@ export function EnquestaNetejaBoto({ tascaNetejaId, estanciaId }: { tascaNetejaI
       if (!r.telefon) setError('L’hoste no té telèfon: copia l’enllaç del missatge a mà.');
       enviaWhatsApp(r.telefon, r.text, r.nomHoste || undefined);
       carrega();
+      onEnviada?.();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'No s’ha pogut preparar l’enquesta');
     } finally {
