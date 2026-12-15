@@ -73,6 +73,19 @@ export function habitacioEnData(e: EstadaAmbCanvis, d: Date): string | null {
   return trams[trams.length - 1]?.habitacioId ?? null;
 }
 
+/**
+ * Proper canvi d'habitació després del moment `d` (el dia que començarà a dormir
+ * a la nova), o null si ja no n'hi ha cap més.
+ */
+export function properCanviHabitacio(e: EstadaAmbCanvis, d: Date): { data: Date; habitacioId: string | null } | null {
+  const trams = tramsHabitacio(e);
+  const ara = habitacioEnData(e, d);
+  for (const t of trams) {
+    if (t.desde && t.desde.getTime() > d.getTime() && t.habitacioId !== ara) return { data: t.desde, habitacioId: t.habitacioId };
+  }
+  return null;
+}
+
 /** Filtre Prisma: estades que han tocat alguna d'aquestes habitacions (algun tram). */
 export function whereTocaHabitacio(id: string | string[]): Prisma.EstanciaWhereInput {
   const f = Array.isArray(id) ? { in: id } : id;

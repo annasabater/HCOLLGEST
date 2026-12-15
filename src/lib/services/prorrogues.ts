@@ -11,6 +11,7 @@ import {
   type EstatProrroga,
   type SituacioEstada,
 } from '../prorroga';
+import { habitacioEnData, properCanviHabitacio, SELECT_CANVIS } from '../habitacio-trams';
 
 export interface EventProrroga {
   id: string;
@@ -21,7 +22,10 @@ export interface EventProrroga {
 
 export interface EstadaEnCurs {
   id: string;
+  /** Habitació on dorm AVUI (té en compte els canvis d'habitació i les ampliacions). */
   habitacio: string | null;
+  /** Proper canvi d'habitació previst (dia YYYY-MM-DD i habitació nova), si n'hi ha. */
+  canviHabitacio: { dia: string; a: string | null } | null;
   numContracte: string | null;
   entrada: string; // YYYY-MM-DD
   sortida: string; // YYYY-MM-DD
@@ -122,6 +126,7 @@ export async function getEstadesEnCurs(now = new Date()): Promise<{ avui: string
     take: 120,
     include: {
       habitacio: { select: { nom: true } },
+      ...SELECT_CANVIS,
       viatgers: { include: { huesped: { select: { nom: true, cognom1: true, telefon: true } } } },
       ampliacions: { where: { deletedAt: null }, select: { id: true } },
       prorrogaEvents: { orderBy: { createdAt: 'asc' }, take: 50 },
@@ -185,6 +190,26 @@ export async function getEstadesEnCurs(now = new Date()): Promise<{ avui: string
       .filter((a) => a.sortida)
       .reduce<Anterior | undefined>((m, a) => (!m || a.sortida! > m.sortida! || (+a.sortida! === +m.sortida! && a.creada > m.creada) ? a : m), undefined)?.id;
 
+  // Habitació d'avui: la del tram on és ara (pot ser un tram anterior de la cadena
+  // si l'ampliació encara no ha començat) i a la nit d'avui (canvis d'habitació).
+  const nomsHab = new Map((await prisma.habitacio.findMany({ select: { id: true, nom: true } })).map((h) => [h.id, h.nom]));
+  const perId = new Map(rows.map((r) => [r.id, r]));
+  const habitacioAra = (e: (typeof rows)[number], ch: Anterior[]): { habitacio: string | null; canviHabitacio: EstadaEnCurs['canviHabitacio'] } => {
+    const trams = ch.map((a) => perId.get(a.id)).filter((r): r is (typeof rows)[number] => !!r && !!r.dataEntrada && !!r.dataSortida);
+    const actual = trams.find((r) => r.dataEntrada! <= now && now < r.dataSortida!) ?? (trams.filter((r) => r.dataEntrada! <= now).at(-1)) ?? e;
+    const id = habitacioEnData(actual, now);
+    const nom = (x: string | null) => (x ? nomsHab.get(x) ?? null : null);
+    let canvi: EstadaEnCurs['canviHabitacio'] = null;
+    const dins = properCanviHabitacio(actual, now);
+    if (dins) canvi = { dia: diaMadrid(dins.data), a: nom(dins.habitacioId) };
+    else {
+      const seg = trams.find((r) => r.dataEntrada! > now);
+      const idSeg = seg ? habitacioEnData(seg, seg.dataEntrada!) : null;
+      if (seg && idSeg && idSeg !== id) canvi = { dia: diaMadrid(seg.dataEntrada!), a: nom(idSeg) };
+    }
+    return { habitacio: nom(id) ?? e.habitacio?.nom ?? null, canviHabitacio: canvi };
+  };
+
   const estades: EstadaEnCurs[] = [];
   for (const e of rows) {
     if (!e.dataEntrada || !e.dataSortida) continue;
@@ -237,7 +262,7 @@ export async function getEstadesEnCurs(now = new Date()): Promise<{ avui: string
 
     estades.push({
       id: e.id,
-      habitacio: e.habitacio?.nom ?? null,
+      ...habitacioAra(e, ch),
       numContracte: e.numContracte,
       entrada,
       sortida,

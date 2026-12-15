@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { tramsHabitacio, tramsSolapats, habitacioEnData } from './habitacio-trams';
+import { tramsHabitacio, tramsSolapats, habitacioEnData, properCanviHabitacio } from './habitacio-trams';
 
 const d = (s: string) => new Date(`${s}T00:00:00Z`);
 
@@ -62,5 +62,13 @@ describe('habitacioEnData', () => {
     expect(habitacioEnData(cesar, d('2026-10-09'))).toBe('h2');
     expect(habitacioEnData(cesar, d('2026-10-10'))).toBe('h4');
     expect(habitacioEnData(cesar, d('2026-11-05'))).toBe('h4');
+  });
+});
+
+describe('properCanviHabitacio', () => {
+  it('abans del canvi diu on i quan anirà; després, ja no n’hi ha', () => {
+    expect(properCanviHabitacio(cesar, new Date('2026-10-05T12:00:00Z'))).toEqual({ data: d('2026-10-10'), habitacioId: 'h4' });
+    expect(properCanviHabitacio(cesar, new Date('2026-10-10T12:00:00Z'))).toBeNull();
+    expect(properCanviHabitacio({ habitacioId: 'h1', dataEntrada: d('2026-10-01'), dataSortida: d('2026-10-05') }, d('2026-10-02'))).toBeNull();
   });
 });

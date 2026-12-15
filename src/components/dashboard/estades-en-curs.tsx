@@ -882,6 +882,11 @@ export function EstadesEnCurs({
                               : `ja ha allargat ${e.ampliacions.length} cops`}
                           </span>
                         )}
+                        {e.canviHabitacio && (
+                          <span className="ui-etiqueta ml-1.5 rounded-full bg-sky-50 px-2 py-0.5 font-bold text-sky-800">
+                            el {dc(e.canviHabitacio.dia)} passa a la {e.canviHabitacio.a ?? '?'}
+                          </span>
+                        )}
                       </span>
                     </span>
                     <Pista e={e} avui={avui} />
