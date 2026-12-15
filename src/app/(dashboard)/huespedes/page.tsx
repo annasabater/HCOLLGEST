@@ -12,7 +12,7 @@ import { AutoSubmitCheckbox } from '@/components/ui/auto-submit-checkbox';
 import { TIPUS_DOCUMENT_LABELS } from '@/lib/validation/enums';
 import { cn } from '@/lib/utils';
 import { nomPropi } from '@/lib/nom-propi';
-import { estatClient, TEXT_CLIENT, type EstatClient } from '@/lib/estat-estada';
+import { ambDipositsCadena, estatClient, SELECT_DIPOSIT_CADENA, TEXT_CLIENT, type EstatClient } from '@/lib/estat-estada';
 import { habitacioEnData, SELECT_CANVIS } from '@/lib/habitacio-trams';
 
 export const dynamic = 'force-dynamic';
@@ -126,6 +126,9 @@ export default async function HuespedesPage({
               ...SELECT_CANVIS,
               // Fiança i dipòsit es pinten diferent (com a Estades).
               diposits: { select: { esDiposit: true, estat: true } },
+              // Un dipòsit guardat a l'estada original (o a una ampliació germana) val per a
+              // tota l'estada; la fiança, no.
+              origen: { select: SELECT_DIPOSIT_CADENA },
               cobraments: { select: { id: true }, take: 1 },
             },
           },
@@ -228,7 +231,7 @@ export default async function HuespedesPage({
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {huespedes.map((h) => {
             const estat: EstatClient = estatClient(
-              h.estancies.map((ev) => ({ diposits: ev.estancia.diposits, teCobraments: ev.estancia.cobraments.length > 0 })),
+              h.estancies.map((ev) => ({ diposits: ambDipositsCadena(ev.estancia), teCobraments: ev.estancia.cobraments.length > 0 })),
             );
             const idHab = h.estancies.map((ev) => habitacioEnData(ev.estancia, now)).find(Boolean);
             const hab = (idHab && nomsHab.get(idHab)) || h.estancies.find((ev) => ev.estancia.habitacio)?.estancia.habitacio?.nom;

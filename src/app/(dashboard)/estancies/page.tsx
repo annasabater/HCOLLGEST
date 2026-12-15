@@ -11,7 +11,7 @@ import { ImprimirEstades } from '@/components/estancia/imprimir-estades';
 import { getSessionUser } from '@/lib/auth/session';
 import { teVistaRestringida } from '@/lib/auth/restriccions';
 import { ROLES_WRITE } from '@/lib/auth/rbac';
-import { colorEstada, estatEfectiu as estatEfectiuDe, toEstada } from '@/lib/estat-estada';
+import { ambDipositsCadena, colorEstada, estatEfectiu as estatEfectiuDe, SELECT_DIPOSIT_CADENA, toEstada } from '@/lib/estat-estada';
 import { formatDate } from '@/lib/utils';
 import { ESTAT_ENVIAMENT_LABELS } from '@/lib/validation/enums';
 import type { EstatEnviament, EstatEstancia, Prisma } from '@prisma/client';
@@ -145,6 +145,9 @@ export default async function EstanciesPage({
       habitacio: true,
       // Fiança (es torna en marxar) i dipòsit documentat (`esDiposit`) es pinten diferent.
       diposits: { where: { estat: 'EN_CUSTODIA' }, select: { esDiposit: true } },
+      // Un dipòsit guardat a l'estada original (o a una ampliació germana) val per a tota
+      // l'estada; la fiança, no (només la del tram d'ara).
+      origen: { select: SELECT_DIPOSIT_CADENA },
       // Cobraments previstos NO pagats (per marcar l'estada en lila).
       pagamentsPrevistos: { where: { pagat: false }, select: { id: true }, take: 1 },
     },
@@ -249,7 +252,7 @@ export default async function EstanciesPage({
             // Estat i color: la mateixa lògica que Clients i la fitxa (`lib/estat-estada.ts`):
             // verd hi és · turquesa amb dipòsit · taronja amb fiança (mana) · vermell no hi és;
             // estat EFECTIU per dates (EN_CURS ja sortida → Finalitzada; entrada futura → Reserva).
-            const estatColor: EstatEstada = colorEstada(e, now);
+            const estatColor: EstatEstada = colorEstada({ ...e, diposits: ambDipositsCadena(e) }, now);
             const estatEfectiu: EstatEstancia = estatEfectiuDe(e, now);
             const cfg = ESTAT_CONFIG[estatEfectiu];
             const badgeTone = toEstada(estatEfectiu, estatColor);

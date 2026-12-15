@@ -23,6 +23,30 @@ export interface EstadaPerEstat {
 export const hiEsAra = (e: EstadaPerEstat, now: Date) =>
   e.estat !== 'CANCELLADA' && !!e.dataEntrada && e.dataEntrada <= now && (!e.dataSortida || e.dataSortida > now);
 
+// ─── Dipòsit de tota l'estada ─────────────────────────────────────────────
+// Un DIPÒSIT encara guardat val per a tota l'estada, ampliacions incloses (la Gema el
+// va deixar al primer contracte i ara és a l'ampliació). La FIANÇA, en canvi, només
+// compta la del tram d'ara (decisió de l'Anna: la d'en Daniel era només del primer mes).
+
+const DIPOSITS_GUARDATS = { where: { estat: 'EN_CUSTODIA', esDiposit: true }, select: { esDiposit: true, estat: true } } as const;
+
+/** `select` de l'estada ORIGINAL (les ampliacions en pengen totes, germanes). */
+export const SELECT_DIPOSIT_CADENA = {
+  diposits: DIPOSITS_GUARDATS,
+  ampliacions: { where: { deletedAt: null }, select: { diposits: DIPOSITS_GUARDATS } },
+} as const;
+
+type DipositCadena = { esDiposit: boolean; estat: string };
+
+/** Els dipòsits/fiances del tram + els dipòsits guardats a la resta de l'estada. */
+export function ambDipositsCadena<D extends { esDiposit: boolean }>(e: {
+  diposits: D[];
+  origen?: { diposits: DipositCadena[]; ampliacions: { diposits: DipositCadena[] }[] } | null;
+}): (D | DipositCadena)[] {
+  const o = e.origen;
+  return o ? [...e.diposits, ...o.diposits, ...o.ampliacions.flatMap((a) => a.diposits)] : e.diposits;
+}
+
 /** Si en té de les dues, mana la fiança. */
 export function colorEstada(e: EstadaPerEstat, now: Date): ColorEstada {
   if (!hiEsAra(e, now)) return 'vermell';

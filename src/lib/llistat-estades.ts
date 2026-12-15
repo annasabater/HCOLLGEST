@@ -102,6 +102,9 @@ export function construeixLlistat(trams: TramLlistat[], o: OpcionsLlistat): Fila
     return c.origenId && !perId.has(c.origenId) ? c.origenId : c.id;
   };
 
+  // Un DIPÒSIT encara guardat val per a tota l'estada (ampliacions incloses), no com la fiança.
+  const ambDiposit = new Set(trams.filter((t) => t.dipositEnCustodia && t.estat !== 'CANCELLADA').map(arrel));
+
   const grups = new Map<string, TramLlistat[]>();
   for (const t of trams) {
     const k = o.agrupar ? arrel(t) : t.id;
@@ -143,7 +146,7 @@ export function construeixLlistat(trams: TramLlistat[], o: OpcionsLlistat): Fila
         totesCancellades,
         finalitzada: ultim.estat === 'FINALITZADA',
         fianca: actual.fiancaEnCustodia,
-        diposit: !!actual.dipositEnCustodia,
+        diposit: !!actual.dipositEnCustodia || ambDiposit.has(arrel(actual)),
         reservaGuardada: actual.estat === 'RESERVA',
       },
       o.avui,

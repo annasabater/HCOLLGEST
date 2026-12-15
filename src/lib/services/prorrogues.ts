@@ -347,10 +347,15 @@ export async function getEstadesEnCurs(now = new Date()): Promise<{ avui: string
           .filter((d) => meus.has(d.estanciaId))
           .map((d) => ({ id: d.id, tramId: d.estanciaId, import: Number(d.import), data: diaMadrid(d.data), metode: d.metode, factura: d.factura?.numero ?? null, diposit: true, fianca: !d.esDiposit })),
       ].sort((a, b) => a.data.localeCompare(b.data));
-      // Color: només el que encara està EN CUSTÒDIA al tram d'ara (no el d'un tram anterior).
+      // Color: la FIANÇA només compta si és del tram d'ara (no d'un mes anterior); un
+      // DIPÒSIT encara guardat val per a tota l'estada, ampliacions incloses.
       const actual = [...e.trams].reverse().find((t) => t.entrada <= avui) ?? e.trams.at(-1);
-      const guardats = dips.filter((d) => d.estanciaId === actual?.id && d.estat === 'EN_CUSTODIA');
-      e.guarda = guardats.some((d) => !d.esDiposit) ? 'FIANCA' : guardats.length ? 'DIPOSIT' : null;
+      const guardats = dips.filter((d) => d.estat === 'EN_CUSTODIA' && meus.has(d.estanciaId));
+      e.guarda = guardats.some((d) => !d.esDiposit && d.estanciaId === actual?.id)
+        ? 'FIANCA'
+        : guardats.some((d) => d.esDiposit)
+          ? 'DIPOSIT'
+          : null;
       e.pendents = prev
         .filter((p) => meus.has(p.estanciaId))
         .map((p) => ({ id: p.id, tramId: p.estanciaId, import: Number(p.import), data: diaMadrid(p.dataPrevista), concepte: p.concepte }));

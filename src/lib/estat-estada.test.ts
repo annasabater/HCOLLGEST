@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { colorEstada, estatClient, estatEfectiu, toEstada, type EstadaPerEstat } from './estat-estada';
+import { ambDipositsCadena, colorEstada, estatClient, estatEfectiu, toEstada, type EstadaPerEstat } from './estat-estada';
 
 const now = new Date('2026-12-13T10:00:00Z');
 const e = (p: Partial<EstadaPerEstat>): EstadaPerEstat => ({
@@ -35,5 +35,15 @@ describe('estatClient', () => {
     expect(estatClient([{ diposits: [{ esDiposit: false, estat: 'EN_CUSTODIA' }], teCobraments: true }])).toBe('mixt');
     expect(estatClient([{ diposits: [{ esDiposit: false, estat: 'EN_CUSTODIA' }], teCobraments: false }])).toBe('taronja');
     expect(estatClient([{ diposits: [{ esDiposit: true, estat: 'TORNAT' }], teCobraments: true }])).toBe('verd');
+  });
+
+  it('el dipòsit de l’estada original val per a l’ampliació (Gema)', () => {
+    const ampliacio = {
+      diposits: [] as { esDiposit: boolean; estat: string }[],
+      origen: { diposits: [{ esDiposit: true, estat: 'EN_CUSTODIA' }], ampliacions: [{ diposits: [] }] },
+    };
+    expect(estatClient([{ diposits: ambDipositsCadena(ampliacio), teCobraments: true }])).toBe('turquesa');
+    expect(colorEstada(e({ diposits: ambDipositsCadena(ampliacio) }), now)).toBe('turquesa');
+    expect(ambDipositsCadena({ diposits: [{ esDiposit: false }] })).toEqual([{ esDiposit: false }]);
   });
 });

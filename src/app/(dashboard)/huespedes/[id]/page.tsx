@@ -19,7 +19,7 @@ import { formatDate } from '@/lib/utils';
 import { nights } from '@/lib/dates';
 import { TIPUS_DOCUMENT_LABELS } from '@/lib/validation/enums';
 import { habitacioEnData, SELECT_CANVIS } from '@/lib/habitacio-trams';
-import { colorEstada, estatClient, estatEfectiu, ETIQUETA_ESTAT, hiEsAra, TEXT_CLIENT, toEstada } from '@/lib/estat-estada';
+import { ambDipositsCadena, SELECT_DIPOSIT_CADENA, colorEstada, estatClient, estatEfectiu, ETIQUETA_ESTAT, hiEsAra, TEXT_CLIENT, toEstada } from '@/lib/estat-estada';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,6 +41,8 @@ export default async function HuespedDetailPage({ params }: { params: Promise<{ 
               factures: { where: { deletedAt: null }, select: { id: true } },
               // Per a l'estat i el color, com a Estades i Clients (dipòsit ≠ fiança).
               diposits: { select: { esDiposit: true, estat: true } },
+              // El dipòsit guardat val per a tota l'estada (ampliacions incloses); la fiança, no.
+              origen: { select: SELECT_DIPOSIT_CADENA },
               cobraments: { select: { id: true }, take: 1 },
               habitacio: { select: { nom: true } },
               ...SELECT_CANVIS,
@@ -74,13 +76,13 @@ export default async function HuespedDetailPage({ params }: { params: Promise<{ 
   // Estat d'ara (com a la targeta de Clients) i de cada estada (com a la llista d'Estades).
   const now = new Date();
   const ara = estancies.filter((e) => hiEsAra(e, now));
-  const estatAra = estatClient(ara.map((e) => ({ diposits: e.diposits, teCobraments: e.cobraments.length > 0 })));
+  const estatAra = estatClient(ara.map((e) => ({ diposits: ambDipositsCadena(e), teCobraments: e.cobraments.length > 0 })));
   // L'habitació d'avui (si ha canviat d'habitació a mitja estada, no és la final).
   const idHabAra = ara.map((e) => habitacioEnData(e, now)).find(Boolean);
   const habAra = idHabAra
     ? (await prisma.habitacio.findUnique({ where: { id: idHabAra }, select: { nom: true } }))?.nom
     : undefined;
-  const custodia = (e: (typeof estancies)[number]) => ({ ...e, diposits: e.diposits.filter((d) => d.estat === 'EN_CUSTODIA') });
+  const custodia = (e: (typeof estancies)[number]) => ({ ...e, diposits: ambDipositsCadena(e).filter((d) => d.estat === 'EN_CUSTODIA') });
 
   const stats = [
     { label: 'Estades', value: estancies.length, icon: BedDouble },

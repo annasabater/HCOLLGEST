@@ -81,6 +81,14 @@ describe('construeixLlistat', () => {
     expect(Object.fromEntries(r.map((f) => [f.clau, f.estat]))).toEqual({ d: 'DIPOSIT', f: 'FIANCA', df: 'FIANCA', x: 'FINALITZADA' });
   });
 
+  it('el dipòsit guardat val per a tota l’estada: l’ampliació també surt amb dipòsit', () => {
+    const r = construeixLlistat([
+      t({ id: 'g', entrada: '2026-11-20', sortida: '2026-12-05', dipositEnCustodia: true }),
+      t({ id: 'g1', origenId: 'g', entrada: '2026-12-05', sortida: '2026-12-20' }),
+    ], { avui, estats: ['EN_CURS', 'FINALITZADA'] });
+    expect(Object.fromEntries(r.map((f) => [f.clau, f.estat]))).toEqual({ g: 'FINALITZADA', g1: 'DIPOSIT' });
+  });
+
   it('la fiança és la del tram d’ara, no la d’un tram anterior', () => {
     const r = construeixLlistat([
       t({ id: 'a', entrada: '2026-10-14', sortida: '2026-11-14', fiancaEnCustodia: true }),
