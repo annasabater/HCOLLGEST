@@ -1106,7 +1106,7 @@ export async function createFacturaSeleccio(
 /**
  * Crea una FACTURA RECTIFICATIVA (reducció) d'una factura simplificada anterior:
  * una nova factura simplificada amb import NEGATIU i una única línia que explica
- * el motiu ("Reducción de factura simplificada Nº… · Motivo: …"). El número va
+ * el motiu ("Reducció de la factura simplificada núm. … Motiu: …"). El número va
  * a la sèrie pròpia de rectificatives (R26-001…) i queda enllaçada a l'original
  * (rectificaId). NO crea cap cobrament: la
  * devolució de diners ja s'ha registrat com a cobrament negatiu a part, així que
@@ -1133,9 +1133,9 @@ export async function createFacturaRectificativa(
 
     // Import negatiu (reducció) i text del motiu.
     const imp = -Math.abs(round2(input.import));
-    const motiu = input.motiu?.trim() || 'reducción de estancia';
+    const motiu = input.motiu?.trim() || 'reducció de l’estada';
     const tipusOriginal = original.tipusDocument === 'FACTURA' ? 'factura' : 'factura simplificada';
-    const descripcio = `Reducción de ${tipusOriginal} Nº${original.numero}. Motivo: ${motiu}`;
+    const descripcio = `Reducció de la ${tipusOriginal} núm. ${original.numero}. Motiu: ${motiu}`;
 
     // Número: el següent de la sèrie de rectificatives de l'any (R26-001…). Es
     // pot forçar amb input.numero.

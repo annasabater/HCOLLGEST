@@ -409,7 +409,7 @@ ${edicionsBootstrap('factura-simple', factura.id, edicions)}
   }
 
   // Els conceptes són textarea: creixen amb el text perquè les línies llargues
-  // (p. ex. "Reducción de factura simplificada Nº…") es vegin senceres.
+  // (p. ex. "Reducció de la factura simplificada núm. …") es vegin senceres.
   function autoGrow(el) {
     if (!el) return;
     el.style.height = 'auto';

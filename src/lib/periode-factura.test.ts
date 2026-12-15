@@ -14,6 +14,6 @@ describe('periodeDelText', () => {
     expect(periodeDelText('Del 9/8/26 al 9/9/26')).toBe('09/08/26 - 09/09/26');
   });
   it('null si el text no porta període', () => {
-    expect(periodeDelText('Reducción de factura simplificada Nº26001.')).toBeNull();
+    expect(periodeDelText('Reducció de la factura simplificada núm. 26001.')).toBeNull();
   });
 });

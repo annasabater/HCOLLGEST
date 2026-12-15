@@ -905,12 +905,12 @@ Caixa «Facturació» de l'estada, botó «Factura rectificativa». Surt sempre 
 4. A «Rectifica la factura:», tria la factura original. Per defecte, l'app proposa una simplificada.
 5. Si hi ha devolucions, deixa marcades les que cobreix aquesta rectificativa. L'import s'actualitza sol.
 6. Revisa «Import de la reducció (€):». Escriu-lo en **positiu**: l'app el desarà en negatiu («es desarà com a −… €»). No pot ser més gran que la factura original.
-7. Revisa el «Motiu:». Per defecte posa «reducción de estancia» (amb devolució) o «corrección de error en la factura» (sense). Canvia'l si cal.
+7. Revisa el «Motiu:». Per defecte posa «reducció de l’estada» (amb devolució) o «correcció d’un error a la factura» (sense). Canvia'l si cal.
 8. Prem «Crear rectificativa».
 
 [FOTO id=rectificativa-formulari ruta=/estancies/[id] descripcio="Requadre Factura rectificativa amb la factura original triada, la devolució marcada, l'import i el motiu" marques="Factura rectificativa|Rectifica la factura:|Import de la reducció (€):|Motiu:|Crear rectificativa"]
 
-9. S'obre la impressió. A dalt diu «Factura rectificativa» i, a la capçalera, la fila «Rectifica» amb el número i la data de l'original. La línia diu, per exemple: «Reducción de factura simplificada Nº26001. Motivo: reducción de estancia».
+9. S'obre la impressió. A dalt diu «Factura rectificativa» i, a la capçalera, la fila «Rectifica» amb el número i la data de l'original. La línia diu, per exemple: «Reducció de la factura simplificada núm. 26001. Motiu: reducció de l’estada».
 
 [FOTO id=rectificativa-impresa ruta=/imprimir/factura-simple/[id] descripcio="Factura rectificativa impresa amb la fila Rectifica, la línia de reducció i el total negatiu" marques="Rectificativa|Rectifica|Total"]
 

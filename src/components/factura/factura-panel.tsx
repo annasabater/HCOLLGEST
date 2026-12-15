@@ -145,7 +145,7 @@ export function FacturaPanel({
   const [rectOpen, setRectOpen] = useState(false);
   const [rectFacturaId, setRectFacturaId] = useState('');
   const [rectImport, setRectImport] = useState('');
-  const [rectMotiu, setRectMotiu] = useState('reducción de estancia');
+  const [rectMotiu, setRectMotiu] = useState('reducció de l’estada');
   const [selDevolucions, setSelDevolucions] = useState<Set<string>>(new Set());
   const [rectBusy, setRectBusy] = useState(false);
   // Tornar un dipòsit des de la seva etiqueta: data, quant es torna, com i (si en part) el motiu.
@@ -214,7 +214,7 @@ export function FacturaPanel({
     setSelDevolucions(new Set(devolucions.map((p) => p.id)));
     setRectImport(totalDevolucions ? totalDevolucions.toFixed(2) : '');
     // Sense devolució, és per corregir un error de la factura.
-    setRectMotiu(devolucions.length > 0 ? 'reducción de estancia' : 'corrección de error en la factura');
+    setRectMotiu(devolucions.length > 0 ? 'reducció de l’estada' : 'correcció d’un error a la factura');
     setRectOpen(true);
   }
 
@@ -1039,7 +1039,7 @@ export function FacturaPanel({
               className="h-9 flex-1 min-w-48"
               value={rectMotiu}
               onChange={(e) => setRectMotiu(e.target.value)}
-              placeholder="reducción de estancia"
+              placeholder="reducció de l’estada"
             />
           </label>
           {rectError && <p className="text-sm text-red-600">{rectError}</p>}
