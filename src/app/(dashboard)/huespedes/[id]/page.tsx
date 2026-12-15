@@ -18,6 +18,7 @@ import { EliminarEstada } from '@/components/estancia/eliminar-estada';
 import { formatDate } from '@/lib/utils';
 import { nights } from '@/lib/dates';
 import { TIPUS_DOCUMENT_LABELS } from '@/lib/validation/enums';
+import { habitacioEnData, SELECT_CANVIS } from '@/lib/habitacio-trams';
 import { colorEstada, estatClient, estatEfectiu, ETIQUETA_ESTAT, hiEsAra, TEXT_CLIENT, toEstada } from '@/lib/estat-estada';
 
 export const dynamic = 'force-dynamic';
@@ -42,6 +43,7 @@ export default async function HuespedDetailPage({ params }: { params: Promise<{ 
               diposits: { select: { esDiposit: true, estat: true } },
               cobraments: { select: { id: true }, take: 1 },
               habitacio: { select: { nom: true } },
+              ...SELECT_CANVIS,
             },
           },
         },
@@ -73,7 +75,11 @@ export default async function HuespedDetailPage({ params }: { params: Promise<{ 
   const now = new Date();
   const ara = estancies.filter((e) => hiEsAra(e, now));
   const estatAra = estatClient(ara.map((e) => ({ diposits: e.diposits, teCobraments: e.cobraments.length > 0 })));
-  const habAra = ara.find((e) => e.habitacio)?.habitacio?.nom;
+  // L'habitació d'avui (si ha canviat d'habitació a mitja estada, no és la final).
+  const idHabAra = ara.map((e) => habitacioEnData(e, now)).find(Boolean);
+  const habAra = idHabAra
+    ? (await prisma.habitacio.findUnique({ where: { id: idHabAra }, select: { nom: true } }))?.nom
+    : undefined;
   const custodia = (e: (typeof estancies)[number]) => ({ ...e, diposits: e.diposits.filter((d) => d.estat === 'EN_CUSTODIA') });
 
   const stats = [

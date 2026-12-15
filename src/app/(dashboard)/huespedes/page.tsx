@@ -13,6 +13,7 @@ import { TIPUS_DOCUMENT_LABELS } from '@/lib/validation/enums';
 import { cn } from '@/lib/utils';
 import { nomPropi } from '@/lib/nom-propi';
 import { estatClient, TEXT_CLIENT, type EstatClient } from '@/lib/estat-estada';
+import { habitacioEnData, SELECT_CANVIS } from '@/lib/habitacio-trams';
 
 export const dynamic = 'force-dynamic';
 
@@ -118,6 +119,11 @@ export default async function HuespedesPage({
           estancia: {
             select: {
               habitacio: { select: { nom: true } },
+              // Per saber l'habitació d'AVUI si ha canviat d'habitació a mitja estada.
+              habitacioId: true,
+              dataEntrada: true,
+              dataSortida: true,
+              ...SELECT_CANVIS,
               // Fiança i dipòsit es pinten diferent (com a Estades).
               diposits: { select: { esDiposit: true, estat: true } },
               cobraments: { select: { id: true }, take: 1 },
@@ -127,6 +133,8 @@ export default async function HuespedesPage({
       },
     },
   });
+
+  const nomsHab = new Map((await prisma.habitacio.findMany({ select: { id: true, nom: true } })).map((x) => [x.id, x.nom]));
 
   // Última estada de cada client de la pàgina (per als que no hi són ara).
   const ultimes = new Map<string, Date>();
@@ -222,7 +230,8 @@ export default async function HuespedesPage({
             const estat: EstatClient = estatClient(
               h.estancies.map((ev) => ({ diposits: ev.estancia.diposits, teCobraments: ev.estancia.cobraments.length > 0 })),
             );
-            const hab = h.estancies.find((ev) => ev.estancia.habitacio)?.estancia.habitacio?.nom;
+            const idHab = h.estancies.map((ev) => habitacioEnData(ev.estancia, now)).find(Boolean);
+            const hab = (idHab && nomsHab.get(idHab)) || h.estancies.find((ev) => ev.estancia.habitacio)?.estancia.habitacio?.nom;
             const ultima = ultimes.get(h.id);
             // Sempre igual: «Martín Infante Guanumen» (encara que estigui desat en majúscules).
             // Cada part per separat: «Diaz Romero, YULY PAOLA» → «Yuly Paola Diaz Romero».
