@@ -184,7 +184,7 @@ function desglos(metric: Metrica, v: Balanc): Desglos {
     case 'benefici':
       return { title: 'Benefici = Ingressos − Despeses', rows: [{ label: 'Ingressos', value: v.ingressos }, { label: 'Despeses', value: -desp }], total: v.benefici, moviments };
     case 'rebudes':
-      return { title: 'Fiances rebudes de clients', rows: [], total: v.retencions, moviments };
+      return { title: 'Fiances i dipòsits rebuts de clients', rows: [], total: v.retencions, moviments };
     case 'pagades':
       return { title: 'Fiances pagades (recuperables)', rows: [], total: v.despesesFianca, moviments };
   }

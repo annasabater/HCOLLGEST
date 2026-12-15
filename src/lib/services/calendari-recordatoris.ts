@@ -38,17 +38,23 @@ async function sincronitzaUn(con: Con, id: string): Promise<void> {
     }
     return;
   }
-  const dia = r.data.toISOString().slice(0, 10);
+  const dataOriginal = r.data.toISOString().slice(0, 10);
+  // Ajornat («Ajorna…» / «Encara no ho sap»): l'esdeveniment va al dia nou, si és posterior.
+  const ajornat = r.ajornatFins ? r.ajornatFins.toISOString().slice(0, 10) : null;
+  const dia = ajornat && ajornat > dataOriginal ? ajornat : dataOriginal;
   const descripcio = [
     r.notes,
-    `${textRepeticio(r.repeticioCada, r.repeticioUnitat)} · és el ${dataCurta(dia)}.`,
+    `${textRepeticio(r.repeticioCada, r.repeticioUnitat)} · és el ${dataCurta(dataOriginal)}.`,
+    dia !== dataOriginal ? `Ajornat fins al ${dataCurta(dia)}.` : null,
     `Quan estigui fet, marca’l a gestio: ${urlBase()}/recordatoris`,
   ]
     .filter(Boolean)
     .join('\n\n');
   // D'una estada: l'habitació davant, mai els noms dels hostes (és fora de gestio).
   const titol = titolExtern(r.titol, r.estancia?.habitacio?.nom);
-  const eventId = await desaEvent(con.token, con.calId, r.googleEventId, { titol, descripcio, dia, hora: r.hora, diesAbans: r.diesAbans });
+  // Ajornat: només l'avís del mateix dia (els «dies abans» eren de la data original).
+  const diesAbans = dia !== dataOriginal ? [0] : r.diesAbans;
+  const eventId = await desaEvent(con.token, con.calId, r.googleEventId, { titol, descripcio, dia, hora: r.hora, diesAbans });
   if (eventId !== r.googleEventId) await prisma.recordatori.update({ where: { id }, data: { googleEventId: eventId } });
 }
 

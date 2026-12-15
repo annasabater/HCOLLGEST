@@ -157,6 +157,17 @@ export async function enviaResumDiari({ forcar = false }: { forcar?: boolean } =
   if (actius.length === 0 && mobils === 0) return { enviat: false, motiu: 'Cap mòbil ni número té el resum activat' };
   if (!forcar && horaMadrid(now) < HORA_RESUM) return { enviat: false, motiu: 'Encara no són les 9' };
   if (!forcar && est.whatsappResumDia === dia) return { enviat: false, motiu: 'Ja enviat avui' };
+  // El criden dos crons (el de Vercel un cop al dia i el de cada minut de Supabase,
+  // que fa que arribi a les 9 també a l'estiu): es «reserva» el dia abans d'enviar,
+  // de manera atòmica, perquè mai surti dos cops. Si l'enviament falla no es torna a
+  // provar fins demà (com abans), per no insistir cada minut a CallMeBot.
+  if (!forcar) {
+    const reserva = await prisma.establiment.updateMany({
+      where: { id: est.id, OR: [{ whatsappResumDia: null }, { whatsappResumDia: { not: dia } }] },
+      data: { whatsappResumDia: dia },
+    });
+    if (reserva.count === 0) return { enviat: false, motiu: 'Ja enviat avui' };
+  }
 
   await avancaRepeticions(dia);
   const resum = await construeixResum(dia);

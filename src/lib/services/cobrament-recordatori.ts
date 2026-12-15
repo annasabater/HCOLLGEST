@@ -55,7 +55,7 @@ export async function cobramentPagatDesDeRecordatori(tx: Tx, r: Recordatori, pag
 export async function recordatoriPerCobramentNou(tx: Tx, pp: PagamentPrevist): Promise<string> {
   const r = await tx.recordatori.create({
     data: {
-      titol: pp.concepte?.trim() || 'Cobro',
+      titol: pp.concepte?.trim() || 'Cobrament',
       tipus: 'ALTRES',
       data: diaDe(pp.dataPrevista),
       diesAbans: [1, 0],

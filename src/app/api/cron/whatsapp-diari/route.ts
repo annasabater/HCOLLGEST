@@ -8,8 +8,9 @@ export const maxDuration = 60;
 
 /**
  * GET /api/cron/whatsapp-diari — resum del matí per WhatsApp. El cron de Vercel el
- * crida a les 8:00 UTC (9:00 a l'hivern, 10:00 a l'estiu a Madrid); només s'envia
- * un cop al dia. Un admin el pot forçar («Envia el resum ara» a Configuració).
+ * crida a les 8:00 UTC (9:00 a l'hivern, 10:00 a l'estiu a Madrid) com a reserva:
+ * normalment ja l'ha enviat a les 9:00 el cron de cada minut (/api/cron/recordatoris-hora).
+ * Només s'envia un cop al dia. Un admin el pot forçar («Envia el resum ara» a Configuració).
  */
 export async function GET(req: Request) {
   try {

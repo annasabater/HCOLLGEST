@@ -807,7 +807,7 @@ export async function getBalancDetall(start: Date, end: Date, opts?: FinanceOpts
     prisma.diposit.findMany({
       where: { estat: 'EN_CUSTODIA', data: { gte: start, lte: end }, estancia: { deletedAt: null } },
       orderBy: { data: 'desc' },
-      select: { id: true, data: true, import: true, estancia: titularSelDash },
+      select: { id: true, data: true, import: true, esDiposit: true, estancia: titularSelDash },
     }),
   ]);
 
@@ -824,7 +824,7 @@ export async function getBalancDetall(start: Date, end: Date, opts?: FinanceOpts
   for (const d of retingutsRows)
     moviments.push({ id: `r${mk++}`, grup: 'FIANCA', data: d.data.toISOString(), concepte: `${titularDe(d.estancia)} · fiança retinguda`, import: r2(d.import), metode: d.metode, pagada: null, href: hrefEst(d.estancia) });
   for (const d of custodiaMov)
-    moviments.push({ id: `cu${d.id}`, grup: 'FIANCA_CUST', data: d.data.toISOString(), concepte: `${titularDe(d.estancia)} · fiança en custòdia`, import: num(d.import), metode: null, pagada: null, href: hrefEst(d.estancia) });
+    moviments.push({ id: `cu${d.id}`, grup: 'FIANCA_CUST', data: d.data.toISOString(), concepte: `${titularDe(d.estancia)} · ${d.esDiposit ? 'dipòsit' : 'fiança'} en custòdia`, import: num(d.import), metode: null, pagada: null, href: hrefEst(d.estancia) });
   for (const g of gastosMov)
     moviments.push({ id: `g${g.id}`, grup: 'DESPESA', data: g.data.toISOString(), concepte: [g.categoria?.nom, g.proveidor?.nom, g.descripcio].filter(Boolean).join(' · '), import: -num(g.import), metode: null, pagada: null, href: '/gastos' });
   for (const j of jornadesMov)

@@ -534,8 +534,8 @@ Ves a «Recordatoris» → pestanya «Fets» → clica «Desfer» al recordatori
 
 **Compte!**
 - «Fet» en un «M’ha de pagar» **no registra el pagament**: només treu l'avís. Els diners s'apunten a l'estada.
-- Si desfàs un recordatori que es repeteix, el següent que s'havia creat es queda. Si en surten dos, esborra el que sobra.
-- «Ajorna…» no canvia la data del recordatori: si el vols moure a un altre dia per sempre, edita'l.
+- Si desfàs un recordatori que es repeteix, el següent que s'havia creat en marcar-lo «Fet» s'esborra sol (si encara no l'havies fet), perquè no en quedin dos.
+- «Ajorna…» no canvia la data del recordatori (al Google Calendar sí que passa al dia nou): si el vols moure a un altre dia per sempre, edita'l.
 
 ---
 
@@ -2184,10 +2184,10 @@ No. És la mateixa cosa vista des de dos llocs: un «Cobrament pendent» i un re
 23. **Habitacions «Ocupada».** A `/habitacions`, «Ocupada» es basa només en l'estat «En curs», sense mirar les dates (el tauler sí que les mira).
 24. **CLAUDE.md vs pantalla del compte del treballador.** CLAUDE.md parla de dreceres «mes / mes pasado / 3 meses / año / tot», però la pantalla té «Mes», «Trimestre», «Any», «Personalitzat» i «Tot». El manual segueix la pantalla.
 25. **Model `Tarifa` antic.** A més de `TarifaTipus` (pantalla Tarifes), existeix el model `Tarifa` i `services/tarifes.ts` (preu suggerit per a factures, per habitació/tipus/dates). No té pantalla a l'àmbit d'aquest capítol; cal confirmar si encara es fa servir.
-26. **«Desfer» un recordatori que es repeteix.** «Fet» crea la següent repetició, però «Desfer» (`accio: 'DESFES'`) només treu el `fetAt`: la repetició nova es queda. A més, si el desfet ja té la data passada, `avancaRepeticions` el tornarà a tancar i en crearà una altra. Poden sortir duplicats. Cal decidir si «Desfer» ha d'esborrar la repetició creada.
-27. **«Ajorna…» no mou l'esdeveniment del Google Calendar.** L'ajornament (`ajornatFins`) no crida la sincronització: al Calendar l'esdeveniment es queda al dia original. Cal confirmar si és volgut.
-28. **Text del quadre groc de cobrament a «Estades en curs».** Diu «T’avisarà també al pop-up del tauler des del dia abans», però la finestra «Cobraments a punt» surt des de 2 dies abans (avui, demà i demà passat) i a qualsevol pàgina. No ho he copiat al manual.
+26. *(Resolt: «Desfer» ara treu la repetició que s'havia creat, si encara no és feta.)* **«Desfer» un recordatori que es repeteix.** «Fet» crea la següent repetició, però «Desfer» (`accio: 'DESFES'`) només treu el `fetAt`: la repetició nova es queda. A més, si el desfet ja té la data passada, `avancaRepeticions` el tornarà a tancar i en crearà una altra. Poden sortir duplicats. Cal decidir si «Desfer» ha d'esborrar la repetició creada.
+27. *(Resolt: ara el Calendar passa al dia de l'ajornament.)* **«Ajorna…» no mou l'esdeveniment del Google Calendar.** L'ajornament (`ajornatFins`) no crida la sincronització: al Calendar l'esdeveniment es queda al dia original. Cal confirmar si és volgut.
+28. *(Resolt: ara diu «des de 2 dies abans».)* **Text del quadre groc de cobrament a «Estades en curs».** Diu «T’avisarà també al pop-up del tauler des del dia abans», però la finestra «Cobraments a punt» surt des de 2 dies abans (avui, demà i demà passat) i a qualsevol pàgina. No ho he copiat al manual.
 29. **Estat «Ja té l’ampliació creada».** `estades-en-curs.tsx` té el text «Ja té l’ampliació creada: l’estada següent ja és a gestio.» per a `situacio === 'ALLARGA' && estat !== 'SI'`, però `getEstadesEnCurs` sempre passa `teAmpliacio: false`, així que no es pot donar mai. No l'he documentat.
 30. **Notes dels recordatoris fora de l'app.** El títol d'un recordatori d'estada surt sense noms («Hab. X · …»), però les notes (i el «M’ha dit que…» de «Encara no ho sap…», que es desa com a nota) van tal qual al WhatsApp, a la notificació i a la descripció del Google Calendar. El manual avisa de no posar-hi noms; cal valorar si s'han de filtrar.
-31. **Recordatori creat des d'un cobrament pendent.** El títol per defecte, si el cobrament no té concepte, és «Cobro» (en castellà).
+31. *(Resolt: ara és «Cobrament».)* **Recordatori creat des d'un cobrament pendent.** El títol per defecte, si el cobrament no té concepte, és «Cobro» (en castellà).
 32. **Text de «Notificacions al mòbil».** A Configuració, la guia de l'iPhone diu «prem «Activa-les»», però el botó es diu «Activa-les en aquest mòbil».

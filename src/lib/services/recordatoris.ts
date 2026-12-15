@@ -468,6 +468,7 @@ export async function accioRecordatori(id: string, raw: unknown, actor: Actor, i
       if (prorroga) await aplacaProrroga(tx, r.estanciaId!, fins, `Encara no ho sap: ho dirà el ${dc(fins)}`, usuariId);
     });
     await audit({ usuariId, accio: 'MODIFICACIO', entitat: 'recordatori', entitatId: id, detall: { ajornatFins: fins }, ip });
+    await sincronitzaRecordatoris([id]); // el Calendar també passa al dia nou
     return { ok: true, ajornatFins: fins };
   }
 
@@ -484,12 +485,28 @@ export async function accioRecordatori(id: string, raw: unknown, actor: Actor, i
   }
 
   if (a.accio === 'DESFES') {
-    await prisma.$transaction(async (tx) => {
+    // Si es repeteix, en marcar-lo «Fet» es va crear el següent: es treu (si encara
+    // no s'ha fet), perquè en desfer-ho no quedin dos recordatoris de la sèrie.
+    const creacioSeguent = r.repeticioCada
+      ? await prisma.auditLog.findFirst({
+          where: { entitat: 'recordatori', accio: 'CREACIO', detall: { path: ['repeticioDe'], equals: id } },
+          orderBy: { createdAt: 'desc' },
+          select: { entitatId: true },
+        })
+      : null;
+    const seguentId = await prisma.$transaction(async (tx) => {
       await tx.recordatori.update({ where: { id }, data: { fetAt: null } });
       await cobramentPagatDesDeRecordatori(tx, r, false); // el cobrament torna a estar pendent
+      if (!creacioSeguent?.entitatId) return null;
+      const seg = await tx.recordatori.findFirst({ where: { id: creacioSeguent.entitatId, fetAt: null, deletedAt: null } });
+      if (!seg) return null;
+      const esborrat = await tx.recordatori.update({ where: { id: seg.id }, data: { deletedAt: new Date() } });
+      await cobramentDesDeRecordatori(tx, esborrat); // el seu cobrament pendent (si en tenia) també
+      await audit({ usuariId, accio: 'ELIMINACIO', entitat: 'recordatori', entitatId: seg.id, detall: { perDesferFet: id }, ip }, tx);
+      return seg.id;
     });
-    await audit({ usuariId, accio: 'MODIFICACIO', entitat: 'recordatori', entitatId: id, detall: { desfetFet: true }, ip });
-    await sincronitzaRecordatoris([id]);
+    await audit({ usuariId, accio: 'MODIFICACIO', entitat: 'recordatori', entitatId: id, detall: { desfetFet: true, seguentTret: seguentId }, ip });
+    await sincronitzaRecordatoris(seguentId ? [id, seguentId] : [id]);
     return { ok: true };
   }
 

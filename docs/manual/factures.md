@@ -228,7 +228,7 @@ Un cobrament pendent i un recordatori «M’ha de pagar» de l'estada són **la 
 - A la llista surt l'import, «previst el …» i el concepte.
 - Si la data ja ha arribat i no està pagat, surt en groc amb l'etiqueta «Vençut».
 - Si està marcat, surt l'etiqueta «Pagat» i el botó «Desfer».
-- **A «Recordatoris»** es crea sol un recordatori «M’ha de pagar» lligat a l'estada, amb l'import. El títol és el concepte (o «Cobro», si no n'has posat). Avisa el dia abans i el mateix dia.
+- **A «Recordatoris»** es crea sol un recordatori «M’ha de pagar» lligat a l'estada, amb l'import. El títol és el concepte (o «Cobrament», si no n'has posat). Avisa el dia abans i el mateix dia.
 - **Al Google Calendar** (si està connectat) surt aquest recordatori com un esdeveniment.
 - **Van junts.** Si canvies l'import, la data o el concepte, el recordatori canvia igual. Si el marques pagat, el recordatori queda «Fet». Si l'esborres, el recordatori també s'esborra. I al revés: si fas «Fet» al recordatori, el cobrament queda pagat; si l'edites, el cobrament canvia.
 - Al **tauler** surt **un sol cop**, com a cobrament: a la targeta «Cobraments pendents», des del **dia abans** de la data prevista, i hi continua mentre estigui vençut, fins que el marquis com a pagat. No surt repetit a la llista de recordatoris del tauler.
