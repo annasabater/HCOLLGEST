@@ -366,14 +366,36 @@ export default async function EstanciaDetailPage({ params }: { params: Promise<{
         }
       />
 
-      {cadena.length > 1 && (
+      {cadena.length > 1 && (() => {
+        // Què és cada contracte i com està, perquè es vegi d'un cop d'ull on som.
+        const nomTram = (i: number) => (i === 0 ? 'Estada inicial' : `Ampliació ${i}`);
+        const estatTram = (c: (typeof cadena)[number]): { text: string; cls: string } => {
+          if (c.estat === 'CANCELLADA') return { text: 'Cancel·lat', cls: 'text-slate-400 line-through' };
+          const ent = c.dataEntrada ? toISODate(c.dataEntrada) : null;
+          const sor = c.dataSortida ? toISODate(c.dataSortida) : null;
+          if (ent && ent > avuiIso) return { text: 'Encara no ha començat', cls: 'text-sky-700' };
+          if (c.estat === 'FINALITZADA' || (sor && sor <= avuiIso)) return { text: 'Acabat', cls: 'text-slate-500' };
+          return { text: 'Ara hi és', cls: 'text-emerald-700' };
+        };
+        const iAqui = cadena.findIndex((c) => c.id === estancia.id);
+        const aqui = cadena[iAqui];
+        return (
         <div className="mb-6 rounded-lg border border-slate-200 bg-white px-4 py-3">
-          <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-400">
+          <div className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400">
             Contractes d’aquesta estada ({cadena.length})
           </div>
+          {aqui && (
+            <p className="mb-3 text-sm text-slate-700">
+              Estàs mirant <strong className="text-brand-800">{nomTram(iAqui).toLowerCase()}</strong>:{' '}
+              contracte <strong>{aqui.numContracte}/{aqui.anyContracte}</strong>, del {formatDate(aqui.dataEntrada)} al{' '}
+              {formatDate(aqui.dataSortida)} · <span className={estatTram(aqui).cls}>{estatTram(aqui).text.toLowerCase()}</span>.
+              <span className="text-slate-400"> Per veure’n un altre, clica’l.</span>
+            </p>
+          )}
           <div className="flex flex-wrap gap-2">
-            {cadena.map((c) => {
+            {cadena.map((c, i) => {
               const actual = c.id === estancia.id;
+              const et = estatTram(c);
               // Lila: en Reserva/En curs (encara no finalitzat ni cancel·lat) i amb
               // algun cobrament previst sense pagar.
               const cobramentPendent =
@@ -397,6 +419,14 @@ export default async function EstanciaDetailPage({ params }: { params: Promise<{
                         : 'border-slate-200 hover:bg-slate-50',
                   )}
                 >
+                  <div className="mb-0.5 flex items-center justify-between gap-2">
+                    <span className={cn('text-[11px] font-semibold uppercase tracking-wide', actual ? 'text-brand-700' : 'text-slate-400')}>
+                      {nomTram(i)}
+                    </span>
+                    {actual && (
+                      <span className="rounded bg-brand-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">Estàs aquí</span>
+                    )}
+                  </div>
                   <div
                     className={cn(
                       'flex items-center gap-1.5 text-sm font-medium',
@@ -407,11 +437,11 @@ export default async function EstanciaDetailPage({ params }: { params: Promise<{
                     {cobramentPendent && (
                       <span className="rounded bg-violet-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">€ pendent</span>
                     )}
-                    {actual && <span className="rounded bg-brand-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">Aquí</span>}
                   </div>
                   <div className={cn('text-xs', cobramentPendent ? 'text-violet-400' : 'text-slate-400')}>
                     {formatDate(c.dataEntrada)} – {formatDate(c.dataSortida)}
                   </div>
+                  <div className={cn('text-xs font-semibold', et.cls)}>{et.text}</div>
                   {/* Import total del contracte (només de referència). */}
                   {c.importOrientatiu != null && (
                     <div
@@ -438,7 +468,8 @@ export default async function EstanciaDetailPage({ params }: { params: Promise<{
             })}
           </div>
         </div>
-      )}
+        );
+      })()}
 
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
