@@ -7,9 +7,14 @@ import { cn } from '@/lib/utils';
 const MENU = [
   { href: '/muse/recordatoris', label: 'Recordatoris' },
   { href: '/muse/calculadora', label: 'Calculadora d’estades' },
+  { href: '/muse/estades', label: 'Estades en curs' },
+  { href: '/muse/calendari', label: 'Calendari' },
+  { href: '/muse/ocupacio', label: 'Ocupació' },
+  { href: '/muse/neteja', label: 'Neteja' },
+  { href: '/muse/balanc', label: 'Balanç' },
 ];
 
-/** Marc de l'àrea de Muse: només dues opcions al menú i sortir. */
+/** Marc de l'àrea de Muse: només les seves pantalles al menú i sortir. */
 export function MuseShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();

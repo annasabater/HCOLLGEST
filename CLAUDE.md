@@ -250,7 +250,9 @@ etiqueta `ui-etiqueta`. Nombres TODO EN MAYÚSCULAS → «Adnan Besic» al mostr
   allotjades" (pdf-lib) amb les dades dels viatgers i la **signatura capturada incrustada** (o una
   línia per signar a mà). Botó "Fitxa PDF" al detall de l'estada. Generador a `src/lib/pdf/fitxa.ts`.
 - **Compte de Muse** (rol `ASSISTENT`, usuari `muse@hostalcoll.com`, /config → «Compte de Muse»): perquè l'agent Muse
-  de Meta entri a gestió. **LLISTA BLANCA**: només `/muse/*` (Recordatoris i Calculadora d'estades) i `/api/muse/*`
+  de Meta entri a gestió. **LLISTA BLANCA**: només `/muse/*` i `/api/muse/*` — Recordatoris i Calculadora d'estades, i de
+  NOMÉS LECTURA Estades en curs, Calendari, Ocupació, Neteja (sense qui la fa) i Balanç (només totals; `services/muse-vistes.ts`
+  copia camp a camp el permès)
   (`src/lib/auth/assistent.ts`, testejat; middleware). `ASSISTENT` NO és a `ROLES_ALL` i `getSessionUser()` el tracta com a
   no autenticat → cap pàgina/API de fora li dona dades. `guard-muse.ts` mira el compte a la BD a cada petició (desactivar o
   canviar la contrasenya el fa fora a l'instant: `Usuari.sessionsDes` + claim `ini` del JWT). Dades netes al servidor
