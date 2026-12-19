@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
-import { Download, FileText, ShieldCheck, BookOpen, Mail, CloudUpload, Shirt, MessageCircle, Smartphone, CalendarDays, Palette, Phone } from 'lucide-react';
+import { Download, FileText, ShieldCheck, BookOpen, Mail, CloudUpload, Shirt, MessageCircle, Smartphone, CalendarDays, Palette, Phone, Bot } from 'lucide-react';
+import { CompteMuse } from '@/components/config/compte-muse';
 import { EstilConfig } from '@/components/config/estil-config';
 import { MeuWhatsappConfig } from '@/components/config/meu-whatsapp-config';
 import { BARRA_COOKIE, ESTIL_COOKIE, barraValida, estilValid } from '@/lib/estil';
@@ -91,6 +92,13 @@ export default async function ConfigPage({
         icon={<MessageCircle className="h-4 w-4 text-brand-600" />}
       >
         <WhatsappConfig />
+      </CollapsibleCard>
+
+      <CollapsibleCard
+        title="Compte de Muse (assistent)"
+        icon={<Bot className="h-4 w-4 text-brand-600" />}
+      >
+        <CompteMuse />
       </CollapsibleCard>
 
       <CollapsibleCard

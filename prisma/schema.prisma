@@ -28,6 +28,8 @@ enum Role {
   ADMIN
   RECEPCIO
   CONSULTA
+  /// Compte de l'assistent (Muse): NOMÉS /muse (recordatoris i calculadora). No és a ROLES_ALL.
+  ASSISTENT
 }
 
 enum TipusRegistre {
@@ -326,6 +328,8 @@ model Establiment {
   whatsappTelefon        String? @map("whatsapp_telefon")
   whatsappApiKeyEnc      String? @map("whatsapp_api_key_enc")
   whatsappActiu          Boolean @default(false) @map("whatsapp_actiu")
+  /// Compte de Muse: pot veure el NOM DE PILA dels hostes (mai cognom ni document). Per defecte no.
+  museNomPila            Boolean @default(false) @map("muse_nom_pila")
   whatsappResumDia       String? @map("whatsapp_resum_dia") // YYYY-MM-DD (Madrid)
   whatsappError          String? @map("whatsapp_error")
 
@@ -346,6 +350,8 @@ model Usuari {
   actiu        Boolean   @default(true)
   failedLogins Int       @default(0) @map("failed_logins")
   lockedUntil  DateTime? @map("locked_until")
+  /// Les sessions iniciades abans d'aquesta data ja no valen (canvi de contrasenya / desactivar).
+  sessionsDes  DateTime? @map("sessions_des")
 
   auditLogs       AuditLog[]
   documentsPujats DocumentoPujat[]

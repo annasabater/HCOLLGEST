@@ -114,7 +114,11 @@ const nitsTxt = (n: number) => `${n} ${n === 1 ? 'nit' : 'nits'}`;
 
 let seq = 1;
 
-export function CalculadoraPreu({ potFerPressupost = false }: { potFerPressupost?: boolean }) {
+/**
+ * `apiBase`: d'on treu el preu i les propostes. El compte de Muse fa servir
+ * '/api/muse' (mateix càlcul, sense noms dels hostes) i no pot fer pressupostos.
+ */
+export function CalculadoraPreu({ potFerPressupost = false, apiBase = '/api/tarifes-tipus' }: { potFerPressupost?: boolean; apiBase?: string }) {
   const router = useRouter();
   const [creant, setCreant] = useState(false);
   const [entrada, setEntrada] = useState(avui());
@@ -181,13 +185,13 @@ export function CalculadoraPreu({ potFerPressupost = false }: { potFerPressupost
       // creua mesos). El preu de mes es decideix per l'estada SENCERA, no per tram.
       const calculats = Promise.all(ts.map(async (t, k) => {
         const p = new URLSearchParams({ grup: t.grup, entrada: entradaDe(k, ts), sortida: t.sortida, mensual: esMensual ? '1' : '0', nitsEstada: String(nitsEstada), ...blocTriat });
-        const r = await getJSON<Resultat>(`/api/tarifes-tipus/calcular?${p.toString()}`);
+        const r = await getJSON<Resultat>(`${apiBase}/calcular?${p.toString()}`);
         return { entrada: entradaDe(k, ts), sortida: t.sortida, grup: t.grup, observacio: t.observacio, res: r };
       }));
       // Propostes per a l'estada sencera: 2 persones si algun tram és «Habitació Doble».
       const grupEstada: GrupTarifa = ts.some((t) => t.grup === 'DOBLE') ? 'DOBLE' : ts[0]!.grup;
       const pp = new URLSearchParams({ grup: grupEstada, entrada, sortida, mensual: esMensual ? '1' : '0', ...blocTriat });
-      const propostes = getJSON<DisponibilitatPropostes>(`/api/tarifes-tipus/propostes?${pp.toString()}`).catch(() => null);
+      const propostes = getJSON<DisponibilitatPropostes>(`${apiBase}/propostes?${pp.toString()}`).catch(() => null);
       const [cs, pr] = await Promise.all([calculats, propostes]);
       const ko = cs.find((c) => !c.res.ok);
       if (ko) { setError(ko.res.error ?? 'No s\'ha pogut calcular'); setRes(null); }

@@ -249,6 +249,14 @@ etiqueta `ui-etiqueta`. Nombres TODO EN MAYÚSCULAS → «Adnan Besic» al mostr
 - **Ficha PDF firmable**: `GET /api/estancies/:id/fitxa-pdf` genera el model "Registre de persones
   allotjades" (pdf-lib) amb les dades dels viatgers i la **signatura capturada incrustada** (o una
   línia per signar a mà). Botó "Fitxa PDF" al detall de l'estada. Generador a `src/lib/pdf/fitxa.ts`.
+- **Compte de Muse** (rol `ASSISTENT`, usuari `muse@hostalcoll.com`, /config → «Compte de Muse»): perquè l'agent Muse
+  de Meta entri a gestió. **LLISTA BLANCA**: només `/muse/*` (Recordatoris i Calculadora d'estades) i `/api/muse/*`
+  (`src/lib/auth/assistent.ts`, testejat; middleware). `ASSISTENT` NO és a `ROLES_ALL` i `getSessionUser()` el tracta com a
+  no autenticat → cap pàgina/API de fora li dona dades. `guard-muse.ts` mira el compte a la BD a cada petició (desactivar o
+  canviar la contrasenya el fa fora a l'instant: `Usuari.sessionsDes` + claim `ini` del JWT). Dades netes al servidor
+  (`services/muse.ts`): mai cognoms, documents, telèfons, imports ni contractes; recordatoris d'estada «Hab. X · …» i
+  només de lectura; no pot esborrar ni fer pressupostos. Nom de pila només amb `Establiment.museNomPila` (per defecte no;
+  decisió de l'Anna: preguntar abans a la DPO). Contrasenya generada, es mostra un sol cop.
 - **Desplegament**: veure `DEPLOY.md` (Vercel + Supabase). `vercel-build` aplica `prisma migrate deploy`
   automàticament. Diagnòstic a `GET /api/health` (BD, taules, seed, env). `handleApiError` distingeix
   BD no migrada (503) i config incompleta (503) de l'error 500 genèric.

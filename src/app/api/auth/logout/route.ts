@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getSessionUser } from '@/lib/auth/session';
+import { getSessionUserQualsevolRol } from '@/lib/auth/session';
 import { SESSION_COOKIE } from '@/lib/auth/types';
 import { audit } from '@/lib/audit';
 import { clientIp } from '@/lib/auth/guard';
@@ -7,7 +7,7 @@ import { handleApiError } from '@/lib/http';
 
 export async function POST(req: Request) {
   try {
-    const user = await getSessionUser();
+    const user = await getSessionUserQualsevolRol();
     if (user) {
       await audit({
         usuariId: user.id,

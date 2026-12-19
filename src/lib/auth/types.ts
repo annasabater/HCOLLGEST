@@ -6,6 +6,8 @@ export interface SessionUser {
   email: string;
   nom: string;
   role: Role;
+  /** Segons (epoch) del login original: es manté en renovar la sessió (sessió lliscant). */
+  ini?: number;
 }
 
 export const SESSION_COOKIE = 'hostalcoll_session';

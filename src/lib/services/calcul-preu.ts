@@ -15,6 +15,7 @@ import { whereTocaHabitacio, tramsSolapats, tramsHabitacio, SELECT_CANVIS } from
 import { GRUP_TARIFA, type GrupTarifa } from '../validation/tarifa-tipus';
 import { planificaHabitacions, type TramPla } from '../pressupost-calcul';
 import { desglossa, nitsPerBloc, NITS_MES, type BlocReglaDe3, type LiniaCalcul, type Preus } from '../preu-estada';
+import { nomOcupant, type NomsHostes } from '../auth/assistent';
 
 export type { LiniaCalcul } from '../preu-estada';
 
@@ -86,6 +87,9 @@ export async function calcularPreu(opts: {
   nitsEstada?: number;
   // Bloc de la regla de 3 triat a mà (sense: el que toca per les nits).
   bloc?: BlocReglaDe3;
+  // Qui ocupa cada habitació: nom complet (gestió) o, per al compte de Muse, només
+  // el de pila o cap.
+  noms?: NomsHostes;
   // Per calcular molts preus seguits (propostes): tarifes ja carregades i sense
   // mirar la disponibilitat.
   tarifes?: TarifaFila[];
@@ -183,7 +187,7 @@ export async function calcularPreu(opts: {
     const h = o.viatgers[0]?.huesped;
     for (const t of tramsSolapats(o, opts.entrada, opts.sortida)) {
       if (!t.habitacioId || !t.desde || !t.fins) continue;
-      ocupadaPer.set(t.habitacioId, h ? `${h.nom} ${h.cognom1}` : 'Ocupada');
+      ocupadaPer.set(t.habitacioId, nomOcupant(h, opts.noms));
       const set = nitsOcupades.get(t.habitacioId) ?? new Set<number>();
       for (let k = Math.max(0, idx(t.desde)); k < Math.min(nits, idx(t.fins)); k++) set.add(k);
       nitsOcupades.set(t.habitacioId, set);

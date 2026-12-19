@@ -10,6 +10,7 @@ import type { NextRequest } from 'next/server';
 import { verifySessionToken, signSession, getSessionMaxAge } from '@/lib/auth/jwt';
 import { SESSION_COOKIE } from '@/lib/auth/types';
 import { esNomesLectura, teVistaRestringida } from '@/lib/auth/restriccions';
+import { esAssistent, esRutaMuse, rutaPermesaAssistent, INICI_MUSE } from '@/lib/auth/assistent';
 
 /**
  * Sessió lliscant: renova la cookie de sessió amb cada petició autenticada,
@@ -67,6 +68,22 @@ export async function middleware(req: NextRequest) {
     const url = new URL('/login', req.url);
     url.searchParams.set('from', pathname);
     return NextResponse.redirect(url);
+  }
+
+  // Compte de Muse (rol ASSISTENT): LLISTA BLANCA. Només les pàgines de /muse i les
+  // APIs de /api/muse; qualsevol altra adreça (també les que s'afegeixin en el
+  // futur) → fora. Les APIs de Muse tornen a comprovar el compte a la BD.
+  if (esAssistent(user)) {
+    if (!rutaPermesaAssistent(pathname)) {
+      if (isApi) return NextResponse.json({ error: 'No tens permís' }, { status: 403 });
+      return NextResponse.redirect(new URL(INICI_MUSE, req.url));
+    }
+    return renovaSessio(NextResponse.next(), user);
+  }
+  // L'àrea de Muse és només per al compte de Muse.
+  if (esRutaMuse(pathname)) {
+    if (isApi) return NextResponse.json({ error: 'No tens permís' }, { status: 403 });
+    return NextResponse.redirect(new URL('/', req.url));
   }
 
   // Mòduls només per a ADMIN (diners i gestió): si no ho és, fora.

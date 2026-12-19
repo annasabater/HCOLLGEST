@@ -21,7 +21,9 @@ function getTtlSeconds(): number {
 
 export async function signSession(user: SessionUser): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
-  return new SignJWT({ email: user.email, nom: user.nom, role: user.role })
+  // `ini` = quan es va fer el login: no canvia en renovar, així es poden anul·lar
+  // les sessions d'abans d'un canvi de contrasenya (`Usuari.sessionsDes`).
+  return new SignJWT({ email: user.email, nom: user.nom, role: user.role, ini: user.ini ?? now })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(user.id)
     .setIssuedAt(now)
@@ -38,6 +40,7 @@ export async function verifySessionToken(token: string): Promise<SessionUser | n
       email: String(payload.email ?? ''),
       nom: String(payload.nom ?? ''),
       role: payload.role as SessionUser['role'],
+      ini: typeof payload.ini === 'number' ? payload.ini : typeof payload.iat === 'number' ? payload.iat : undefined,
     };
   } catch {
     return null;

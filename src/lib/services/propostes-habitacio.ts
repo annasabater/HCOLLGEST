@@ -7,6 +7,7 @@ import { proposaHabitacions, type Proposta } from '../propostes-habitacio';
 import { NITS_MES, nitsPerBloc, type BlocReglaDe3 } from '../preu-estada';
 import type { GrupTarifa } from '../validation/tarifa-tipus';
 import { calcularPreu, carregaTarifes } from './calcul-preu';
+import { nomOcupant, type NomsHostes } from '../auth/assistent';
 
 export interface TrosOcupacio {
   desde: string; // ISO
@@ -34,6 +35,8 @@ export async function disponibilitatIPropostes(opts: {
   sortida: Date;
   mensual?: boolean;
   bloc?: BlocReglaDe3;
+  /** Qui ocupa cada habitació: complet (gestió), de pila o cap (compte de Muse). */
+  noms?: NomsHostes;
 }): Promise<{ habitacions: HabitacioDies[]; propostes: Proposta[] }> {
   const nits = nights(opts.entrada, opts.sortida);
   if (nits <= 0) return { habitacions: [], propostes: [] };
@@ -63,7 +66,7 @@ export async function disponibilitatIPropostes(opts: {
   const nitA = new Map<string, ({ qui: string; fins: string } | null)[]>(habs.map((h) => [h.id, Array(nits).fill(null)]));
   for (const o of ocupacions) {
     const h = o.viatgers[0]?.huesped;
-    const qui = h ? `${h.nom} ${h.cognom1}` : 'Ocupada';
+    const qui = nomOcupant(h, opts.noms);
     for (const t of tramsSolapats(o, opts.entrada, opts.sortida)) {
       const fila = t.habitacioId ? nitA.get(t.habitacioId) : null;
       if (!fila || !t.desde || !t.fins) continue;
